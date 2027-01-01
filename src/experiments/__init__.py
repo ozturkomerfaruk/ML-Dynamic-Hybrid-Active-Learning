@@ -7,6 +7,18 @@ from typing import Any
 
 _EXPORTS: dict[str, tuple[str, str]] = {
     "ALL_PILOT_STRATEGIES": ("src.experiments.pilot", "ALL_PILOT_STRATEGIES"),
+    "ExperimentManager": (
+        "src.experiments.experiment_manager",
+        "ExperimentManager",
+    ),
+    "ExperimentSpec": (
+        "src.experiments.experiment_manager",
+        "ExperimentSpec",
+    ),
+    "ExperimentStatus": (
+        "src.experiments.experiment_manager",
+        "ExperimentStatus",
+    ),
     "create_strategy_from_config": (
         "src.experiments.pilot",
         "create_strategy_from_config",
@@ -33,6 +45,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     "run_supervised_smoke_test": (
         "src.experiments.supervised_smoke_test",
         "run_supervised_smoke_test",
+    ),
+    "strategy_folder_name": (
+        "src.experiments.experiment_manager",
+        "strategy_folder_name",
     ),
     "verify_probabilities": (
         "src.experiments.supervised_smoke_test",
