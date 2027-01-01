@@ -10,9 +10,9 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1–7** tamamlandı (temel makine öğrenmesi altyapısı uçtan uca doğrulandı). Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory` (**Logistic Regression**, **Random Forest**, **SVM**, **XGBoost**), bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), iki veri seti × dört model tam gözetimli smoke testi (`8` koşu) ve 53 otomatik test çalışıyor.
+**Faz 1–8** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle altyapısı (`sample_initial_indices`, `PoolManager`, `Oracle`) ve 58 otomatik test çalışıyor.
 
-Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlıdır. Faz 7'de çalıştırılan tam gözetimli smoke testi başlangıç hiperparametreleriyle sistem doğrulaması içindir; aktif öğrenme havuzu, seçim stratejileri ve çoklu seed aktif öğrenme deneyleri henüz uygulanmamış ve çalıştırılmamıştır.
+Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlıdır. Faz 7'de çalıştırılan tam gözetimli smoke testi başlangıç hiperparametreleriyle sistem doğrulaması içindir; seçim stratejileri, aktif öğrenme motoru ve aktif öğrenme deneyleri henüz uygulanmamış ve çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
@@ -30,7 +30,8 @@ Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs
 | Ortak sınıflandırıcı arayüzü, dört model ve `ModelFactory` nerede? | [base.py](src/models/base.py), [logistic_regression.py](src/models/logistic_regression.py), [random_forest.py](src/models/random_forest.py), [svm.py](src/models/svm.py), [xgboost_model.py](src/models/xgboost_model.py), [model_factory.py](src/models/model_factory.py) |
 | Değerlendirme motoru (`Evaluator`), `EvaluationResult` ve süre ölçümü nerede? | [result.py](src/evaluation/result.py), [evaluator.py](src/evaluation/evaluator.py) |
 | Tam gözetimli smoke test betiği ve sonuç tabloları nerede? | [supervised_smoke_test.py](src/experiments/supervised_smoke_test.py), [supervised_smoke_test.csv](results/tables/supervised_smoke_test.csv), [supervised_smoke_test.json](results/tables/supervised_smoke_test.json) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py) |
+| Aktif öğrenme başlangıç örneklemesi, `PoolManager` ve izole `Oracle` nerede? | [initial_sampling.py](src/active_learning/initial_sampling.py), [oracle.py](src/active_learning/oracle.py), [pool_manager.py](src/active_learning/pool_manager.py) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -210,3 +211,18 @@ python -m pytest -q -W error
 | UCI HAR | XGBoost | `%94,20` | `0,9438` | `0,9400` | `0,9411` | `12,398 s` | `(2947, 6)` | `2,22 × 10⁻¹⁶` |
 
 - **Olasılık ve test doğrulaması:** 8 koşunun tamamında olasılık matrisleri beklenen boyutta ve satır toplamları `float64` makine hassasiyetinde (`≤ 4,44 × 10⁻¹⁶`) `1,0` olarak doğrulandı. `python -m pytest -q -W error` ile **53 otomatik test** sıfır uyarıyla geçti ([test_supervised_smoke.py](tests/test_supervised_smoke.py) dahil).
+
+## Faz 8 · Active Learning Pool Management
+
+1. **Deterministik başlangıç örneklemesi oluşturuldu.** [src/active_learning/initial_sampling.py](src/active_learning/initial_sampling.py) içinde `sample_initial_indices`, eğitim havuzunun `%5`'ini sınıf oranlarını koruyarak ve her sınıftan en az bir örnek garanti ederek seçiyor. Aynı `seed` değeriyle çağrılan tüm stratejiler birebir aynı başlangıç etiketli indeks dizisini alıyor.
+2. **İzole `Oracle` eklendi.** [src/active_learning/oracle.py](src/active_learning/oracle.py), tüm gerçek eğitim etiketlerini salt-okunur özel bir dizide (`__ground_truth`) saklıyor; dışarıdan doğrudan etiket erişimini kapatıyor ve `query(indices)` üzerinden yalnızca istenen benzersiz indekslerin gerçek etiketlerini döndürüyor. Daha önce sorgulanmış veya yinelenen indekslerin yeniden sorgulanması engelleniyor.
+3. **Havuz yöneticisi (`PoolManager`) geliştirildi.** [src/active_learning/pool_manager.py](src/active_learning/pool_manager.py); `get_labeled_data()`, `get_unlabeled_data()`, `get_unlabeled_indices()`, `add_labeled_samples(indices, labels)` ve `get_labeled_ratio()` işlemlerini, ek olarak yerel strateji konumlarını küresel havuz indekslerine çeviren `resolve_unlabeled_positions()` ve senkronize başlatıcı `initialize_active_learning_pool()` yardımcılarını sağlıyor. Etiketlenen her örnek atomik biçimde etiketsiz havuzdan çıkarılıp etiketli havuza ekleniyor ve tekrar seçilmesi engelleniyor.
+
+### Gerçek veri setlerinde doğrulanan %5 başlangıç havuzları (`seed=42`)
+
+| Veri seti | Toplam eğitim | Etiketli (%5) | Etiketsiz (%95) | Kapsanan sınıf | Sınıf başına başlangıç sayısı | Oracle sorgu |
+| --- | ---: | ---: | ---: | :---: | --- | ---: |
+| Digits | `1.437` | `72` (`%5,01`) | `1.365` | `10 / 10` | `[7, 8, 7, 8, 7, 7, 7, 7, 7, 7]` | `72` |
+| UCI HAR | `7.352` | `368` (`%5,01`) | `6.984` | `6 / 6` | `[61, 54, 50, 64, 69, 70]` | `368` |
+
+- **Doğrulama:** [test_pool_management.py](tests/test_pool_management.py); sınıf kapsamı ve seed tekrarlanabilirliğini, `Oracle` etiket izolasyonu ve tekrar sorgu korumasını, etiketli/etiketsiz havuz ayrıklığını, kopya güvenliğini ve Digits/HAR üzerinde çok turlu etiketleme simülasyonlarını doğruluyor. `python -m pytest -q -W error` ile **58 otomatik test** sıfır uyarıyla geçti.
