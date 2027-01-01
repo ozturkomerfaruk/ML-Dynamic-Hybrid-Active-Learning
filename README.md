@@ -10,9 +10,9 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1–4** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), her iki veri setinin eksiksiz keşifsel veri analizi (EDA tabloları, korelasyon analizi, 2B PCA görselleştirmeleri), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı (`data/processed/` kalıcı kayıt ve geri yükleme) ve 35 otomatik test çalışıyor.
+**Faz 1–5** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), her iki veri setinin eksiksiz keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory` (**Logistic Regression**, **Random Forest**, **SVM**, **XGBoost**) ve 46 otomatik test çalışıyor.
 
-Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; sınıflandırıcılar, değerlendirme motoru, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
+Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; değerlendirme motoru, gerçek veri setleri üzerinde sınıflandırma smoke testi, aktif öğrenme havuzu, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
@@ -27,7 +27,8 @@ Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs
 | Ortak `Dataset` veri modeli, Digits/HAR yükleyicileri ve factory nerede? | [base.py](src/datasets/base.py), [digits.py](src/datasets/digits.py), [har.py](src/datasets/har.py), [dataset_factory.py](src/datasets/dataset_factory.py) |
 | Keşifsel veri analizi (EDA) modülü, grafik üreteci ve çıktıları nerede? | [eda.py](src/analysis/eda.py), [eda_plots.py](src/visualization/eda_plots.py), [eda_summary.json](results/eda/eda_summary.json), [EDA çıktıları](results/eda) |
 | Sızıntısız `StandardScaler` ön işleme ve veri saklama/yükleme nerede? | [preprocessor.py](src/preprocessing/preprocessor.py) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py) |
+| Ortak sınıflandırıcı arayüzü, dört model ve `ModelFactory` nerede? | [base.py](src/models/base.py), [logistic_regression.py](src/models/logistic_regression.py), [random_forest.py](src/models/random_forest.py), [svm.py](src/models/svm.py), [xgboost_model.py](src/models/xgboost_model.py), [model_factory.py](src/models/model_factory.py) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -155,3 +156,23 @@ python -m pytest -q -W error
 
 - **Veri sızıntısı ve sabit özellik kontrolü:** [test_preprocessing.py](tests/test_preprocessing.py), test kümesi değerleri değiştirildiğinde `scaler.mean_`, `scaler.scale_` ve ölçeklenmiş `X_train` değerlerinin bit-birebir aynı kaldığını; sıfır varyanslı sütunların `NaN`/`Inf` üretmeden `0,0` olarak korunduğunu doğruluyor.
 - **Otomatik testler:** `python -m pytest -q -W error` ile **35 otomatik test** sıfır uyarıyla geçti.
+
+## Faz 5 · Classifier Development
+
+1. **Ortak sınıflandırıcı arayüzü tanımlandı.** Dört modelin aynı sözleşmeyle eğitilip olasılık üretebilmesi için [src/models/base.py](src/models/base.py) içinde `BaseClassifier` soyut taban sınıfı yazıldı. Tüm modeller `fit(X, y)`, `predict(X)` (`int64`) ve `predict_proba(X)` (`float64`, satır toplamları `1,0`) arayüzünü sunuyor; aktif öğrenme alt kümelerinde bazı sınıf indeksleri geçici olarak eksik olsa dahi sütun hizalaması ve kesintisiz etiket eşlemesi otomatik korunuyor.
+2. **Dört sınıflandırıcı YAML parametreleriyle sarmalandı.**
+   - **Logistic Regression** ([src/models/logistic_regression.py](src/models/logistic_regression.py)): `C`, `max_iter` ve `solver` değerlerini YAML'dan alıyor; `scikit-learn 1.10.0` ile uyarı üretmemek için `C` değeri matematiksel olarak eşdeğer `alpha = 1 / C` biçiminde aktarılıyor.
+   - **Random Forest** ([src/models/random_forest.py](src/models/random_forest.py)): Ağaç sayısı (`n_estimators`), `max_depth`, rastgele seed ve CPU iş parçacığı sınırı (`n_jobs`) YAML'dan yönetiliyor.
+   - **SVM** ([src/models/svm.py](src/models/svm.py)): RBF çekirdek (`kernel="rbf"`), `C` ve `gamma` parametrelerini yönetiyor. `probability=True` ayarı, `scikit-learn 1.10.0`'ın `SVC(probability=True)` için önerdiği eşdeğer Platt ölçeklemesi (`CalibratedClassifierCV(SVC(...), method="sigmoid", ensemble=False)`) ile uygulanıyor; küçük havuzlarda sınıf başına örnek sayısı 5'ten azsa CV katman sayısı otomatik uyarlanıyor.
+   - **XGBoost** ([src/models/xgboost_model.py](src/models/xgboost_model.py)): Çok sınıflı sınıflandırma (`objective="multi:softprob"`, ikili durumda `binary:logistic`), `max_depth`, `learning_rate`, `n_estimators`, `tree_method="hist"`, `device="cpu"` ve `n_jobs` sınırı ile CPU üzerinde yapılandırıldı.
+3. **`ModelFactory` eklendi.** [src/models/model_factory.py](src/models/model_factory.py), `ModelFactory.create(name=..., seed=..., config=...)` çağrısıyla kayıtlı dört sınıflandırıcıyı YAML varsayılanları ve isteğe bağlı parametre geçersiz kılmalarıyla tek noktadan üretiyor.
+
+| Model adı | Modül | YAML başlangıç ayarları ([configs/experiment.yaml](configs/experiment.yaml)) |
+| --- | --- | --- |
+| `logistic_regression` | [logistic_regression.py](src/models/logistic_regression.py) | `C=1.0` (`alpha=1.0`), `max_iter=1000`, `solver=lbfgs` |
+| `random_forest` | [random_forest.py](src/models/random_forest.py) | `n_estimators=200`, `max_depth=null`, `n_jobs=2` |
+| `svm` | [svm.py](src/models/svm.py) | `kernel=rbf`, `C=1.0`, `gamma=scale`, `probability=true` |
+| `xgboost` | [xgboost_model.py](src/models/xgboost_model.py) | `n_estimators=200`, `max_depth=6`, `learning_rate=0.1`, `device=cpu`, `n_jobs=2` |
+
+- **Doğrulama:** [test_models.py](tests/test_models.py), dört modelin ortak `fit`/`predict`/`predict_proba` sözleşmesini, satır toplamı `1,0` olan sonlu olasılık matrislerini, sabit seed determinizmini, YAML parametre ve CPU `n_jobs` sınırlarını, küçük/kesintili etiket kümelerini ve hata durumlarını sentetik veri üzerinde doğruluyor. Gerçek Digits/HAR veri setleri üzerinde model değerlendirmesi henüz çalıştırılmadı.
+- **Otomatik testler:** `python -m pytest -q -W error` ile **46 otomatik test** sıfır uyarıyla geçti.
