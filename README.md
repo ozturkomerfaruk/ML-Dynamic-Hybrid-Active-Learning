@@ -10,9 +10,9 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1 ve Faz 2** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri setlerini tek arayüzle yükleyen veri yönetimi katmanı (`Dataset`, `DatasetFactory`) ve 27 otomatik test çalışıyor.
+**Faz 1, Faz 2 ve Faz 3** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri setlerini tek arayüzle yükleyen veri yönetimi katmanı (`Dataset`, `DatasetFactory`), her iki veri setinin eksiksiz keşifsel veri analizi (EDA tabloları, korelasyon analizi ve 2B PCA görselleştirmeleri) ve 31 otomatik test çalışıyor.
 
-Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; keşifsel veri analizi, ön işleme, sınıflandırıcılar, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
+Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; veri ön işleme, sınıflandırıcılar, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
@@ -25,7 +25,8 @@ Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs
 | Deterministik seed ve alt-seed yönetimi nasıl çalışıyor? | [src/utils/seed.py](src/utils/seed.py) |
 | Python ortamı ve bağımlılık doğrulaması nasıl çalıştırılır? | [src/utils/environment.py](src/utils/environment.py) |
 | Ortak `Dataset` veri modeli, Digits/HAR yükleyicileri ve factory nerede? | [base.py](src/datasets/base.py), [digits.py](src/datasets/digits.py), [har.py](src/datasets/har.py), [dataset_factory.py](src/datasets/dataset_factory.py) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py) |
+| Keşifsel veri analizi (EDA) modülü, grafik üreteci ve çıktıları nerede? | [eda.py](src/analysis/eda.py), [eda_plots.py](src/visualization/eda_plots.py), [eda_summary.json](results/eda/eda_summary.json), [EDA çıktıları](results/eda) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -79,3 +80,50 @@ pip check
 - **Katılımcı sızıntısı kontrolü (HAR):** Eğitim katılımcıları (`21` kişi) ile test katılımcılarının (`9` kişi) kesişiminin boş küme (`[]`) olduğu doğrulandı.
 - **Sınıf kapsama ve tekrarlanabilirlik:** Her iki veri setinde tüm sınıflar hem eğitim hem test bölümünde yer alıyor; Digits ayrımı `split_seed=42` ile birebir tekrarlanıyor ve eğitim/test sınıf oranları uyumlu.
 - **Otomatik testler:** `python -m pytest -q -W error` ile **27 otomatik test** sıfır uyarıyla geçti ([test_datasets.py](tests/test_datasets.py) dahil).
+
+## Faz 3 · Exploratory Data Analysis (EDA)
+
+1. **Veri kalitesi ve dağılım analizi modülü geliştirildi.** Model eğitimine geçmeden önce her iki veri setinin yapısını doğrulamak için [src/analysis/eda.py](src/analysis/eda.py) oluşturuldu. Modül; örnek/özellik/sınıf sayılarını, eksik (`NaN`) ve sonsuz (`Inf`) değer kontrollerini, eğitim/test/toplam sınıf dağılımlarını, sınıf dengesizliği oranını (`Imbalance Ratio = max / min`) ve normalize sınıf entropisini, özellik bazlı `min / max / mean / std` istatistiklerini, sabit (sıfır varyanslı) özellik sayısını ve çiftli Pearson korelasyonlarını hesaplıyor.
+2. **Görselleştirme yalnızca analiz amaçlı PCA ile üretildi.** [src/visualization/eda_plots.py](src/visualization/eda_plots.py), her iki veri seti için sınıf dağılımı, özellik ölçek özeti, 2B PCA projeksiyonu ve özellik korelasyon analizi grafiklerini yüksek çözünürlüklü PNG (`300 DPI`) ve vektörel PDF olarak [results/eda/](results/eda) klasörüne kaydediyor. 2B PCA projeksiyonu yalnızca `X_train` üzerinde ölçekleme + PCA ile görsel inceleme için çalıştırıldı; orijinal özellik boyutları (`64` ve `561`) değiştirilmedi.
+
+```bash
+source .venv/bin/activate
+python -W error -m src.analysis.eda
+python -m pytest -q -W error
+```
+
+### Doğrulanan EDA bulguları
+
+| Ölçüt | Digits | UCI HAR |
+| --- | ---: | ---: |
+| Toplam / Eğitim / Test örneği | `1.797` / `1.437` / `360` | `10.299` / `7.352` / `2.947` |
+| Özellik sayısı (sabit özellik) | `64` (`3` sabit sınır pikseli) | `561` (`0` sabit özellik) |
+| Sınıf sayısı | `10` | `6` |
+| Eksik (`NaN`) / Sonsuz (`Inf`) değer | `0` / `0` | `0` / `0` |
+| Global değer aralığı (`min .. max`) | `0,00 .. 16,00` | `-1,00 .. 1,00` |
+| Eğitim özellik ortalaması (`min .. max`) | `0,00 .. 12,16` (ort. `4,90`) | `-0,98 .. 0,83` (ort. `-0,51`) |
+| Eğitim özellik std (`min .. max`) | `0,00 .. 6,53` (ort. `3,68`) | `0,04 .. 0,75` (ort. `0,28`) |
+| Sınıf dengesizliği (`IR`: Eğitim / Test) | `1,05` / `1,06` (norm. entropi `1,000`) | `1,43` / `1,28` (norm. entropi `0,996`) |
+| Aktif özellik çifti sayısı | `1.830` (`61` aktif piksel) | `157.080` (`561` aktif özellik) |
+| Ortalama \|r\| / `\|r\| ≥ 0,80` / `\|r\| ≥ 0,90` | `0,124` / `2` (`%0,11`) / `1` (`%0,05`) | `0,419` / `23.058` (`%14,68`) / `8.206` (`%5,22`) |
+| `\|r\| ≥ 0,95` / `\|r\| ≥ 0,99` çift sayısı | `0` / `0` | `2.281` (`%1,45`) / `207` |
+| 2B PCA açıklanan varyans (`PC1 + PC2`) | `%12,04 + %9,66 = %21,70` | `%50,78 + %6,58 = %57,36` |
+
+- **Ölçek farkı ve sabit pikseller:** Digits piksel yoğunlukları `[0, 16]` aralığında geniş standart sapmalara ve 3 sıfır-varyanslı kenar pikseline sahipken, HAR özellikleri `[-1, 1]` aralığında ancak sıfır merkezli değil (ortalama `-0,51`). Bu farklılık, Öklid uzaklığı kullanan hibrit seçim öncesinde eğitim-içi `StandardScaler` uygulanmasının gerekçesini doğruluyor.
+- **Sınıf dengesi:** Digits neredeyse tam dengeli (`139–146` eğitim örneği/sınıf); HAR hafif dengesiz (`WALKING_DOWNSTAIRS: 986` en küçük, `LAYING: 1.407` en büyük eğitim sınıfı), dolayısıyla değerlendirmede Macro F1 kullanımı yerinde.
+- **HAR korelasyon yapısı ve 2B PCA:** HAR özelliklerinde yoğun çoklu doğrusallık gözlemlendi (`8.206` çiftte `|r| ≥ 0,90`, ör. `tBodyAccMag-*` ile `tGravityAccMag-*` ve `mean`/`sma` çiftlerinde `r = 1,00`). 2B PCA projeksiyonunda tek başına `PC1` varyansın `%50,78`'ini açıklıyor ve durağan aktiviteler (`SITTING`, `STANDING`, `LAYING`) ile yürüyüş aktiviteleri (`WALKING*`) açık biçimde ayrışıyor.
+
+### Üretilen EDA çıktıları ve doğrulama
+
+| Çıktı | Dosya |
+| --- | --- |
+| Tüm özet istatistikler (JSON) | [eda_summary.json](results/eda/eda_summary.json) |
+| Özellik bazlı istatistik tabloları (CSV) | [digits_feature_stats.csv](results/eda/digits_feature_stats.csv), [har_feature_stats.csv](results/eda/har_feature_stats.csv) |
+| En yüksek korelasyonlu özellik çiftleri (CSV) | [digits_top_correlations.csv](results/eda/digits_top_correlations.csv), [har_top_correlations.csv](results/eda/har_top_correlations.csv) |
+| Sınıf dağılımı grafikleri (PNG + PDF) | [digits_class_distribution.png](results/eda/digits_class_distribution.png), [har_class_distribution.png](results/eda/har_class_distribution.png) |
+| Özellik ölçek grafikleri (PNG + PDF) | [digits_feature_distributions.png](results/eda/digits_feature_distributions.png), [har_feature_distributions.png](results/eda/har_feature_distributions.png) |
+| 2B PCA projeksiyon grafikleri (PNG + PDF) | [digits_pca_2d.png](results/eda/digits_pca_2d.png), [har_pca_2d.png](results/eda/har_pca_2d.png) |
+| Korelasyon ısı haritası ve \|r\| dağılımı (PNG + PDF) | [digits_correlation_analysis.png](results/eda/digits_correlation_analysis.png), [har_correlation_analysis.png](results/eda/har_correlation_analysis.png) |
+
+- `python -W error -m src.analysis.eda` her iki veri seti için sıfır uyarıyla tamamlandı.
+- `python -m pytest -q -W error` ile **31 otomatik test** sıfır uyarıyla geçti ([test_eda.py](tests/test_eda.py) dahil; eksik/sonsuz değer tespiti, orijinal boyutların korunması, 561 özellikli HAR korelasyonu ve çıktı üretimi doğrulandı).

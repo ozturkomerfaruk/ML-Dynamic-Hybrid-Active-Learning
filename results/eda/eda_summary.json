@@ -1,0 +1,469 @@
+{
+  "digits": {
+    "name": "digits",
+    "total_samples": 1797,
+    "train_samples": 1437,
+    "test_samples": 360,
+    "num_features": 64,
+    "num_classes": 10,
+    "missing_values": {
+      "train": 0,
+      "test": 0,
+      "total": 0
+    },
+    "infinite_values": {
+      "train": 0,
+      "test": 0,
+      "total": 0
+    },
+    "feature_value_summary": {
+      "train_global_min": 0.0,
+      "train_global_max": 16.0,
+      "all_global_min": 0.0,
+      "all_global_max": 16.0,
+      "train_feature_mean_min": 0.0,
+      "train_feature_mean_max": 12.15866388308977,
+      "train_feature_mean_avg": 4.89509394572025,
+      "train_feature_std_min": 0.0,
+      "train_feature_std_max": 6.531127862009085,
+      "train_feature_std_avg": 3.677449894515245,
+      "constant_features_train": 3,
+      "constant_features_all": 3
+    },
+    "class_distribution": {
+      "train": {
+        "total": 1437,
+        "present_classes": 10,
+        "min_count": 139,
+        "max_count": 146,
+        "imbalance_ratio": 1.0503597122302157,
+        "normalized_entropy": 0.9999534180155083,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "0",
+            "count": 142,
+            "ratio": 0.09881697981906751
+          },
+          {
+            "class_id": 1,
+            "class_name": "1",
+            "count": 146,
+            "ratio": 0.10160055671537926
+          },
+          {
+            "class_id": 2,
+            "class_name": "2",
+            "count": 142,
+            "ratio": 0.09881697981906751
+          },
+          {
+            "class_id": 3,
+            "class_name": "3",
+            "count": 146,
+            "ratio": 0.10160055671537926
+          },
+          {
+            "class_id": 4,
+            "class_name": "4",
+            "count": 145,
+            "ratio": 0.10090466249130133
+          },
+          {
+            "class_id": 5,
+            "class_name": "5",
+            "count": 145,
+            "ratio": 0.10090466249130133
+          },
+          {
+            "class_id": 6,
+            "class_name": "6",
+            "count": 145,
+            "ratio": 0.10090466249130133
+          },
+          {
+            "class_id": 7,
+            "class_name": "7",
+            "count": 143,
+            "ratio": 0.09951287404314545
+          },
+          {
+            "class_id": 8,
+            "class_name": "8",
+            "count": 139,
+            "ratio": 0.09672929714683368
+          },
+          {
+            "class_id": 9,
+            "class_name": "9",
+            "count": 144,
+            "ratio": 0.10020876826722339
+          }
+        ]
+      },
+      "test": {
+        "total": 360,
+        "present_classes": 10,
+        "min_count": 35,
+        "max_count": 37,
+        "imbalance_ratio": 1.0571428571428572,
+        "normalized_entropy": 0.9999329706250345,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "0",
+            "count": 36,
+            "ratio": 0.1
+          },
+          {
+            "class_id": 1,
+            "class_name": "1",
+            "count": 36,
+            "ratio": 0.1
+          },
+          {
+            "class_id": 2,
+            "class_name": "2",
+            "count": 35,
+            "ratio": 0.09722222222222222
+          },
+          {
+            "class_id": 3,
+            "class_name": "3",
+            "count": 37,
+            "ratio": 0.10277777777777777
+          },
+          {
+            "class_id": 4,
+            "class_name": "4",
+            "count": 36,
+            "ratio": 0.1
+          },
+          {
+            "class_id": 5,
+            "class_name": "5",
+            "count": 37,
+            "ratio": 0.10277777777777777
+          },
+          {
+            "class_id": 6,
+            "class_name": "6",
+            "count": 36,
+            "ratio": 0.1
+          },
+          {
+            "class_id": 7,
+            "class_name": "7",
+            "count": 36,
+            "ratio": 0.1
+          },
+          {
+            "class_id": 8,
+            "class_name": "8",
+            "count": 35,
+            "ratio": 0.09722222222222222
+          },
+          {
+            "class_id": 9,
+            "class_name": "9",
+            "count": 36,
+            "ratio": 0.1
+          }
+        ]
+      },
+      "all": {
+        "total": 1797,
+        "present_classes": 10,
+        "min_count": 174,
+        "max_count": 183,
+        "imbalance_ratio": 1.0517241379310345,
+        "normalized_entropy": 0.9999540203632464,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "0",
+            "count": 178,
+            "ratio": 0.09905397885364496
+          },
+          {
+            "class_id": 1,
+            "class_name": "1",
+            "count": 182,
+            "ratio": 0.10127991096271564
+          },
+          {
+            "class_id": 2,
+            "class_name": "2",
+            "count": 177,
+            "ratio": 0.09849749582637729
+          },
+          {
+            "class_id": 3,
+            "class_name": "3",
+            "count": 183,
+            "ratio": 0.1018363939899833
+          },
+          {
+            "class_id": 4,
+            "class_name": "4",
+            "count": 181,
+            "ratio": 0.10072342793544797
+          },
+          {
+            "class_id": 5,
+            "class_name": "5",
+            "count": 182,
+            "ratio": 0.10127991096271564
+          },
+          {
+            "class_id": 6,
+            "class_name": "6",
+            "count": 181,
+            "ratio": 0.10072342793544797
+          },
+          {
+            "class_id": 7,
+            "class_name": "7",
+            "count": 179,
+            "ratio": 0.09961046188091263
+          },
+          {
+            "class_id": 8,
+            "class_name": "8",
+            "count": 174,
+            "ratio": 0.09682804674457429
+          },
+          {
+            "class_id": 9,
+            "class_name": "9",
+            "count": 180,
+            "ratio": 0.1001669449081803
+          }
+        ]
+      }
+    },
+    "correlation_summary": {
+      "num_active_features": 61,
+      "num_constant_features": 3,
+      "num_pairs": 1830,
+      "mean_abs_corr": 0.12406825475199557,
+      "median_abs_corr": 0.07706000903746309,
+      "max_abs_corr": 0.9378931353102017,
+      "pairs_ge_080": 2,
+      "pairs_ge_090": 1,
+      "pairs_ge_095": 0,
+      "pairs_ge_099": 0,
+      "pct_pairs_ge_080": 0.1092896174863388,
+      "pct_pairs_ge_090": 0.0546448087431694,
+      "pct_pairs_ge_095": 0.0
+    },
+    "pca_2d_visualization": {
+      "explained_variance_ratio": [
+        0.12039695277087677,
+        0.09662687423064904
+      ],
+      "cumulative_explained_variance": 0.2170238270015258,
+      "visualization_only": true
+    }
+  },
+  "har": {
+    "name": "har",
+    "total_samples": 10299,
+    "train_samples": 7352,
+    "test_samples": 2947,
+    "num_features": 561,
+    "num_classes": 6,
+    "missing_values": {
+      "train": 0,
+      "test": 0,
+      "total": 0
+    },
+    "infinite_values": {
+      "train": 0,
+      "test": 0,
+      "total": 0
+    },
+    "feature_value_summary": {
+      "train_global_min": -1.0,
+      "train_global_max": 1.0,
+      "all_global_min": -1.0,
+      "all_global_max": 1.0,
+      "train_feature_mean_min": -0.9840589394636846,
+      "train_feature_mean_max": 0.8304335499895801,
+      "train_feature_mean_avg": -0.5083650377341115,
+      "train_feature_std_min": 0.04080774900794771,
+      "train_feature_std_max": 0.7516817689278786,
+      "train_feature_std_avg": 0.28367407021456303,
+      "constant_features_train": 0,
+      "constant_features_all": 0
+    },
+    "class_distribution": {
+      "train": {
+        "total": 7352,
+        "present_classes": 6,
+        "min_count": 986,
+        "max_count": 1407,
+        "imbalance_ratio": 1.4269776876267748,
+        "normalized_entropy": 0.9956008010394325,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "WALKING",
+            "count": 1226,
+            "ratio": 0.16675734494015235
+          },
+          {
+            "class_id": 1,
+            "class_name": "WALKING_UPSTAIRS",
+            "count": 1073,
+            "ratio": 0.1459466811751904
+          },
+          {
+            "class_id": 2,
+            "class_name": "WALKING_DOWNSTAIRS",
+            "count": 986,
+            "ratio": 0.13411316648531013
+          },
+          {
+            "class_id": 3,
+            "class_name": "SITTING",
+            "count": 1286,
+            "ratio": 0.1749183895538629
+          },
+          {
+            "class_id": 4,
+            "class_name": "STANDING",
+            "count": 1374,
+            "ratio": 0.1868879216539717
+          },
+          {
+            "class_id": 5,
+            "class_name": "LAYING",
+            "count": 1407,
+            "ratio": 0.1913764961915125
+          }
+        ]
+      },
+      "test": {
+        "total": 2947,
+        "present_classes": 6,
+        "min_count": 420,
+        "max_count": 537,
+        "imbalance_ratio": 1.2785714285714285,
+        "normalized_entropy": 0.9981828421399317,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "WALKING",
+            "count": 496,
+            "ratio": 0.168306752629793
+          },
+          {
+            "class_id": 1,
+            "class_name": "WALKING_UPSTAIRS",
+            "count": 471,
+            "ratio": 0.15982354937224297
+          },
+          {
+            "class_id": 2,
+            "class_name": "WALKING_DOWNSTAIRS",
+            "count": 420,
+            "ratio": 0.14251781472684086
+          },
+          {
+            "class_id": 3,
+            "class_name": "SITTING",
+            "count": 491,
+            "ratio": 0.166610111978283
+          },
+          {
+            "class_id": 4,
+            "class_name": "STANDING",
+            "count": 532,
+            "ratio": 0.18052256532066507
+          },
+          {
+            "class_id": 5,
+            "class_name": "LAYING",
+            "count": 537,
+            "ratio": 0.18221920597217509
+          }
+        ]
+      },
+      "all": {
+        "total": 10299,
+        "present_classes": 6,
+        "min_count": 1406,
+        "max_count": 1944,
+        "imbalance_ratio": 1.3826458036984353,
+        "normalized_entropy": 0.9965029959141158,
+        "per_class": [
+          {
+            "class_id": 0,
+            "class_name": "WALKING",
+            "count": 1722,
+            "ratio": 0.16720069909699972
+          },
+          {
+            "class_id": 1,
+            "class_name": "WALKING_UPSTAIRS",
+            "count": 1544,
+            "ratio": 0.14991746771531217
+          },
+          {
+            "class_id": 2,
+            "class_name": "WALKING_DOWNSTAIRS",
+            "count": 1406,
+            "ratio": 0.13651810855422858
+          },
+          {
+            "class_id": 3,
+            "class_name": "SITTING",
+            "count": 1777,
+            "ratio": 0.17254102340033012
+          },
+          {
+            "class_id": 4,
+            "class_name": "STANDING",
+            "count": 1906,
+            "ratio": 0.18506651131177784
+          },
+          {
+            "class_id": 5,
+            "class_name": "LAYING",
+            "count": 1944,
+            "ratio": 0.1887561899213516
+          }
+        ]
+      }
+    },
+    "correlation_summary": {
+      "num_active_features": 561,
+      "num_constant_features": 0,
+      "num_pairs": 157080,
+      "mean_abs_corr": 0.4186006213137826,
+      "median_abs_corr": 0.3807108343672444,
+      "max_abs_corr": 1.0,
+      "pairs_ge_080": 23058,
+      "pairs_ge_090": 8206,
+      "pairs_ge_095": 2281,
+      "pairs_ge_099": 207,
+      "pct_pairs_ge_080": 14.679144385026738,
+      "pct_pairs_ge_090": 5.224089635854342,
+      "pct_pairs_ge_095": 1.4521263050674815
+    },
+    "pca_2d_visualization": {
+      "explained_variance_ratio": [
+        0.5078117229128631,
+        0.06580680266812823
+      ],
+      "cumulative_explained_variance": 0.5736185255809914,
+      "visualization_only": true
+    },
+    "subjects": {
+      "train_unique": 21,
+      "test_unique": 9,
+      "overlap_count": 0
+    }
+  }
+}
