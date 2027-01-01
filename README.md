@@ -10,9 +10,9 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1–5** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), her iki veri setinin eksiksiz keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory` (**Logistic Regression**, **Random Forest**, **SVM**, **XGBoost**) ve 46 otomatik test çalışıyor.
+**Faz 1–6** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), her iki veri setinin eksiksiz keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory` (**Logistic Regression**, **Random Forest**, **SVM**, **XGBoost**), bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`, süre ölçüm yardımcıları) ve 51 otomatik test çalışıyor.
 
-Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; değerlendirme motoru, gerçek veri setleri üzerinde sınıflandırma smoke testi, aktif öğrenme havuzu, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
+Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; gerçek veri setleri üzerinde sınıflandırma smoke testi, aktif öğrenme havuzu, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
@@ -28,7 +28,8 @@ Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs
 | Keşifsel veri analizi (EDA) modülü, grafik üreteci ve çıktıları nerede? | [eda.py](src/analysis/eda.py), [eda_plots.py](src/visualization/eda_plots.py), [eda_summary.json](results/eda/eda_summary.json), [EDA çıktıları](results/eda) |
 | Sızıntısız `StandardScaler` ön işleme ve veri saklama/yükleme nerede? | [preprocessor.py](src/preprocessing/preprocessor.py) |
 | Ortak sınıflandırıcı arayüzü, dört model ve `ModelFactory` nerede? | [base.py](src/models/base.py), [logistic_regression.py](src/models/logistic_regression.py), [random_forest.py](src/models/random_forest.py), [svm.py](src/models/svm.py), [xgboost_model.py](src/models/xgboost_model.py), [model_factory.py](src/models/model_factory.py) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py) |
+| Değerlendirme motoru (`Evaluator`), `EvaluationResult` ve süre ölçümü nerede? | [result.py](src/evaluation/result.py), [evaluator.py](src/evaluation/evaluator.py) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -176,3 +177,9 @@ python -m pytest -q -W error
 
 - **Doğrulama:** [test_models.py](tests/test_models.py), dört modelin ortak `fit`/`predict`/`predict_proba` sözleşmesini, satır toplamı `1,0` olan sonlu olasılık matrislerini, sabit seed determinizmini, YAML parametre ve CPU `n_jobs` sınırlarını, küçük/kesintili etiket kümelerini ve hata durumlarını sentetik veri üzerinde doğruluyor. Gerçek Digits/HAR veri setleri üzerinde model değerlendirmesi henüz çalıştırılmadı.
 - **Otomatik testler:** `python -m pytest -q -W error` ile **46 otomatik test** sıfır uyarıyla geçti.
+
+## Faz 6 · Evaluation Engine
+
+1. **Ortak sonuç veri modeli oluşturuldu.** [src/evaluation/result.py](src/evaluation/result.py) içinde `EvaluationResult(accuracy, precision, recall, f1_score, training_time, selection_time, inference_time, confusion_matrix)` dataclass'ı tanımlandı. Kurucu doğrulaması metriklerin `[0, 1]` aralığında, sürelerin negatif olmayan sonlu değerlerde ve karışıklık matrisinin kare tamsayı matris olmasını garanti ediyor; `to_dict()` metodu CSV/JSON kaydı için düz sözlük üretiyor.
+2. **Bağımsız değerlendirme motoru ve süre ölçüm araçları geliştirildi.** [src/evaluation/evaluator.py](src/evaluation/evaluator.py) içinde `Evaluator`, herhangi bir sınıflandırıcı için `Accuracy`, `Macro Precision`, `Macro Recall`, `Macro F1` (`zero_division=0.0` ile sabit sınıf listesi üzerinde uyarısız) ve `Confusion Matrix` hesaplıyor. Monoton yüksek çözünürlüklü süre ölçümü için `time.perf_counter()` tabanlı `Timer`, `measure_callable`, `measure_training` ve `measure_selection` yardımcıları eklendi; `Evaluator.evaluate()` çıkarım süresini, `Evaluator.fit_and_evaluate()` eğitim ve değerlendirmeyi tek çağrıda ölçüyor.
+3. **Doğrulama:** [test_evaluation.py](tests/test_evaluation.py) elle hesaplanan çok sınıflı metrikleri ve karışıklık matrisini, hiç tahmin edilmeyen sınıf durumunda uyarısız `zero_division=0.0` davranışını, eğitim/seçim süre ölçümlerini, `ModelFactory` ile uçtan uca `fit_and_evaluate` entegrasyonunu ve sınır/hata kontrollerini doğruluyor. `python -m pytest -q -W error` ile **51 otomatik test** sıfır uyarıyla geçti.
