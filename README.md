@@ -10,16 +10,16 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1–13** tamamlandı (uçtan uca çalışan ilk aktif öğrenme prototipi doğrulandı). Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle altyapısı (`PoolManager`, `Oracle`), ortak strateji arayüzü (`BaseStrategy`, `StrategyRegistry`), altı referans strateji, önerilen **Dynamic Hybrid** ve iki ablation stratejisi, uçtan uca **ActiveLearner** motoru, **Faz 13 Digits + Logistic Regression (%5 → %10) prototipi** ve 88 otomatik test çalışıyor.
+**Faz 1–14** tamamlandı (ana deney konfigürasyonu eğitim-içi doğrulama ve Apple M2 bellek/süre profiliyle donduruldu). Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle/motor altyapısı (`ActiveLearner`, `ResultLogger`), dokuz seçim stratejisi (`6` referans + `Dynamic Hybrid` + `2` ablation), **Faz 13 Digits prototipi**, **Faz 14 72-koşuluk pilot matrisi / eğitim-içi CV optimizasyonu / dondurulmuş benchmark konfigürasyonu** (`configs/frozen_benchmark.yaml`) ve 91 otomatik test çalışıyor.
 
-Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlıdır. Faz 7 tam gözetimli smoke testi ve Faz 13 tek-seed prototipi sistem doğrulaması için çalıştırılmıştır; pilot optimizasyon, 10-seed tam gözetimli referans, 560 koşuluk ana benchmark, duyarlılık ve ablation deneyleri henüz çalıştırılmamıştır.
+Ana deney hiperparametreleri ve donanım sınırları [configs/experiment.yaml](configs/experiment.yaml) ve [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) dosyalarında **dondurulmuştur**. Faz 7 smoke testi, Faz 13 prototipi ve Faz 14 pilot/CV koşuları tamamlanmıştır; otomatik deney yöneticisi, 10-seed tam gözetimli referans (80 koşu), ana aktif öğrenme benchmark'ı (560 koşu), duyarlılık ve ablation deneyleri henüz çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
 | Proje çalışma kuralları nasıl tanımlandı? | [AGENTS.md](AGENTS.md) |
 | Sabitlenen Python bağımlılıkları neler? | [requirements.txt](requirements.txt) |
 | Yerel dosyalar Git'ten nasıl hariç tutuluyor? | [.gitignore](.gitignore) |
-| Başlangıç deney, model, aktif öğrenme ve dizin ayarları nerede? | [configs/experiment.yaml](configs/experiment.yaml) |
+| Dondurulmuş ana deney, model, aktif öğrenme ve donanım ayarları nerede? | [configs/experiment.yaml](configs/experiment.yaml), [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) |
 | YAML yükleme, birleştirme, doğrulama ve dizin oluşturma nerede? | [src/utils/config.py](src/utils/config.py) |
 | Konsol ve dosya loglama altyapısı nasıl kuruluyor? | [src/utils/logging_utils.py](src/utils/logging_utils.py) |
 | Deterministik seed ve alt-seed yönetimi nasıl çalışıyor? | [src/utils/seed.py](src/utils/seed.py) |
@@ -34,7 +34,8 @@ Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs
 | Ortak strateji arayüzü (`BaseStrategy`), kayıt ve 6 referans algoritma nerede? | [base.py](src/strategies/base.py), [registry.py](src/strategies/registry.py), [random_sampling.py](src/strategies/random_sampling.py), [least_confidence.py](src/strategies/least_confidence.py), [margin_sampling.py](src/strategies/margin_sampling.py), [entropy_sampling.py](src/strategies/entropy_sampling.py), [static_diversity.py](src/strategies/static_diversity.py), [query_by_committee.py](src/strategies/query_by_committee.py) |
 | Önerilen Dynamic Hybrid ve ablation stratejileri nerede? | [dynamic_hybrid.py](src/strategies/dynamic_hybrid.py), [static_hybrid.py](src/strategies/static_hybrid.py), [dynamic_diversity.py](src/strategies/dynamic_diversity.py) |
 | Faz 13 uçtan uca prototip betiği, sonuç CSV/JSON ve grafiği nerede? | [prototype.py](src/experiments/prototype.py), [prototype_plots.py](src/visualization/prototype_plots.py), [phase13_prototype_digits_lr.csv](results/tables/phase13_prototype_digits_lr.csv), [phase13_prototype_summary.json](results/tables/phase13_prototype_summary.json), [Macro F1 grafiği](results/figures/phase13_prototype_macro_f1.png) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py), [Strategy Interface](tests/test_strategy_interface.py), [Baselines](tests/test_baseline_strategies.py), [Hybrid](tests/test_hybrid_strategies.py), [Active Learner](tests/test_active_learner.py), [Prototype](tests/test_prototype.py) |
+| Faz 14 pilot, eğitim-içi CV, bellek/süre profili ve çıktıları nerede? | [pilot.py](src/experiments/pilot.py), [phase14_cv_tuning.csv](results/tables/phase14_cv_tuning.csv), [phase14_pilot_runs.csv](results/tables/phase14_pilot_runs.csv), [phase14_pilot_summary.json](results/tables/phase14_pilot_summary.json) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py), [Strategy Interface](tests/test_strategy_interface.py), [Baselines](tests/test_baseline_strategies.py), [Hybrid](tests/test_hybrid_strategies.py), [Active Learner](tests/test_active_learner.py), [Prototype](tests/test_prototype.py), [Pilot](tests/test_pilot.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -297,3 +298,36 @@ python -m pytest -q -W error
 - **Ortak başlangıç:** Üç stratejinin tamamı aynı `72` başlangıç örneğiyle başladı ve 0. turda birebir aynı `0,8506` Macro F1 (`%85,00` Accuracy) üretti; her strateji 5 turda toplam `72` benzersiz yeni örnek seçti.
 - **İndeks örtüşmesi (`72` yeni örnek üzerinden):** `Random ↔ Entropy` `4` ortak örnek (`Jaccard = 0,0286`), `Random ↔ Dynamic Hybrid` `1` ortak örnek (`Jaccard = 0,0070`), `Entropy ↔ Dynamic Hybrid` `28` ortak örnek (`Jaccard = 0,2414`). Bu dağılım, Dynamic Hybrid'in belirsizlik bileşeninden yararlanırken seçilen örneklerin büyük bölümünü dinamik çeşitlilik etkisiyle farklılaştırdığını doğruluyor.
 - **Yeniden üretilebilirlik ve testler:** Prototipin baştan tekrar çalıştırılmasında tüm başlangıç indeksleri, tur bazlı seçilen indeksler/etiketler ve test metrikleri bit-birebir eşleşti (`reproducibility_verified = True`). `python -m pytest -q -W error` ile **88 otomatik test** sıfır uyarıyla geçti ([test_prototype.py](tests/test_prototype.py) dahil).
+
+## Faz 14 · Pilot deney ve optimizasyon
+
+1. **Test sızıntısız eğitim-içi doğrulama (CV) ile hiperparametre değerlendirmesi yapıldı.** [src/experiments/pilot.py](src/experiments/pilot.py), yalnızca `X_train` üzerinde **Digits** için `StratifiedKFold(5)` ve **UCI HAR** için kişi-ayrık `StratifiedGroupKFold(3)` (`train_subjects` gruplu) kullanarak dört modelin aday hiperparametrelerini karşılaştırdı ([phase14_cv_tuning.csv](results/tables/phase14_cv_tuning.csv)).
+2. **Apple M2 (8 GB RAM, 8 çekirdek) kaynak ve hız optimizasyonları uygulandı.**
+   - **Parçalı uzaklık hesabı:** HAR boyutlarında (`3.676 × 3.676 × 561`) `chunk_size ∈ {256, 512, 1024}` karşılaştırıldı; `chunk_size=512` sıfır sayısal farkla en hızlı (`0,118 s`) ve düşük bellekli (`229,7 MiB`) ayar olarak sabitlendi.
+   - **CPU iş parçacığı sınırı:** HAR üzerinde (`n=1.838`) `n_jobs ∈ {1, 2, 4}` ölçüldü; `n_jobs=4` (`8` çekirdeğin yarısı) bellek yükünü güvenli tutarken Random Forest'ı `3,63×` (`1,281 s → 0,353 s`), XGBoost'u `1,78×` (`3,487 s → 1,961 s`) hızlandırdı.
+   - **QBC + SVM optimizasyonu:** [src/strategies/query_by_committee.py](src/strategies/query_by_committee.py) içinde komite üyeleri yalnızca sınıf oyu (`predict()`) ürettiği için SVM komite üyelerinde gereksiz 5-katlı Platt kalibrasyonu kapatıldı (`probability=False`).
+3. **Model hiperparametreleri sabitlendi ve ana deney konfigürasyonu donduruldu.** Eğitim-içi CV sonuçları ve çalışma süresi dengesine göre nihai ayarlar [configs/experiment.yaml](configs/experiment.yaml) dosyasına işlendi ve [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) olarak donduruldu (`config_frozen: true`, `frozen_at_phase: 14`).
+
+| Model | Sabitlenen hiperparametreler | Digits CV Macro F1 | HAR kişi-ayrık CV Macro F1 | Karar gerekçesi |
+| --- | --- | ---: | ---: | --- |
+| `logistic_regression` | `C=1.0`, `max_iter=1000`, `solver=lbfgs` | `0,9693 ± 0,0069` | `0,9218 ± 0,0031` | HAR'da en yüksek ve en düşük varyanslı CV skoru |
+| `random_forest` | `n_estimators=100`, `max_depth=null`, `n_jobs=4` | `0,9720 ± 0,0083` | `0,8974 ± 0,0156` | `200` ağaçla HAR farkı yalnızca `0,0004` iken eğitim `~1,6×` hızlı |
+| `svm` | `kernel=rbf`, `C=1.0`, `gamma=scale`, `probability=true` | `0,9805 ± 0,0056` | `0,9218 ± 0,0034` | Digits'te en yüksek, HAR'da en kararlı (`std=0,0034`) ayar |
+| `xgboost` | `n_estimators=100`, `max_depth=4`, `lr=0.1`, `subsample=0.8`, `colsample_bytree=0.8`, `n_jobs=4` | `0,9679 ± 0,0114` | `0,9150 ± 0,0086` | Başlangıç `200/depth=6` ayarını her iki veri setinde geçti (`+0,80` puan HAR) ve `1,84×` hızlandı |
+
+### 72 koşuluk tam pilot matrisi sonuçları (`Digits` ve `HAR` × `4` model × `9` strateji, `%5 → %10`, `seed=42`)
+
+Dondurulmuş konfigürasyonla tüm 9 strateji (`random`, `least_confidence`, `margin`, `entropy`, `static_diversity`, `qbc`, `dynamic_hybrid`, `static_hybrid`, `dynamic_diversity`), 4 model ve 2 veri seti üzerinde `72` pilot koşunun tamamı `3 dk 43 sn` içinde sıfır hata ve sıfır uyarıyla tamamlandı ([phase14_pilot_runs.csv](results/tables/phase14_pilot_runs.csv), [phase14_pilot_summary.json](results/tables/phase14_pilot_summary.json)).
+
+| Veri seti | Model | Ort. 6-tur eğitim süresi | QBC 5-adım seçim süresi | Dynamic Hybrid 5-adım seçim süresi | Gözlenen tepe RSS |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Digits | Logistic Regression | `0,026 s` | `0,140 s` | `0,013 s` | `446,5 MiB` |
+| Digits | Random Forest | `0,388 s` | `1,968 s` | `0,080 s` | `453,8 MiB` |
+| Digits | SVM | `0,110 s` | `0,239 s` | `0,061 s` | `454,0 MiB` |
+| Digits | XGBoost | `0,654 s` | `2,619 s` | `0,022 s` | `459,8 MiB` |
+| UCI HAR | Logistic Regression | `0,207 s` | `1,184 s` | `1,482 s` | `471,5 MiB` |
+| UCI HAR | Random Forest | `0,748 s` | `3,732 s` | `1,568 s` | `522,4 MiB` |
+| UCI HAR | SVM | `1,081 s` | `13,785 s` | `4,436 s` | `547,2 MiB` |
+| UCI HAR | XGBoost | `7,884 s` | `30,124 s` | `1,320 s` | `1.761,0 MiB` |
+
+- **Bellek ve test doğrulaması:** Tüm 72 pilot koşu boyunca maksimum süreç belleği `1.761,0 MiB` (`1,72 GiB`, 8 GB Apple M2 sınırının oldukça altında) ölçüldü. `python -m pytest -q -W error` ile **91 otomatik test** sıfır uyarıyla geçti ([test_pilot.py](tests/test_pilot.py) dahil).

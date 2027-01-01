@@ -161,11 +161,16 @@ class QueryByCommitteeSampling(BaseStrategy):
         if self._model_builder is not None:
             return self._model_builder(member_seed)
         if isinstance(template_model, BaseClassifier):
+            member_params = dict(template_model.params)
+            # Committee members only produce discrete class votes via predict(),
+            # avoiding redundant 5-fold Platt calibration inside QBC for SVM.
+            if template_model.name == "svm":
+                member_params["probability"] = False
             return ModelFactory.create(
                 name=template_model.name,
                 seed=member_seed,
                 num_classes=template_model.num_classes,
-                **template_model.params,
+                **member_params,
             )
         raise TypeError(
             "QueryByCommitteeSampling requires either a BaseClassifier model or an "

@@ -6,6 +6,26 @@ import importlib
 from typing import Any
 
 _EXPORTS: dict[str, tuple[str, str]] = {
+    "ALL_PILOT_STRATEGIES": ("src.experiments.pilot", "ALL_PILOT_STRATEGIES"),
+    "create_strategy_from_config": (
+        "src.experiments.pilot",
+        "create_strategy_from_config",
+    ),
+    "evaluate_models_within_train_cv": (
+        "src.experiments.pilot",
+        "evaluate_models_within_train_cv",
+    ),
+    "freeze_benchmark_config": (
+        "src.experiments.pilot",
+        "freeze_benchmark_config",
+    ),
+    "get_memory_usage_mb": ("src.experiments.pilot", "get_memory_usage_mb"),
+    "profile_hardware_settings": (
+        "src.experiments.pilot",
+        "profile_hardware_settings",
+    ),
+    "run_phase14_pilot": ("src.experiments.pilot", "run_phase14_pilot"),
+    "run_pilot_matrix": ("src.experiments.pilot", "run_pilot_matrix"),
     "run_prototype_experiment": (
         "src.experiments.prototype",
         "run_prototype_experiment",

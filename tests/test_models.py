@@ -107,10 +107,10 @@ def test_yaml_parameters_and_cpu_thread_limits_are_respected() -> None:
     assert lr.estimator.alpha == pytest.approx(2.0)
 
     rf = ModelFactory.create("random_forest", seed=42, config=config)
-    assert rf.get_params()["n_estimators"] == 200
-    assert rf.get_params()["n_jobs"] == 2
+    assert rf.get_params()["n_estimators"] == config["models"]["random_forest"]["n_estimators"]
+    assert rf.get_params()["n_jobs"] == config["models"]["random_forest"]["n_jobs"]
     rf.fit(X_train, y_train)
-    assert rf.estimator.n_jobs == 2
+    assert rf.estimator.n_jobs == config["models"]["random_forest"]["n_jobs"]
 
     svm = ModelFactory.create("svm", seed=42, config=config, C=2.0, gamma="auto")
     svm.fit(X_train, y_train)
@@ -121,10 +121,10 @@ def test_yaml_parameters_and_cpu_thread_limits_are_respected() -> None:
     xgb = ModelFactory.create("xgboost", seed=42, config=config, n_estimators=12)
     xgb.fit(X_train, y_train)
     assert xgb.estimator.n_estimators == 12
-    assert xgb.estimator.max_depth == 6
-    assert xgb.estimator.learning_rate == pytest.approx(0.1)
+    assert xgb.estimator.max_depth == config["models"]["xgboost"]["max_depth"]
+    assert xgb.estimator.learning_rate == pytest.approx(config["models"]["xgboost"]["learning_rate"])
     assert xgb.estimator.device == "cpu"
-    assert xgb.estimator.n_jobs == 2
+    assert xgb.estimator.n_jobs == config["models"]["xgboost"]["n_jobs"]
     assert xgb.estimator.objective == "multi:softprob"
 
 

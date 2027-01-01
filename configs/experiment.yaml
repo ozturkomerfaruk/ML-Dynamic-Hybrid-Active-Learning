@@ -1,6 +1,8 @@
 project:
   name: ML-Dynamic-Hybrid-Active-Learning
   seed: 42
+  config_frozen: true
+  frozen_at_phase: 14
   seeds:
     - 42
     - 123
@@ -14,7 +16,7 @@ project:
     - 6060
 
 hardware:
-  n_jobs: 2
+  n_jobs: 4
   distance_chunk_size: 512
 
 paths:
@@ -84,21 +86,23 @@ models:
     max_iter: 1000
     solver: lbfgs
   random_forest:
-    n_estimators: 200
+    n_estimators: 100
     max_depth: null
-    n_jobs: 2
+    n_jobs: 4
   svm:
     kernel: rbf
     C: 1.0
     gamma: scale
     probability: true
   xgboost:
-    n_estimators: 200
-    max_depth: 6
+    n_estimators: 100
+    max_depth: 4
     learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
     tree_method: hist
     device: cpu
-    n_jobs: 2
+    n_jobs: 4
     eval_metric: mlogloss
 
 strategies:
