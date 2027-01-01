@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__random_forest__random__seed2024__32e98878",
+  "run_uuid": "2f425a3d3cab47638f4a17f8e58793a1",
+  "dataset": "digits",
+  "model": "random_forest",
+  "strategy": "random",
+  "strategy_folder": "random",
+  "seed": 2024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:17:56+00:00",
+  "finished_at": "2027-01-01T12:18:00+00:00",
+  "duration_s": 4.193439249997027,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/random_forest/random/seed_2024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,29 @@
+experiment_id: har__random_forest__margin__seed456__c822245e
+run_uuid: b66e06dc9fc246a9a3c44a6b24466c42
+dataset: har
+model: random_forest
+strategy: margin
+strategy_folder: margin
+seed: 456
+alpha: null
+initial_labeled_ratio: 0.05
+target_budget_ratio: 0.5
+batch_ratio: 0.01
+reporting_budgets:
+- 0.05
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+- 0.3
+- 0.35
+- 0.4
+- 0.45
+- 0.5
+hardware:
+  n_jobs: 4
+  distance_chunk_size: 512
+model_params:
+  n_estimators: 100
+  max_depth: null
+  n_jobs: 4

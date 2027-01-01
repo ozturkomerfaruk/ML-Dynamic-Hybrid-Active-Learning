@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__svm__random__seed2024__9f5396b3",
+  "run_uuid": "b0e2aed129df409ca2ee13acde074aac",
+  "dataset": "har",
+  "model": "svm",
+  "strategy": "random",
+  "strategy_folder": "random",
+  "seed": 2024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T13:44:06+00:00",
+  "finished_at": "2027-01-01T13:45:31+00:00",
+  "duration_s": 84.97573629099861,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/svm/random/seed_2024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

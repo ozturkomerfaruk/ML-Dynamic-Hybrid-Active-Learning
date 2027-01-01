@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__random_forest__static_diversity__seed5050__aa26400b",
+  "run_uuid": "b4e0962a324c41dd8dee8ef5373bbccd",
+  "dataset": "har",
+  "model": "random_forest",
+  "strategy": "static_diversity",
+  "strategy_folder": "static_diversity",
+  "seed": 5050,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T13:14:38+00:00",
+  "finished_at": "2027-01-01T13:15:02+00:00",
+  "duration_s": 23.239721208003175,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/random_forest/static_diversity/seed_5050",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

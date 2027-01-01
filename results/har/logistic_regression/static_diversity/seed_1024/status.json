@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__logistic_regression__static_diversity__seed1024__2b702a27",
+  "run_uuid": "f8bfd22d6bd54840826bda886c825ea0",
+  "dataset": "har",
+  "model": "logistic_regression",
+  "strategy": "static_diversity",
+  "strategy_folder": "static_diversity",
+  "seed": 1024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:49:10+00:00",
+  "finished_at": "2027-01-01T12:49:16+00:00",
+  "duration_s": 6.147673750001559,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/logistic_regression/static_diversity/seed_1024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

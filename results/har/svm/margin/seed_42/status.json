@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__svm__margin__seed42__80e8a8e4",
+  "run_uuid": "f658b307f92843978eb129c17b25221d",
+  "dataset": "har",
+  "model": "svm",
+  "strategy": "margin",
+  "strategy_folder": "margin",
+  "seed": 42,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T14:17:38+00:00",
+  "finished_at": "2027-01-01T14:20:15+00:00",
+  "duration_s": 156.61169362500004,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/svm/margin/seed_42",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,29 @@
+experiment_id: digits__logistic_regression__static_diversity__seed1024__52ae66ea
+run_uuid: b9fda2052f9947f2868fdc2cef887041
+dataset: digits
+model: logistic_regression
+strategy: static_diversity
+strategy_folder: static_diversity
+seed: 1024
+alpha: null
+initial_labeled_ratio: 0.05
+target_budget_ratio: 0.5
+batch_ratio: 0.01
+reporting_budgets:
+- 0.05
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+- 0.3
+- 0.35
+- 0.4
+- 0.45
+- 0.5
+hardware:
+  n_jobs: 4
+  distance_chunk_size: 512
+model_params:
+  C: 1.0
+  max_iter: 1000
+  solver: lbfgs

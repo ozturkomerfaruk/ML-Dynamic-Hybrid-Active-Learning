@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__xgboost__static_diversity__seed456__fd7eefb2",
+  "run_uuid": "27d79705c5c245e88e814e00962f0338",
+  "dataset": "digits",
+  "model": "xgboost",
+  "strategy": "static_diversity",
+  "strategy_folder": "static_diversity",
+  "seed": 456,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:35:37+00:00",
+  "finished_at": "2027-01-01T12:35:45+00:00",
+  "duration_s": 7.841999000000214,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/xgboost/static_diversity/seed_456",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

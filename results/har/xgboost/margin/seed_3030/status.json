@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__xgboost__margin__seed3030__34d57dcd",
+  "run_uuid": "cba9313bfc7747eb85227cea09712ee8",
+  "dataset": "har",
+  "model": "xgboost",
+  "strategy": "margin",
+  "strategy_folder": "margin",
+  "seed": 3030,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T17:48:54+00:00",
+  "finished_at": "2027-01-01T17:50:56+00:00",
+  "duration_s": 121.80541954199725,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/xgboost/margin/seed_3030",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

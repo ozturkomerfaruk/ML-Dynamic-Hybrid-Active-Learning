@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__svm__entropy__seed123__e94080be",
+  "run_uuid": "563deb89350944bea504a957c0e31ce5",
+  "dataset": "har",
+  "model": "svm",
+  "strategy": "entropy",
+  "strategy_folder": "entropy",
+  "seed": 123,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T14:47:03+00:00",
+  "finished_at": "2027-01-01T14:49:49+00:00",
+  "duration_s": 165.55524487500224,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/svm/entropy/seed_123",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

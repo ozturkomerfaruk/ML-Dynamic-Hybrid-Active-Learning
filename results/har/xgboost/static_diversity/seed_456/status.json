@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__xgboost__static_diversity__seed456__577f308a",
+  "run_uuid": "dfcc9b40167c4bcc9c4652a1b493e28b",
+  "dataset": "har",
+  "model": "xgboost",
+  "strategy": "static_diversity",
+  "strategy_folder": "static_diversity",
+  "seed": 456,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T18:20:48+00:00",
+  "finished_at": "2027-01-01T18:22:30+00:00",
+  "duration_s": 101.97179674999643,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/xgboost/static_diversity/seed_456",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

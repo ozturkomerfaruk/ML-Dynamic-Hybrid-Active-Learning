@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__logistic_regression__margin__seed42__dd61b85b",
+  "run_uuid": "87845b09ab494ea799cda1a83e77b7a9",
+  "dataset": "har",
+  "model": "logistic_regression",
+  "strategy": "margin",
+  "strategy_folder": "margin",
+  "seed": 42,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:46:22+00:00",
+  "finished_at": "2027-01-01T12:46:30+00:00",
+  "duration_s": 7.162381125002867,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/logistic_regression/margin/seed_42",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

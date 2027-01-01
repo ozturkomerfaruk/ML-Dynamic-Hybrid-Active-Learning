@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__logistic_regression__static_diversity__seed1024__52ae66ea",
+  "run_uuid": "b9fda2052f9947f2868fdc2cef887041",
+  "dataset": "digits",
+  "model": "logistic_regression",
+  "strategy": "static_diversity",
+  "strategy_folder": "static_diversity",
+  "seed": 1024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:17:04+00:00",
+  "finished_at": "2027-01-01T12:17:04+00:00",
+  "duration_s": 0.46600725000098464,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/logistic_regression/static_diversity/seed_1024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

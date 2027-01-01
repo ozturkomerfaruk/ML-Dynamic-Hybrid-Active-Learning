@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__svm__qbc__seed456__b6b9c5a3",
+  "run_uuid": "bc9b2b159add482fa68794a133963d7d",
+  "dataset": "digits",
+  "model": "svm",
+  "strategy": "qbc",
+  "strategy_folder": "qbc",
+  "seed": 456,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:29:05+00:00",
+  "finished_at": "2027-01-01T12:29:12+00:00",
+  "duration_s": 7.059407583998109,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/svm/qbc/seed_456",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

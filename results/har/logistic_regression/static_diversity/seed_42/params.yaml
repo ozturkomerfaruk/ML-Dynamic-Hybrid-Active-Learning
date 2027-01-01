@@ -1,0 +1,29 @@
+experiment_id: har__logistic_regression__static_diversity__seed42__cd9d7a03
+run_uuid: 24ce24d49b974b538e52fbe0f957c916
+dataset: har
+model: logistic_regression
+strategy: static_diversity
+strategy_folder: static_diversity
+seed: 42
+alpha: null
+initial_labeled_ratio: 0.05
+target_budget_ratio: 0.5
+batch_ratio: 0.01
+reporting_budgets:
+- 0.05
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+- 0.3
+- 0.35
+- 0.4
+- 0.45
+- 0.5
+hardware:
+  n_jobs: 4
+  distance_chunk_size: 512
+model_params:
+  C: 1.0
+  max_iter: 1000
+  solver: lbfgs

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__xgboost__margin__seed789__6b89fe2f",
+  "run_uuid": "0378191357ad4d809cd294922a6c9fee",
+  "dataset": "digits",
+  "model": "xgboost",
+  "strategy": "margin",
+  "strategy_folder": "margin",
+  "seed": 789,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:33:17+00:00",
+  "finished_at": "2027-01-01T12:33:25+00:00",
+  "duration_s": 7.8131500000017695,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/xgboost/margin/seed_789",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

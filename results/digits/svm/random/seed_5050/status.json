@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__svm__random__seed5050__0ee71e5b",
+  "run_uuid": "5aff31e3b67842af9c969b4b778b3871",
+  "dataset": "digits",
+  "model": "svm",
+  "strategy": "random",
+  "strategy_folder": "random",
+  "seed": 5050,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:26:39+00:00",
+  "finished_at": "2027-01-01T12:26:42+00:00",
+  "duration_s": 2.57773158299824,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/svm/random/seed_5050",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__xgboost__least_confidence__seed6060__129aa827",
+  "run_uuid": "0f7bd8abdcac42d892da038efb1bf504",
+  "dataset": "har",
+  "model": "xgboost",
+  "strategy": "least_confidence",
+  "strategy_folder": "least_confidence",
+  "seed": 6060,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T17:34:43+00:00",
+  "finished_at": "2027-01-01T17:36:42+00:00",
+  "duration_s": 118.60721529200237,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/xgboost/least_confidence/seed_6060",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

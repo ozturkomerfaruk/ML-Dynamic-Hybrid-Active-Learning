@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__logistic_regression__random__seed1024__2ea4a73c",
+  "run_uuid": "1e7beb34c37b45479b02ff0c0b545176",
+  "dataset": "digits",
+  "model": "logistic_regression",
+  "strategy": "random",
+  "strategy_folder": "random",
+  "seed": 1024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:16:44+00:00",
+  "finished_at": "2027-01-01T12:16:44+00:00",
+  "duration_s": 0.357800583999051,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/logistic_regression/random/seed_1024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

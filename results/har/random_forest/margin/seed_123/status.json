@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__random_forest__margin__seed123__eb8495b6",
+  "run_uuid": "0da75130ded64ac79b938ad08101eeef",
+  "dataset": "har",
+  "model": "random_forest",
+  "strategy": "margin",
+  "strategy_folder": "margin",
+  "seed": 123,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T13:04:41+00:00",
+  "finished_at": "2027-01-01T13:05:02+00:00",
+  "duration_s": 21.568871375002345,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/random_forest/margin/seed_123",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

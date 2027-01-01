@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__random_forest__random__seed456__86776684",
+  "run_uuid": "a35e9426e93a4e16b848cd12f9389532",
+  "dataset": "har",
+  "model": "random_forest",
+  "strategy": "random",
+  "strategy_folder": "random",
+  "seed": 456,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:58:15+00:00",
+  "finished_at": "2027-01-01T12:58:34+00:00",
+  "duration_s": 18.550606916000106,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/random_forest/random/seed_456",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__svm__least_confidence__seed3030__fa8cf68b",
+  "run_uuid": "884ba4def9e94a4a8848247447221485",
+  "dataset": "digits",
+  "model": "svm",
+  "strategy": "least_confidence",
+  "strategy_folder": "least_confidence",
+  "seed": 3030,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:27:05+00:00",
+  "finished_at": "2027-01-01T12:27:08+00:00",
+  "duration_s": 3.2635219170006167,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/svm/least_confidence/seed_3030",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__random_forest__dynamic_hybrid__seed6060__4e170df1",
+  "run_uuid": "7ff9ca25ba914834a2cef99f048cafe6",
+  "dataset": "har",
+  "model": "random_forest",
+  "strategy": "dynamic_hybrid",
+  "strategy_folder": "dynamic_hybrid",
+  "seed": 6060,
+  "alpha": 0.5,
+  "status": "completed",
+  "started_at": "2027-01-01T13:36:20+00:00",
+  "finished_at": "2027-01-01T13:36:53+00:00",
+  "duration_s": 32.695686125000066,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/random_forest/dynamic_hybrid/seed_6060",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

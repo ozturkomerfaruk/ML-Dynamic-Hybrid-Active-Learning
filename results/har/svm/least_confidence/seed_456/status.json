@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__svm__least_confidence__seed456__48ad810e",
+  "run_uuid": "d42f620656b5438b92c25e29a826b89c",
+  "dataset": "har",
+  "model": "svm",
+  "strategy": "least_confidence",
+  "strategy_folder": "least_confidence",
+  "seed": 456,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T13:56:39+00:00",
+  "finished_at": "2027-01-01T13:59:19+00:00",
+  "duration_s": 159.50065820800228,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/svm/least_confidence/seed_456",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

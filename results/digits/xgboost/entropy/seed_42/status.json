@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__xgboost__entropy__seed42__1540364f",
+  "run_uuid": "1d45258883ce4c6ba80d04ff8bfefd5e",
+  "dataset": "digits",
+  "model": "xgboost",
+  "strategy": "entropy",
+  "strategy_folder": "entropy",
+  "seed": 42,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:34:09+00:00",
+  "finished_at": "2027-01-01T12:34:16+00:00",
+  "duration_s": 7.399574125000072,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/xgboost/entropy/seed_42",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,101 @@
+{
+  "phase": 17,
+  "description": "Main Active Learning Benchmark (2 datasets x 4 classifiers x 7 strategies x 10 seeds = 560 runs).",
+  "config_frozen": true,
+  "total_expected_runs": 560,
+  "completed_runs": 560,
+  "missing_or_incomplete_runs": 0,
+  "executed_this_invocation": 560,
+  "skipped_this_invocation": 0,
+  "failed_this_invocation": 0,
+  "total_rows": 25760,
+  "wall_time_s": 30081.674621249997,
+  "peak_rss_mb": 2599.234375,
+  "block_reports": [
+    {
+      "dataset": "digits",
+      "model": "logistic_regression",
+      "total_specs": 70,
+      "executed_completed": 70,
+      "skipped_completed": 0,
+      "failed": 0,
+      "wall_time_s": 52.82701449999877,
+      "peak_rss_mb": 190.9375
+    },
+    {
+      "dataset": "digits",
+      "model": "random_forest",
+      "total_specs": 70,
+      "executed_completed": 70,
+      "skipped_completed": 0,
+      "failed": 0,
+      "wall_time_s": 522.210426374997,
+      "peak_rss_mb": 214.140625
+    },
+    {
+      "dataset": "digits",
+      "model": "svm",
+      "total_specs": 70,
+      "executed_completed": 70,
+      "skipped_completed": 0,
+      "failed": 0,
+      "wall_time_s": 259.3671724579981,
+      "peak_rss_mb": 214.140625
+    },
+    {
+      "dataset": "digits",
+      "model": "xgboost",
+      "total_specs": 70,
+      "executed_completed": 70,
+      "skipped_completed": 0,
+      "failed": 0,
+      "wall_time_s": 835.7228474999974,
+      "peak_rss_mb": 231.515625
+    },
+    {
+      "dataset": "har",
+      "model": "logistic_regression",
+      "total_specs": 70,
+      "executed_completed": 70,
+      "skipped_completed": 0,
+      "failed": 0,
+      "wall_time_s": 785.5472598330016,
+      "peak_rss_mb": 1033.984375
+    },
+    {
+      "dataset": "har",
+      "model": "random_forest",
+      "total_specs": 70,
+      "executed_completed": 70,
+      "skipped_completed": 0,
+      "failed": 0,
+      "wall_time_s": 2354.860996915999,
+      "peak_rss_mb": 1033.984375
+    },
+    {
+      "dataset": "har",
+      "model": "svm",
+      "total_specs": 70,
+      "executed_completed": 70,
+      "skipped_completed": 0,
+      "failed": 0,
+      "wall_time_s": 12349.918136624998,
+      "peak_rss_mb": 1033.984375
+    },
+    {
+      "dataset": "har",
+      "model": "xgboost",
+      "total_specs": 70,
+      "executed_completed": 70,
+      "skipped_completed": 0,
+      "failed": 0,
+      "wall_time_s": 12918.747036375004,
+      "peak_rss_mb": 2599.234375
+    }
+  ],
+  "artifacts": {
+    "consolidated_csv": "results/tables/main_benchmark_consolidated.csv",
+    "manifest_csv": "results/tables/main_benchmark_manifest.csv",
+    "summary_csv": "results/tables/main_benchmark_summary.csv"
+  }
+}

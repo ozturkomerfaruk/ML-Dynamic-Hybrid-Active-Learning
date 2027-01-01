@@ -1,0 +1,30 @@
+experiment_id: digits__svm__margin__seed789__fcce23ff
+run_uuid: b2b59518bd5840c38be545c505e37f2d
+dataset: digits
+model: svm
+strategy: margin
+strategy_folder: margin
+seed: 789
+alpha: null
+initial_labeled_ratio: 0.05
+target_budget_ratio: 0.5
+batch_ratio: 0.01
+reporting_budgets:
+- 0.05
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+- 0.3
+- 0.35
+- 0.4
+- 0.45
+- 0.5
+hardware:
+  n_jobs: 4
+  distance_chunk_size: 512
+model_params:
+  kernel: rbf
+  C: 1.0
+  gamma: scale
+  probability: true

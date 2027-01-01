@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import hashlib
 import json
 import logging
@@ -517,6 +518,7 @@ class ExperimentManager:
                 restarted_from_incomplete=restarted,
             )
             _atomic_write_json(status_path, completed_status.to_dict())
+            gc.collect()
             return completed_status
 
         except Exception as exc:

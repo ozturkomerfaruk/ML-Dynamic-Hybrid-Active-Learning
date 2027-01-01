@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__random_forest__entropy__seed456__87437476",
+  "run_uuid": "a9e7fe86fad94ae880d976daf594d3fa",
+  "dataset": "digits",
+  "model": "random_forest",
+  "strategy": "entropy",
+  "strategy_folder": "entropy",
+  "seed": 456,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:20:03+00:00",
+  "finished_at": "2027-01-01T12:20:08+00:00",
+  "duration_s": 4.80813012499857,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/random_forest/entropy/seed_456",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__logistic_regression__qbc__seed1024__e67ce65f",
+  "run_uuid": "127596802d594a7a88077ca07a64e654",
+  "dataset": "digits",
+  "model": "logistic_regression",
+  "strategy": "qbc",
+  "strategy_folder": "qbc",
+  "seed": 1024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:17:16+00:00",
+  "finished_at": "2027-01-01T12:17:18+00:00",
+  "duration_s": 2.250630041999102,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/logistic_regression/qbc/seed_1024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

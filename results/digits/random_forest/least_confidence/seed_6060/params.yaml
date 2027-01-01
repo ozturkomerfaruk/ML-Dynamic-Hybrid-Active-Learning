@@ -1,0 +1,29 @@
+experiment_id: digits__random_forest__least_confidence__seed6060__53cd658f
+run_uuid: 5b2d2e987822483baab2ec9a13db7e82
+dataset: digits
+model: random_forest
+strategy: least_confidence
+strategy_folder: least_confidence
+seed: 6060
+alpha: null
+initial_labeled_ratio: 0.05
+target_budget_ratio: 0.5
+batch_ratio: 0.01
+reporting_budgets:
+- 0.05
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+- 0.3
+- 0.35
+- 0.4
+- 0.45
+- 0.5
+hardware:
+  n_jobs: 4
+  distance_chunk_size: 512
+model_params:
+  n_estimators: 100
+  max_depth: null
+  n_jobs: 4

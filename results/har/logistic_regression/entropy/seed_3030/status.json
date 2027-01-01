@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__logistic_regression__entropy__seed3030__5f89c4a8",
+  "run_uuid": "253ab452bdf04fddb96df239a1b5e8c6",
+  "dataset": "har",
+  "model": "logistic_regression",
+  "strategy": "entropy",
+  "strategy_folder": "entropy",
+  "seed": 3030,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:48:16+00:00",
+  "finished_at": "2027-01-01T12:48:23+00:00",
+  "duration_s": 7.087590333998378,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/logistic_regression/entropy/seed_3030",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__logistic_regression__random__seed123__6c217889",
+  "run_uuid": "10a44bcde60244889852c4ccc434da4e",
+  "dataset": "har",
+  "model": "logistic_regression",
+  "strategy": "random",
+  "strategy_folder": "random",
+  "seed": 123,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:44:37+00:00",
+  "finished_at": "2027-01-01T12:44:41+00:00",
+  "duration_s": 3.9686058330007654,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/logistic_regression/random/seed_123",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

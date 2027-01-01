@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__logistic_regression__least_confidence__seed2024__0b37d101",
+  "run_uuid": "f90b8bf610b74106b5019b9ab7359de2",
+  "dataset": "digits",
+  "model": "logistic_regression",
+  "strategy": "least_confidence",
+  "strategy_folder": "least_confidence",
+  "seed": 2024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:16:49+00:00",
+  "finished_at": "2027-01-01T12:16:49+00:00",
+  "duration_s": 0.4719472920005501,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/logistic_regression/least_confidence/seed_2024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__svm__margin__seed2024__0fee98df",
+  "run_uuid": "e98ca5c1a5644dd282701b2fb97ac501",
+  "dataset": "digits",
+  "model": "svm",
+  "strategy": "margin",
+  "strategy_folder": "margin",
+  "seed": 2024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:27:35+00:00",
+  "finished_at": "2027-01-01T12:27:38+00:00",
+  "duration_s": 3.2862179590010783,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/svm/margin/seed_2024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

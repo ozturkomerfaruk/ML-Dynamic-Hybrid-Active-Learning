@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__logistic_regression__least_confidence__seed6060__a7aa6d6e",
+  "run_uuid": "bf0dbda4a7604507aa62aa74d0a1f9ba",
+  "dataset": "har",
+  "model": "logistic_regression",
+  "strategy": "least_confidence",
+  "strategy_folder": "least_confidence",
+  "seed": 6060,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:46:15+00:00",
+  "finished_at": "2027-01-01T12:46:22+00:00",
+  "duration_s": 7.168051833999925,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/logistic_regression/least_confidence/seed_6060",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

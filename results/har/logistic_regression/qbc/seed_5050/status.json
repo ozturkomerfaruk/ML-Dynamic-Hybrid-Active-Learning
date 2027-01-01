@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__logistic_regression__qbc__seed5050__0c17dd12",
+  "run_uuid": "5dc814932562438b9c7d21a90a7ce326",
+  "dataset": "har",
+  "model": "logistic_regression",
+  "strategy": "qbc",
+  "strategy_folder": "qbc",
+  "seed": 5050,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:53:54+00:00",
+  "finished_at": "2027-01-01T12:54:25+00:00",
+  "duration_s": 31.17837991700071,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/logistic_regression/qbc/seed_5050",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

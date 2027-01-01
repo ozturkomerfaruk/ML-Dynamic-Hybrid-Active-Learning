@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__logistic_regression__margin__seed456__a3bcb243",
+  "run_uuid": "b608f13f93bd4f3f9e394c14f46cd436",
+  "dataset": "digits",
+  "model": "logistic_regression",
+  "strategy": "margin",
+  "strategy_folder": "margin",
+  "seed": 456,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:16:52+00:00",
+  "finished_at": "2027-01-01T12:16:53+00:00",
+  "duration_s": 0.48043124999821885,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/logistic_regression/margin/seed_456",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

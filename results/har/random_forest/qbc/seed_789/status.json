@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__random_forest__qbc__seed789__81d873e0",
+  "run_uuid": "3eb194eb3ef34e9ca584b3555a66e244",
+  "dataset": "har",
+  "model": "random_forest",
+  "strategy": "qbc",
+  "strategy_folder": "qbc",
+  "seed": 789,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T13:20:11+00:00",
+  "finished_at": "2027-01-01T13:21:48+00:00",
+  "duration_s": 96.6640517090018,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/random_forest/qbc/seed_789",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

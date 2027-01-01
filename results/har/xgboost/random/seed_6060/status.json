@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__xgboost__random__seed6060__a2aa0608",
+  "run_uuid": "cbed923b597841f386522d30c72d5b59",
+  "dataset": "har",
+  "model": "xgboost",
+  "strategy": "random",
+  "strategy_folder": "random",
+  "seed": 6060,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T17:16:33+00:00",
+  "finished_at": "2027-01-01T17:18:06+00:00",
+  "duration_s": 92.89279833299952,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/xgboost/random/seed_6060",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

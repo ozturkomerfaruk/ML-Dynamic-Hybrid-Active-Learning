@@ -1,0 +1,35 @@
+experiment_id: har__xgboost__random__seed4040__b8ac783d
+run_uuid: 2eb17ac2061b43f7a01a47098cda312c
+dataset: har
+model: xgboost
+strategy: random
+strategy_folder: random
+seed: 4040
+alpha: null
+initial_labeled_ratio: 0.05
+target_budget_ratio: 0.5
+batch_ratio: 0.01
+reporting_budgets:
+- 0.05
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+- 0.3
+- 0.35
+- 0.4
+- 0.45
+- 0.5
+hardware:
+  n_jobs: 4
+  distance_chunk_size: 512
+model_params:
+  n_estimators: 100
+  max_depth: 4
+  learning_rate: 0.1
+  subsample: 0.8
+  colsample_bytree: 0.8
+  tree_method: hist
+  device: cpu
+  n_jobs: 4
+  eval_metric: mlogloss

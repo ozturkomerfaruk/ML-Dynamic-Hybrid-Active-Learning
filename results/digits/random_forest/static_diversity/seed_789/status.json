@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__random_forest__static_diversity__seed789__2b13787b",
+  "run_uuid": "8459c67d814b4e368539d9a1390030c5",
+  "dataset": "digits",
+  "model": "random_forest",
+  "strategy": "static_diversity",
+  "strategy_folder": "static_diversity",
+  "seed": 789,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:20:55+00:00",
+  "finished_at": "2027-01-01T12:20:59+00:00",
+  "duration_s": 4.265167292000115,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/random_forest/static_diversity/seed_789",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

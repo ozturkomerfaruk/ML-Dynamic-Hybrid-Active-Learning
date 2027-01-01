@@ -1,0 +1,35 @@
+experiment_id: digits__xgboost__static_diversity__seed3030__1f152e0b
+run_uuid: 6c69b2887d094af79cbdd79b84da00d6
+dataset: digits
+model: xgboost
+strategy: static_diversity
+strategy_folder: static_diversity
+seed: 3030
+alpha: null
+initial_labeled_ratio: 0.05
+target_budget_ratio: 0.5
+batch_ratio: 0.01
+reporting_budgets:
+- 0.05
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+- 0.3
+- 0.35
+- 0.4
+- 0.45
+- 0.5
+hardware:
+  n_jobs: 4
+  distance_chunk_size: 512
+model_params:
+  n_estimators: 100
+  max_depth: 4
+  learning_rate: 0.1
+  subsample: 0.8
+  colsample_bytree: 0.8
+  tree_method: hist
+  device: cpu
+  n_jobs: 4
+  eval_metric: mlogloss

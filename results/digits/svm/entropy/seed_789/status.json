@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__svm__entropy__seed789__2ceca7cf",
+  "run_uuid": "b55add618b0141dab3732bf75ab2f4ea",
+  "dataset": "digits",
+  "model": "svm",
+  "strategy": "entropy",
+  "strategy_folder": "entropy",
+  "seed": 789,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:28:02+00:00",
+  "finished_at": "2027-01-01T12:28:05+00:00",
+  "duration_s": 3.2690883750001376,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/svm/entropy/seed_789",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

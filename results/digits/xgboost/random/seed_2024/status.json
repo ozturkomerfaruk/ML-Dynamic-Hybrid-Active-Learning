@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__xgboost__random__seed2024__6a5e731e",
+  "run_uuid": "9607022f8d0d42d6afcbb2250299e62d",
+  "dataset": "digits",
+  "model": "xgboost",
+  "strategy": "random",
+  "strategy_folder": "random",
+  "seed": 2024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:31:09+00:00",
+  "finished_at": "2027-01-01T12:31:15+00:00",
+  "duration_s": 6.203010082997935,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/xgboost/random/seed_2024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__xgboost__qbc__seed3030__a35be855",
+  "run_uuid": "d369048b751247be94da3f86d2cc9a30",
+  "dataset": "har",
+  "model": "xgboost",
+  "strategy": "qbc",
+  "strategy_folder": "qbc",
+  "seed": 3030,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T19:36:30+00:00",
+  "finished_at": "2027-01-01T19:46:49+00:00",
+  "duration_s": 618.9018664999967,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/xgboost/qbc/seed_3030",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__svm__qbc__seed5050__ab6693f6",
+  "run_uuid": "c8e9c8002bcf46ecbbf4487446f65f3d",
+  "dataset": "har",
+  "model": "svm",
+  "strategy": "qbc",
+  "strategy_folder": "qbc",
+  "seed": 5050,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T16:23:13+00:00",
+  "finished_at": "2027-01-01T16:30:10+00:00",
+  "duration_s": 416.4403431659957,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/svm/qbc/seed_5050",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

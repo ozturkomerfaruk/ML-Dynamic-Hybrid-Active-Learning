@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__random_forest__least_confidence__seed5050__70fbfdba",
+  "run_uuid": "c60d9abdd0834f7bb855dd3732317bad",
+  "dataset": "digits",
+  "model": "random_forest",
+  "strategy": "least_confidence",
+  "strategy_folder": "least_confidence",
+  "seed": 5050,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:18:56+00:00",
+  "finished_at": "2027-01-01T12:19:01+00:00",
+  "duration_s": 4.743164208000962,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/random_forest/least_confidence/seed_5050",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

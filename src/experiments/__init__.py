@@ -19,6 +19,18 @@ _EXPORTS: dict[str, tuple[str, str]] = {
         "src.experiments.experiment_manager",
         "ExperimentStatus",
     ),
+    "MAIN_BENCHMARK_COMBOS": (
+        "src.experiments.main_benchmark",
+        "MAIN_BENCHMARK_COMBOS",
+    ),
+    "MAIN_BENCHMARK_STRATEGIES": (
+        "src.experiments.main_benchmark",
+        "MAIN_BENCHMARK_STRATEGIES",
+    ),
+    "build_main_benchmark_specs": (
+        "src.experiments.main_benchmark",
+        "build_main_benchmark_specs",
+    ),
     "create_strategy_from_config": (
         "src.experiments.pilot",
         "create_strategy_from_config",
@@ -40,6 +52,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
         "src.experiments.full_supervised",
         "run_full_supervised_benchmark",
     ),
+    "run_main_benchmark": (
+        "src.experiments.main_benchmark",
+        "run_main_benchmark",
+    ),
     "run_phase14_pilot": ("src.experiments.pilot", "run_phase14_pilot"),
     "run_pilot_matrix": ("src.experiments.pilot", "run_pilot_matrix"),
     "run_prototype_experiment": (
@@ -53,6 +69,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     "strategy_folder_name": (
         "src.experiments.experiment_manager",
         "strategy_folder_name",
+    ),
+    "summarize_active_learning_runs": (
+        "src.experiments.main_benchmark",
+        "summarize_active_learning_runs",
     ),
     "summarize_full_supervised_runs": (
         "src.experiments.full_supervised",

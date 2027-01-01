@@ -10,9 +10,9 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1–16** tamamlandı (tüm altyapı, optimizasyon, deney yönetim sistemi ve 80 koşuluk %100-eğitim tam gözetimli referans sonuçları tamamlandı). Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle/motor altyapısı (`ActiveLearner`, `ResultLogger`), dokuz seçim stratejisi (`6` referans + `Dynamic Hybrid` + `2` ablation), **Faz 13 Digits prototipi**, **Faz 14 72-koşuluk pilot/CV/dondurulmuş konfigürasyon**, **Faz 15 otomatik deney yönetim sistemi** (`ExperimentManager`), **Faz 16 10-seed tam gözetimli referans benchmark'ı (`80` koşu)** ve 96 otomatik test çalışıyor.
+**Faz 1–17** tamamlandı (tüm altyapı, optimizasyon, deney yönetim sistemi, 80 koşuluk %100-eğitim tam gözetimli referans sonuçları ve **560 koşuluk ana aktif öğrenme benchmark'ı** tamamlandı). Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle/motor altyapısı (`ActiveLearner`, `ResultLogger`), dokuz seçim stratejisi (`6` referans + `Dynamic Hybrid` + `2` ablation), **Faz 13 Digits prototipi**, **Faz 14 72-koşuluk pilot/CV/dondurulmuş konfigürasyon**, **Faz 15 otomatik deney yönetim sistemi** (`ExperimentManager`), **Faz 16 10-seed tam gözetimli referans benchmark'ı (`80` koşu)**, **Faz 17 560-koşuluk ana aktif öğrenme benchmark'ı (`25.760` tur satırı)** ve 99 otomatik test çalışıyor.
 
-Ana deney hiperparametreleri ve donanım sınırları [configs/experiment.yaml](configs/experiment.yaml) ve [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) dosyalarında **dondurulmuştur**. Faz 7 smoke testi, Faz 13 prototipi, Faz 14 pilot/CV ve Faz 16 80-koşuluk tam gözetimli referans benchmark'ı tamamlanmıştır; ana aktif öğrenme benchmark'ı (560 koşu), duyarlılık ve ablation deneyleri henüz çalıştırılmamıştır.
+Ana deney hiperparametreleri ve donanım sınırları [configs/experiment.yaml](configs/experiment.yaml) ve [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) dosyalarında **dondurulmuştur**. Faz 7 smoke testi, Faz 13 prototipi, Faz 14 pilot/CV, Faz 16 tam gözetimli referans benchmark'ı (`80` koşu) ve Faz 17 ana aktif öğrenme benchmark'ı (`560` koşu) tamamlanmıştır; Faz 18 duyarlılık analizi, Faz 19 ablation deneyleri ve Faz 20–23 analiz/istatistik/görselleştirme/CLI entegrasyonu henüz çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
@@ -37,7 +37,8 @@ Ana deney hiperparametreleri ve donanım sınırları [configs/experiment.yaml](
 | Faz 14 pilot, eğitim-içi CV, bellek/süre profili ve çıktıları nerede? | [pilot.py](src/experiments/pilot.py), [phase14_cv_tuning.csv](results/tables/phase14_cv_tuning.csv), [phase14_pilot_runs.csv](results/tables/phase14_pilot_runs.csv), [phase14_pilot_summary.json](results/tables/phase14_pilot_summary.json) |
 | Faz 15 otomatik deney yönetim sistemi (`ExperimentManager`) nerede? | [experiment_manager.py](src/experiments/experiment_manager.py) |
 | Faz 16 tam gözetimli 80-koşuluk referans benchmark'ı ve tabloları nerede? | [full_supervised.py](src/experiments/full_supervised.py), [full_supervised_runs.csv](results/tables/full_supervised_runs.csv), [full_supervised_summary.csv](results/tables/full_supervised_summary.csv), [full_supervised_summary.json](results/tables/full_supervised_summary.json) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py), [Strategy Interface](tests/test_strategy_interface.py), [Baselines](tests/test_baseline_strategies.py), [Hybrid](tests/test_hybrid_strategies.py), [Active Learner](tests/test_active_learner.py), [Prototype](tests/test_prototype.py), [Pilot](tests/test_pilot.py), [Manager](tests/test_experiment_manager.py), [Full Supervised](tests/test_full_supervised.py) |
+| Faz 17 ana aktif öğrenme benchmark'ı (`560` koşu) ve konsolide tabloları nerede? | [main_benchmark.py](src/experiments/main_benchmark.py), [main_benchmark_consolidated.csv](results/tables/main_benchmark_consolidated.csv), [main_benchmark_manifest.csv](results/tables/main_benchmark_manifest.csv), [main_benchmark_summary.csv](results/tables/main_benchmark_summary.csv), [main_benchmark_summary.json](results/tables/main_benchmark_summary.json) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py), [Strategy Interface](tests/test_strategy_interface.py), [Baselines](tests/test_baseline_strategies.py), [Hybrid](tests/test_hybrid_strategies.py), [Active Learner](tests/test_active_learner.py), [Prototype](tests/test_prototype.py), [Pilot](tests/test_pilot.py), [Manager](tests/test_experiment_manager.py), [Full Supervised](tests/test_full_supervised.py), [Main Benchmark](tests/test_main_benchmark.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -369,3 +370,57 @@ python -m pytest -q -W error
 
 - **Öne çıkan gözlem:** Faz 14 eğitim-içi CV ile dondurulan XGBoost (`100` ağaç, `max_depth=4`, `subsample=0.8`, `colsample_bytree=0.8`, `n_jobs=4`) HAR test Macro F1 skorunu Faz 7 başlangıç ayarına göre `0,9411`'den **`0,9459 ± 0,0018`** düzeyine çıkarırken eğitim süresini `12,40 s`'den `3,83 s`'ye (`3,24×`) düşürdü.
 - **Doğrulama:** `python -m pytest -q -W error` ile **96 otomatik test** sıfır uyarıyla geçti ([test_full_supervised.py](tests/test_full_supervised.py) ile 80 satır bütünlüğü, 10 benzersiz seed, atlama/devam davranışı ve olasılık geçerliliği doğrulandı).
+
+## Faz 17 · Main Benchmark
+
+1. **560 koşuluk ana aktif öğrenme benchmark'ı eksiksiz tamamlandı.** [src/experiments/main_benchmark.py](src/experiments/main_benchmark.py), dondurulmuş [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) ayarlarıyla **2 veri seti × 4 sınıflandırıcı × 7 strateji × 10 seed (`560` koşu)** matrisini belirlenen sırayla (`Digits + {LR, RF, SVM, XGBoost}` → `HAR + {LR, RF, SVM, XGBoost}`) çalıştırdı. Her koşu `%5 → %50` etiket bütçesini `%1`'lik adımlarla (`46` tur/koşu) tamamladı ve toplam **`25.760` tur kaydı** üretti (`0` başarısız, `0` eksik).
+2. **Tüm tur çıktıları, durum kayıtları ve özet tablolar atomik olarak kaydedildi.** Her deney `results/<dataset>/<model>/<strategy>/seed_<seed>/` altına (`metrics.csv`, `run_details.json`, `params.yaml`, `status.json`) işlendi; [ExperimentManager](src/experiments/experiment_manager.py) koşu sonrası `gc.collect()` çağrısıyla uzun süreçte bellek birikimini sınırladı (`tepe RSS = 2.599,2 MiB`). Birleştirilmiş sonuçlar [main_benchmark_consolidated.csv](results/tables/main_benchmark_consolidated.csv), durum manifesti [main_benchmark_manifest.csv](results/tables/main_benchmark_manifest.csv), 56 kombinasyonun 10-seed özetleri [main_benchmark_summary.csv](results/tables/main_benchmark_summary.csv) ve blok süre/bellek raporu [main_benchmark_summary.json](results/tables/main_benchmark_summary.json) dosyalarına kaydedildi.
+
+```bash
+source .venv/bin/activate
+python -W error -m src.experiments.main_benchmark
+python -m pytest -q -W error
+```
+
+### Blok çalışma süreleri ve kaynak özeti (`560 / 560` koşu)
+
+| Blok (Veri seti + Model) | Koşu | Başarısız | Duvar saati | Kümülatif tepe RSS |
+| --- | :---: | :---: | ---: | ---: |
+| Digits + Logistic Regression | `70 / 70` | `0` | `52,8 s` | `190,9 MiB` |
+| Digits + Random Forest | `70 / 70` | `0` | `522,2 s` (`8,7 dk`) | `214,1 MiB` |
+| Digits + SVM (RBF) | `70 / 70` | `0` | `259,4 s` (`4,3 dk`) | `214,1 MiB` |
+| Digits + XGBoost | `70 / 70` | `0` | `835,7 s` (`13,9 dk`) | `231,5 MiB` |
+| UCI HAR + Logistic Regression | `70 / 70` | `0` | `785,5 s` (`13,1 dk`) | `1.034,0 MiB` |
+| UCI HAR + Random Forest | `70 / 70` | `0` | `2.354,9 s` (`39,2 dk`) | `1.034,0 MiB` |
+| UCI HAR + SVM (RBF) | `70 / 70` | `0` | `12.349,9 s` (`3,43 sa`) | `1.034,0 MiB` |
+| UCI HAR + XGBoost | `70 / 70` | `0` | `12.918,7 s` (`3,59 sa`) | `2.599,2 MiB` |
+
+### Ana benchmark AULC (Macro F1) özeti (`%5 → %50`, 10 seed `Mean ± Std`)
+
+| Strateji | Digits + LR | Digits + RF | Digits + SVM | Digits + XGB | HAR + LR | HAR + RF | HAR + SVM | HAR + XGB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Random | `0,9328 ± 0,0111` | `0,9277 ± 0,0072` | `0,9367 ± 0,0103` | `0,8990 ± 0,0096` | `0,9361 ± 0,0044` | `0,9117 ± 0,0045` | `0,9329 ± 0,0035` | `0,9274 ± 0,0040` |
+| Least Confidence | `0,9556 ± 0,0027` | `0,9645 ± 0,0022` | `0,9464 ± 0,0038` | `0,9405 ± 0,0028` | **`0,9498 ± 0,0010`** | `0,9309 ± 0,0015` | `0,9359 ± 0,0047` | `0,9463 ± 0,0007` |
+| Margin | **`0,9580 ± 0,0021`** | **`0,9669 ± 0,0021`** | `0,9458 ± 0,0051` | **`0,9417 ± 0,0023`** | `0,9498 ± 0,0008` | `0,9318 ± 0,0008` | `0,9368 ± 0,0039` | **`0,9471 ± 0,0011`** |
+| Entropy | `0,9530 ± 0,0030` | `0,9587 ± 0,0034` | `0,9412 ± 0,0058` | `0,9379 ± 0,0034` | `0,9493 ± 0,0007` | `0,9252 ± 0,0019` | `0,9370 ± 0,0049` | `0,9450 ± 0,0011` |
+| Static Diversity | `0,9375 ± 0,0037` | `0,9371 ± 0,0048` | `0,9339 ± 0,0033` | `0,9131 ± 0,0053` | `0,9311 ± 0,0044` | `0,9109 ± 0,0051` | `0,9216 ± 0,0071` | `0,9193 ± 0,0064` |
+| QBC | `0,9543 ± 0,0032` | `0,9630 ± 0,0029` | **`0,9592 ± 0,0032`** | `0,9394 ± 0,0031` | `0,9487 ± 0,0015` | **`0,9324 ± 0,0021`** | **`0,9407 ± 0,0015`** | `0,9468 ± 0,0016` |
+| Dynamic Hybrid (`α=0,50`) | `0,9479 ± 0,0035` | `0,9548 ± 0,0041` | `0,9386 ± 0,0036` | `0,9355 ± 0,0040` | `0,9429 ± 0,0022` | `0,9222 ± 0,0030` | `0,9296 ± 0,0054` | `0,9377 ± 0,0029` |
+
+### `%10` ve `%50` etiket bütçesinde Macro F1 özeti (10 seed ortalaması, tam gözetimli referansa kıyasla)
+
+| Veri seti + Model | Tam gözetimli (`%100`) | Random (`%10` / `%50`) | Margin (`%10` / `%50`) | Entropy (`%10` / `%50`) | QBC (`%10` / `%50`) | Dynamic Hybrid `α=0,50` (`%10` / `%50`) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Digits + LR | `0,9719` | `0,8955` / `0,9613` | `0,9253` / `0,9720` | `0,9074` / `0,9720` | `0,9249` / `0,9699` | `0,9147` / `0,9660` |
+| Digits + RF | `0,9685` | `0,8837` / `0,9566` | `0,9437` / `0,9763` | `0,9098` / `0,9746` | `0,9333` / `0,9716` | `0,9097` / `0,9733` |
+| Digits + SVM | `0,9748` | `0,8867` / `0,9710` | `0,8933` / `0,9753` | `0,8897` / `0,9723` | `0,9148` / `0,9753` | `0,8616` / **`0,9784`** |
+| Digits + XGBoost | `0,9555` | `0,8302` / `0,9413` | `0,8999` / `0,9595` | `0,8792` / `0,9589` | `0,8851` / `0,9572` | `0,8824` / `0,9562` |
+| UCI HAR + LR | `0,9537` | `0,9198` / `0,9476` | `0,9374` / `0,9555` | `0,9374` / `0,9555` | `0,9385` / `0,9533` | `0,9275` / `0,9535` |
+| UCI HAR + RF | `0,9242` | `0,8967` / `0,9228` | `0,9332` / `0,9294` | `0,9144` / `0,9260` | `0,9317` / `0,9299` | `0,9090` / **`0,9315`** |
+| UCI HAR + SVM | `0,9511` | `0,9113` / `0,9441` | `0,9233` / `0,9498` | `0,9227` / `0,9515` | `0,9290` / `0,9485` | `0,8846` / `0,9491` |
+| UCI HAR + XGBoost | `0,9459` | `0,9071` / `0,9428` | `0,9503` / `0,9471` | `0,9449` / `0,9459` | `0,9499` / `0,9452` | `0,9220` / `0,9449` |
+
+- **Öne çıkan bulgular:**
+  - `Dynamic Hybrid (α=0,50)`, 8 kombinasyonun **8/8'inde `Static Diversity`'yi**, **7/8'inde `Random`'ı** AULC (Macro F1) açısından geride bıraktı ve `%50` etiket bütçesinde **Digits + SVM (`0,9784 ± 0,0023`)** ile **UCI HAR + Random Forest (`0,9315 ± 0,0040`)** üzerinde tüm stratejiler arasındaki en yüksek son-bütçe Macro F1 skoruna ulaşarak `%100` tam gözetimli referansları dahi geçti.
+  - AULC genelinde `α=0,50` ayarı, erken turlarda Öklid çeşitliliğine verilen `%50` ağırlık nedeniyle saf belirsizlik yöntemlerinin (`Margin`, `Least Confidence`, `Entropy`) ve 5-modelli `QBC`'nin gerisinde kaldı; buna karşılık `QBC`'nin seçim maliyeti özellikle HAR üzerinde çok yüksektir (ör. `HAR + XGBoost`'ta `QBC` koşu başına ort. `501,4 s` seçim süresi harcarken `Dynamic Hybrid` `12,3 s` harcıyor).
+- **Doğrulama:** `python -m pytest -q -W error` ile **99 otomatik test** sıfır uyarıyla geçti ([test_main_benchmark.py](tests/test_main_benchmark.py) ile 560/560 koşu bütünlüğü, `25.760` satır, `NaN` yokluğu ve her `(dataset, model, seed)` için 7 stratejinin 0. turda birebir aynı başlangıç performansıyla başladığı doğrulandı).

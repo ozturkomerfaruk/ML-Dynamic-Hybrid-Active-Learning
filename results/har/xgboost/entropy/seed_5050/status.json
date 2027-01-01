@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__xgboost__entropy__seed5050__f8589989",
+  "run_uuid": "5330f5dcfc89443896bc39085b06d067",
+  "dataset": "har",
+  "model": "xgboost",
+  "strategy": "entropy",
+  "strategy_folder": "entropy",
+  "seed": 5050,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T18:13:16+00:00",
+  "finished_at": "2027-01-01T18:15:17+00:00",
+  "duration_s": 121.27531183300016,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/xgboost/entropy/seed_5050",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__random_forest__entropy__seed3030__aef1424a",
+  "run_uuid": "66819b26b534441f902bbf38d1fb8692",
+  "dataset": "har",
+  "model": "random_forest",
+  "strategy": "entropy",
+  "strategy_folder": "entropy",
+  "seed": 3030,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T13:10:05+00:00",
+  "finished_at": "2027-01-01T13:10:27+00:00",
+  "duration_s": 21.831862667000678,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/random_forest/entropy/seed_3030",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

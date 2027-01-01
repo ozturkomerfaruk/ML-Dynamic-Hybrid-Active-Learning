@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__xgboost__qbc__seed123__dc7f310c",
+  "run_uuid": "dfe326b2a31d4e5b94822ad65d035f6c",
+  "dataset": "digits",
+  "model": "xgboost",
+  "strategy": "qbc",
+  "strategy_folder": "qbc",
+  "seed": 123,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:37:16+00:00",
+  "finished_at": "2027-01-01T12:37:56+00:00",
+  "duration_s": 39.99512187499931,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/xgboost/qbc/seed_123",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

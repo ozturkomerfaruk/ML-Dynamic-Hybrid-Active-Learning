@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__svm__random__seed1024__e7fea76e",
+  "run_uuid": "3c1ffd5e209446efaf416038c3cebbfb",
+  "dataset": "digits",
+  "model": "svm",
+  "strategy": "random",
+  "strategy_folder": "random",
+  "seed": 1024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:26:28+00:00",
+  "finished_at": "2027-01-01T12:26:31+00:00",
+  "duration_s": 2.579704166000738,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/svm/random/seed_1024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

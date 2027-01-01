@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__logistic_regression__entropy__seed3030__454eff9b",
+  "run_uuid": "c9e1ce0343dc418e8d51a6f42da38aac",
+  "dataset": "digits",
+  "model": "logistic_regression",
+  "strategy": "entropy",
+  "strategy_folder": "entropy",
+  "seed": 3030,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:16:59+00:00",
+  "finished_at": "2027-01-01T12:17:00+00:00",
+  "duration_s": 0.4716458330003661,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/logistic_regression/entropy/seed_3030",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

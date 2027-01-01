@@ -1,0 +1,29 @@
+experiment_id: digits__logistic_regression__least_confidence__seed4040__c6f2b9cc
+run_uuid: 6f550fb2007b47ef8b6f68bfbb15b1a2
+dataset: digits
+model: logistic_regression
+strategy: least_confidence
+strategy_folder: least_confidence
+seed: 4040
+alpha: null
+initial_labeled_ratio: 0.05
+target_budget_ratio: 0.5
+batch_ratio: 0.01
+reporting_budgets:
+- 0.05
+- 0.1
+- 0.15
+- 0.2
+- 0.25
+- 0.3
+- 0.35
+- 0.4
+- 0.45
+- 0.5
+hardware:
+  n_jobs: 4
+  distance_chunk_size: 512
+model_params:
+  C: 1.0
+  max_iter: 1000
+  solver: lbfgs

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__random_forest__qbc__seed1024__198ef887",
+  "run_uuid": "cfa4628f614143deba238d5b31cfc323",
+  "dataset": "digits",
+  "model": "random_forest",
+  "strategy": "qbc",
+  "strategy_folder": "qbc",
+  "seed": 1024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:23:00+00:00",
+  "finished_at": "2027-01-01T12:23:24+00:00",
+  "duration_s": 23.97559462499703,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/random_forest/qbc/seed_1024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

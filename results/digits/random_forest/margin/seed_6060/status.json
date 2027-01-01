@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__random_forest__margin__seed6060__1d2f9cdf",
+  "run_uuid": "250a68b34a374dac9ff415c1f0628668",
+  "dataset": "digits",
+  "model": "random_forest",
+  "strategy": "margin",
+  "strategy_folder": "margin",
+  "seed": 6060,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:19:49+00:00",
+  "finished_at": "2027-01-01T12:19:54+00:00",
+  "duration_s": 4.870658625000942,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/random_forest/margin/seed_6060",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

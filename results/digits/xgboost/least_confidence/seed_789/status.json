@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__xgboost__least_confidence__seed789__d2c3cc75",
+  "run_uuid": "fa7b2216a5694456a22fba5d2b0228f3",
+  "dataset": "digits",
+  "model": "xgboost",
+  "strategy": "least_confidence",
+  "strategy_folder": "least_confidence",
+  "seed": 789,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:32:02+00:00",
+  "finished_at": "2027-01-01T12:32:10+00:00",
+  "duration_s": 7.665506125002139,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/xgboost/least_confidence/seed_789",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__svm__static_diversity__seed2024__55cd72ba",
+  "run_uuid": "96674fdb946a4e3aaa041ac2e508860f",
+  "dataset": "har",
+  "model": "svm",
+  "strategy": "static_diversity",
+  "strategy_folder": "static_diversity",
+  "seed": 2024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T15:19:54+00:00",
+  "finished_at": "2027-01-01T15:21:32+00:00",
+  "duration_s": 97.51468604200272,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/svm/static_diversity/seed_2024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

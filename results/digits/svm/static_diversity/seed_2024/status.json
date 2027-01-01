@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__svm__static_diversity__seed2024__c9d70862",
+  "run_uuid": "05c7dd7ba65e4fd9a0a94909ca7aba43",
+  "dataset": "digits",
+  "model": "svm",
+  "strategy": "static_diversity",
+  "strategy_folder": "static_diversity",
+  "seed": 2024,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T12:28:38+00:00",
+  "finished_at": "2027-01-01T12:28:40+00:00",
+  "duration_s": 2.627642374998686,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/svm/static_diversity/seed_2024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

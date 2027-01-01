@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__random_forest__least_confidence__seed6060__4f0eb5e8",
+  "run_uuid": "7049f41aa669470f9d8634df91a7ebd1",
+  "dataset": "har",
+  "model": "random_forest",
+  "strategy": "least_confidence",
+  "strategy_folder": "least_confidence",
+  "seed": 6060,
+  "alpha": null,
+  "status": "completed",
+  "started_at": "2027-01-01T13:03:58+00:00",
+  "finished_at": "2027-01-01T13:04:19+00:00",
+  "duration_s": 21.547503416997642,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/random_forest/least_confidence/seed_6060",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}
