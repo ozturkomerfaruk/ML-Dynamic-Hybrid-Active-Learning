@@ -1,0 +1,343 @@
+{
+  "phase": 13,
+  "dataset": "digits",
+  "model": "logistic_regression",
+  "strategies": [
+    "random",
+    "entropy",
+    "dynamic_hybrid"
+  ],
+  "seed": 42,
+  "initial_labeled_ratio": 0.05,
+  "target_budget_ratio": 0.1,
+  "batch_ratio": 0.01,
+  "alpha": 0.5,
+  "initial_pool_size": 72,
+  "shared_initial_pool_verified": true,
+  "reproducibility_verified": true,
+  "strategy_summaries": {
+    "random": {
+      "round0_labeled": 72,
+      "final_labeled": 144,
+      "round0_f1": 0.8506006605820945,
+      "final_f1": 0.9041381384963172,
+      "final_accuracy": 0.9027777777777778,
+      "aulc_macro_f1": 0.8866603509086035,
+      "total_training_time": 0.026859542002057424,
+      "total_selection_time": 0.0003039599978365004,
+      "f1_by_round": [
+        {
+          "round": 0,
+          "labeled_count": 72,
+          "target_budget_ratio": 0.05,
+          "accuracy": 0.85,
+          "f1_score": 0.8506006605820945
+        },
+        {
+          "round": 1,
+          "labeled_count": 86,
+          "target_budget_ratio": 0.06,
+          "accuracy": 0.875,
+          "f1_score": 0.8741320322093445
+        },
+        {
+          "round": 2,
+          "labeled_count": 101,
+          "target_budget_ratio": 0.07,
+          "accuracy": 0.8861111111111111,
+          "f1_score": 0.8839898930079659
+        },
+        {
+          "round": 3,
+          "labeled_count": 115,
+          "target_budget_ratio": 0.08,
+          "accuracy": 0.8888888888888888,
+          "f1_score": 0.8860731302012367
+        },
+        {
+          "round": 4,
+          "labeled_count": 129,
+          "target_budget_ratio": 0.09,
+          "accuracy": 0.9111111111111111,
+          "f1_score": 0.9117372995852643
+        },
+        {
+          "round": 5,
+          "labeled_count": 144,
+          "target_budget_ratio": 0.1,
+          "accuracy": 0.9027777777777778,
+          "f1_score": 0.9041381384963172
+        }
+      ]
+    },
+    "entropy": {
+      "round0_labeled": 72,
+      "final_labeled": 144,
+      "round0_f1": 0.8506006605820945,
+      "final_f1": 0.9111343784707495,
+      "final_accuracy": 0.9111111111111111,
+      "aulc_macro_f1": 0.8879556416656545,
+      "total_training_time": 0.02305733400862664,
+      "total_selection_time": 0.0026140000009036157,
+      "f1_by_round": [
+        {
+          "round": 0,
+          "labeled_count": 72,
+          "target_budget_ratio": 0.05,
+          "accuracy": 0.85,
+          "f1_score": 0.8506006605820945
+        },
+        {
+          "round": 1,
+          "labeled_count": 86,
+          "target_budget_ratio": 0.06,
+          "accuracy": 0.8444444444444444,
+          "f1_score": 0.848705617652103
+        },
+        {
+          "round": 2,
+          "labeled_count": 101,
+          "target_budget_ratio": 0.07,
+          "accuracy": 0.875,
+          "f1_score": 0.8792149303330724
+        },
+        {
+          "round": 3,
+          "labeled_count": 115,
+          "target_budget_ratio": 0.08,
+          "accuracy": 0.9083333333333333,
+          "f1_score": 0.9107642898702363
+        },
+        {
+          "round": 4,
+          "labeled_count": 129,
+          "target_budget_ratio": 0.09,
+          "accuracy": 0.9194444444444444,
+          "f1_score": 0.9202258509464392
+        },
+        {
+          "round": 5,
+          "labeled_count": 144,
+          "target_budget_ratio": 0.1,
+          "accuracy": 0.9111111111111111,
+          "f1_score": 0.9111343784707495
+        }
+      ]
+    },
+    "dynamic_hybrid": {
+      "round0_labeled": 72,
+      "final_labeled": 144,
+      "round0_f1": 0.8506006605820945,
+      "final_f1": 0.8968696695415537,
+      "final_accuracy": 0.8972222222222223,
+      "aulc_macro_f1": 0.8735363464563192,
+      "total_training_time": 0.02281995999874198,
+      "total_selection_time": 0.013449792997562326,
+      "f1_by_round": [
+        {
+          "round": 0,
+          "labeled_count": 72,
+          "target_budget_ratio": 0.05,
+          "accuracy": 0.85,
+          "f1_score": 0.8506006605820945
+        },
+        {
+          "round": 1,
+          "labeled_count": 86,
+          "target_budget_ratio": 0.06,
+          "accuracy": 0.8611111111111112,
+          "f1_score": 0.8635508928480229
+        },
+        {
+          "round": 2,
+          "labeled_count": 101,
+          "target_budget_ratio": 0.07,
+          "accuracy": 0.8722222222222222,
+          "f1_score": 0.8736483766990009
+        },
+        {
+          "round": 3,
+          "labeled_count": 115,
+          "target_budget_ratio": 0.08,
+          "accuracy": 0.8694444444444445,
+          "f1_score": 0.8719105231097977
+        },
+        {
+          "round": 4,
+          "labeled_count": 129,
+          "target_budget_ratio": 0.09,
+          "accuracy": 0.8833333333333333,
+          "f1_score": 0.8848367745629495
+        },
+        {
+          "round": 5,
+          "labeled_count": 144,
+          "target_budget_ratio": 0.1,
+          "accuracy": 0.8972222222222223,
+          "f1_score": 0.8968696695415537
+        }
+      ]
+    }
+  },
+  "index_comparison": {
+    "per_strategy": {
+      "random": {
+        "total_acquired": 72,
+        "unique_acquired": 72,
+        "acquired_class_counts": {
+          "0": 4,
+          "1": 5,
+          "2": 4,
+          "3": 9,
+          "4": 11,
+          "5": 5,
+          "6": 4,
+          "7": 9,
+          "8": 7,
+          "9": 14
+        },
+        "first_round_indices": [
+          1398,
+          126,
+          1227,
+          625,
+          998,
+          1055,
+          931,
+          134,
+          616,
+          287,
+          1100,
+          120,
+          1091,
+          755
+        ]
+      },
+      "entropy": {
+        "total_acquired": 72,
+        "unique_acquired": 72,
+        "acquired_class_counts": {
+          "0": 3,
+          "1": 4,
+          "2": 4,
+          "3": 9,
+          "4": 7,
+          "5": 7,
+          "6": 3,
+          "7": 8,
+          "8": 17,
+          "9": 10
+        },
+        "first_round_indices": [
+          182,
+          1007,
+          662,
+          1266,
+          145,
+          137,
+          88,
+          603,
+          515,
+          644,
+          777,
+          1073,
+          999,
+          817
+        ]
+      },
+      "dynamic_hybrid": {
+        "total_acquired": 72,
+        "unique_acquired": 72,
+        "acquired_class_counts": {
+          "0": 1,
+          "1": 3,
+          "2": 11,
+          "3": 7,
+          "4": 10,
+          "5": 6,
+          "6": 4,
+          "7": 8,
+          "8": 12,
+          "9": 10
+        },
+        "first_round_indices": [
+          601,
+          1080,
+          624,
+          191,
+          1117,
+          895,
+          137,
+          182,
+          533,
+          662,
+          1299,
+          68,
+          1266,
+          423
+        ]
+      }
+    },
+    "pairwise_overlap": {
+      "random_vs_entropy": {
+        "overlap_count": 4,
+        "union_count": 140,
+        "jaccard_similarity": 0.02857142857142857,
+        "shared_indices": [
+          440,
+          787,
+          790,
+          1227
+        ]
+      },
+      "random_vs_dynamic_hybrid": {
+        "overlap_count": 1,
+        "union_count": 143,
+        "jaccard_similarity": 0.006993006993006993,
+        "shared_indices": [
+          440
+        ]
+      },
+      "entropy_vs_dynamic_hybrid": {
+        "overlap_count": 28,
+        "union_count": 116,
+        "jaccard_similarity": 0.2413793103448276,
+        "shared_indices": [
+          0,
+          30,
+          82,
+          116,
+          130,
+          137,
+          145,
+          182,
+          347,
+          440,
+          533,
+          561,
+          586,
+          600,
+          628,
+          662,
+          741,
+          762,
+          863,
+          882,
+          907,
+          1080,
+          1133,
+          1197,
+          1255,
+          1266,
+          1278,
+          1392
+        ]
+      }
+    }
+  },
+  "artifacts": {
+    "csv": "results/tables/phase13_prototype_digits_lr.csv",
+    "figure_png": "results/figures/phase13_prototype_macro_f1.png",
+    "figure_pdf": "results/figures/phase13_prototype_macro_f1.pdf"
+  }
+}

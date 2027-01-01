@@ -6,6 +6,10 @@ import importlib
 from typing import Any
 
 _EXPORTS: dict[str, tuple[str, str]] = {
+    "run_prototype_experiment": (
+        "src.experiments.prototype",
+        "run_prototype_experiment",
+    ),
     "run_supervised_smoke_test": (
         "src.experiments.supervised_smoke_test",
         "run_supervised_smoke_test",
