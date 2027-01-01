@@ -10,9 +10,9 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1, Faz 2 ve Faz 3** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri setlerini tek arayüzle yükleyen veri yönetimi katmanı (`Dataset`, `DatasetFactory`), her iki veri setinin eksiksiz keşifsel veri analizi (EDA tabloları, korelasyon analizi ve 2B PCA görselleştirmeleri) ve 31 otomatik test çalışıyor.
+**Faz 1–4** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), her iki veri setinin eksiksiz keşifsel veri analizi (EDA tabloları, korelasyon analizi, 2B PCA görselleştirmeleri), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı (`data/processed/` kalıcı kayıt ve geri yükleme) ve 35 otomatik test çalışıyor.
 
-Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; veri ön işleme, sınıflandırıcılar, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
+Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; sınıflandırıcılar, değerlendirme motoru, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
@@ -26,7 +26,8 @@ Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs
 | Python ortamı ve bağımlılık doğrulaması nasıl çalıştırılır? | [src/utils/environment.py](src/utils/environment.py) |
 | Ortak `Dataset` veri modeli, Digits/HAR yükleyicileri ve factory nerede? | [base.py](src/datasets/base.py), [digits.py](src/datasets/digits.py), [har.py](src/datasets/har.py), [dataset_factory.py](src/datasets/dataset_factory.py) |
 | Keşifsel veri analizi (EDA) modülü, grafik üreteci ve çıktıları nerede? | [eda.py](src/analysis/eda.py), [eda_plots.py](src/visualization/eda_plots.py), [eda_summary.json](results/eda/eda_summary.json), [EDA çıktıları](results/eda) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py) |
+| Sızıntısız `StandardScaler` ön işleme ve veri saklama/yükleme nerede? | [preprocessor.py](src/preprocessing/preprocessor.py) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -127,3 +128,30 @@ python -m pytest -q -W error
 
 - `python -W error -m src.analysis.eda` her iki veri seti için sıfır uyarıyla tamamlandı.
 - `python -m pytest -q -W error` ile **31 otomatik test** sıfır uyarıyla geçti ([test_eda.py](tests/test_eda.py) dahil; eksik/sonsuz değer tespiti, orijinal boyutların korunması, 561 özellikli HAR korelasyonu ve çıktı üretimi doğrulandı).
+
+## Faz 4 · Data Preprocessing
+
+1. **Sayısal tip dönüşümü ve sızıntısız standartlaştırma uygulandı.** Öklid uzaklığı kullanan hibrit seçim algoritması ve doğrusal/çekirdek sınıflandırıcılar için [src/preprocessing/preprocessor.py](src/preprocessing/preprocessor.py) geliştirildi. Özellik matrisleri `float64`, sınıf etiketleri `int64` NumPy dizilerine dönüştürülüyor; `StandardScaler` yalnızca eğitim havuzuna (`X_train`) fit ediliyor (`fit_on_train_only=True` zorunlu) ve test kümesi (`X_test`) aynı scaler ile dönüştürülüyor.
+2. **Kalıcı saklama ve bit-birebir geri yükleme doğrulandı.** İşlenmiş diziler (`*_processed.npz`), fit edilmiş `StandardScaler` (`*_scaler.joblib`) ve doğrulama meta verileri (`*_metadata.json`) yerel `data/processed/` klasörüne kaydediliyor ve `load_processed_dataset()` ile geri yüklenerek birebir eşleşme kontrol ediliyor. Büyük yerel veri çıktıları [.gitignore](.gitignore) ile Git dışında tutuluyor.
+
+```bash
+source .venv/bin/activate
+python -W error -m src.preprocessing.preprocessor
+python -m pytest -q -W error
+```
+
+### Ön işleme doğrulama sonuçları
+
+| Ölçüt | Digits | UCI HAR |
+| --- | ---: | ---: |
+| Eğitim / Test boyutu | `(1437, 64)` / `(360, 64)` | `(7352, 561)` / `(2947, 561)` |
+| Özellik / Etiket veri tipi | `float64` / `int64` | `float64` / `int64` |
+| Aktif / Sabit (std=0) özellik | `61` / `3` | `561` / `0` |
+| Ölçekleme sonrası `NaN` / `Inf` | `0` / `0` | `0` / `0` |
+| Eğitim maks. `\|ortalama\|` | `7,59 × 10⁻¹⁶` | `3,11 × 10⁻¹³` |
+| Eğitim aktif özellik `std` aralığı | `1,0000 .. 1,0000` | `1,0000 .. 1,0000` |
+| Test ort. `\|ortalama\|` / ort. `std` | `0,0396` / `0,9901` | `0,0457` / `0,9214` |
+| Disk kaydı ve geri yükleme kontrolü | Doğrulandı (`914 KB`) | Doğrulandı (`44 MB`) |
+
+- **Veri sızıntısı ve sabit özellik kontrolü:** [test_preprocessing.py](tests/test_preprocessing.py), test kümesi değerleri değiştirildiğinde `scaler.mean_`, `scaler.scale_` ve ölçeklenmiş `X_train` değerlerinin bit-birebir aynı kaldığını; sıfır varyanslı sütunların `NaN`/`Inf` üretmeden `0,0` olarak korunduğunu doğruluyor.
+- **Otomatik testler:** `python -m pytest -q -W error` ile **35 otomatik test** sıfır uyarıyla geçti.
