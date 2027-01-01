@@ -10,9 +10,9 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1–15** tamamlandı (tüm altyapı, optimizasyon, dondurulmuş konfigürasyon ve otomatik deney yönetim sistemi hazır). Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle/motor altyapısı (`ActiveLearner`, `ResultLogger`), dokuz seçim stratejisi (`6` referans + `Dynamic Hybrid` + `2` ablation), **Faz 13 Digits prototipi**, **Faz 14 72-koşuluk pilot/CV/dondurulmuş konfigürasyon**, **Faz 15 otomatik deney yönetim sistemi** (`ExperimentManager`) ve 94 otomatik test çalışıyor.
+**Faz 1–16** tamamlandı (tüm altyapı, optimizasyon, deney yönetim sistemi ve 80 koşuluk %100-eğitim tam gözetimli referans sonuçları tamamlandı). Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle/motor altyapısı (`ActiveLearner`, `ResultLogger`), dokuz seçim stratejisi (`6` referans + `Dynamic Hybrid` + `2` ablation), **Faz 13 Digits prototipi**, **Faz 14 72-koşuluk pilot/CV/dondurulmuş konfigürasyon**, **Faz 15 otomatik deney yönetim sistemi** (`ExperimentManager`), **Faz 16 10-seed tam gözetimli referans benchmark'ı (`80` koşu)** ve 96 otomatik test çalışıyor.
 
-Ana deney hiperparametreleri ve donanım sınırları [configs/experiment.yaml](configs/experiment.yaml) ve [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) dosyalarında **dondurulmuştur**. Faz 7 smoke testi, Faz 13 prototipi ve Faz 14 pilot/CV koşuları tamamlanmıştır; 10-seed tam gözetimli referans (80 koşu), ana aktif öğrenme benchmark'ı (560 koşu), duyarlılık ve ablation deneyleri henüz çalıştırılmamıştır.
+Ana deney hiperparametreleri ve donanım sınırları [configs/experiment.yaml](configs/experiment.yaml) ve [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) dosyalarında **dondurulmuştur**. Faz 7 smoke testi, Faz 13 prototipi, Faz 14 pilot/CV ve Faz 16 80-koşuluk tam gözetimli referans benchmark'ı tamamlanmıştır; ana aktif öğrenme benchmark'ı (560 koşu), duyarlılık ve ablation deneyleri henüz çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
@@ -36,7 +36,8 @@ Ana deney hiperparametreleri ve donanım sınırları [configs/experiment.yaml](
 | Faz 13 uçtan uca prototip betiği, sonuç CSV/JSON ve grafiği nerede? | [prototype.py](src/experiments/prototype.py), [prototype_plots.py](src/visualization/prototype_plots.py), [phase13_prototype_digits_lr.csv](results/tables/phase13_prototype_digits_lr.csv), [phase13_prototype_summary.json](results/tables/phase13_prototype_summary.json), [Macro F1 grafiği](results/figures/phase13_prototype_macro_f1.png) |
 | Faz 14 pilot, eğitim-içi CV, bellek/süre profili ve çıktıları nerede? | [pilot.py](src/experiments/pilot.py), [phase14_cv_tuning.csv](results/tables/phase14_cv_tuning.csv), [phase14_pilot_runs.csv](results/tables/phase14_pilot_runs.csv), [phase14_pilot_summary.json](results/tables/phase14_pilot_summary.json) |
 | Faz 15 otomatik deney yönetim sistemi (`ExperimentManager`) nerede? | [experiment_manager.py](src/experiments/experiment_manager.py) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py), [Strategy Interface](tests/test_strategy_interface.py), [Baselines](tests/test_baseline_strategies.py), [Hybrid](tests/test_hybrid_strategies.py), [Active Learner](tests/test_active_learner.py), [Prototype](tests/test_prototype.py), [Pilot](tests/test_pilot.py), [Manager](tests/test_experiment_manager.py) |
+| Faz 16 tam gözetimli 80-koşuluk referans benchmark'ı ve tabloları nerede? | [full_supervised.py](src/experiments/full_supervised.py), [full_supervised_runs.csv](results/tables/full_supervised_runs.csv), [full_supervised_summary.csv](results/tables/full_supervised_summary.csv), [full_supervised_summary.json](results/tables/full_supervised_summary.json) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py), [Strategy Interface](tests/test_strategy_interface.py), [Baselines](tests/test_baseline_strategies.py), [Hybrid](tests/test_hybrid_strategies.py), [Active Learner](tests/test_active_learner.py), [Prototype](tests/test_prototype.py), [Pilot](tests/test_pilot.py), [Manager](tests/test_experiment_manager.py), [Full Supervised](tests/test_full_supervised.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -341,3 +342,30 @@ Dondurulmuş konfigürasyonla tüm 9 strateji (`random`, `least_confidence`, `ma
    - **Atlama ve kaldığı yerden devam:** `inspect_status()` yalnızca `status == "completed"` kaydını değil, `metrics.csv` satır sayısının beklenen tur sayısına eşitliğini, `NaN` yokluğunu ve `run_details.json`/`params.yaml` bütünlüğünü kontrol ediyor. Tamamlanan deneyler atlanıyor; `running` durumunda kesintiye uğramış, eksik veya başarısız deneyler otomatik olarak baştan çalıştırılıyor.
    - **Hata kaydı ve konsolidasyon:** Başarısız koşular yığın iziyle `results/failed_experiments.jsonl` dosyasına işlenip kalan deneylerin sürmesi sağlanıyor (`continue_on_error=True`). `consolidate_results()` tüm tamamlanan koşuları tek bir birleştirilmiş CSV ve durum manifesti tablosuna topluyor.
 3. **Doğrulama:** [test_experiment_manager.py](tests/test_experiment_manager.py); benzersiz ID ve klasör adlandırmasını, 6 koşuluk ızgara yürütme ve ikinci koşuda 6/6 atlama davranışını, bozulmuş/yarım kalmış koşunun (`status="running"`, kırpılmış CSV) otomatik algılanıp yeniden başlatılmasını, başarısız deneyin loglanırken diğer koşuların tamamlanmasını ve otomatik CSV/manifest birleştirmeyi doğruluyor. `python -m pytest -q -W error` ile **94 otomatik test** sıfır uyarıyla geçti.
+
+## Faz 16 · Full Supervised Benchmark
+
+1. **80 tam gözetimli referans modeli dondurulmuş konfigürasyonla eğitildi.** [src/experiments/full_supervised.py](src/experiments/full_supervised.py), [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) ayarlarıyla **2 veri seti × 4 sınıflandırıcı × 10 seed (`80` koşu)** için eğitim havuzunun `%100`'ünü kullanarak tüm modelleri eğitti ve test kümesinde değerlendirdi.
+2. **Sonuçlar atomik olarak kaydedildi ve doğrulandı.** Tüm 80 koşu [full_supervised_runs.csv](results/tables/full_supervised_runs.csv) dosyasına, 10 seed'lik `Mean ± Std` referans özetleri [full_supervised_summary.csv](results/tables/full_supervised_summary.csv) ve [full_supervised_summary.json](results/tables/full_supervised_summary.json) dosyalarına kaydedildi. Toplam model eğitim süresi `149,02 s` (`~3 dk 7 sn` duvar saati) sürdü ve 80 koşunun tamamında olasılık matrisleri doğrulandı (`all_probabilities_valid = True`).
+
+```bash
+source .venv/bin/activate
+python -W error -m src.experiments.full_supervised
+python -m pytest -q -W error
+```
+
+### Tam gözetimli 10-seed referans performansları (`%100` eğitim verisi, `Mean ± Std`)
+
+| Veri seti | Sınıflandırıcı | Accuracy | Macro Precision | Macro Recall | Macro F1 | Ort. eğitim süresi |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Digits | Logistic Regression | `0,9722 ± 0,0000` | `0,9721 ± 0,0000` | `0,9719 ± 0,0000` | `0,9719 ± 0,0000` | `0,010 s` |
+| Digits | Random Forest | `0,9689 ± 0,0037` | `0,9697 ± 0,0037` | `0,9685 ± 0,0037` | `0,9685 ± 0,0037` | `0,095 s` |
+| Digits | SVM (RBF) | `0,9750 ± 0,0000` | `0,9760 ± 0,0000` | `0,9748 ± 0,0000` | `0,9748 ± 0,0000` | `0,206 s` |
+| Digits | XGBoost | `0,9561 ± 0,0047` | `0,9563 ± 0,0046` | `0,9556 ± 0,0047` | `0,9555 ± 0,0048` | `0,228 s` |
+| UCI HAR | Logistic Regression | `0,9539 ± 0,0000` | `0,9571 ± 0,0000` | `0,9525 ± 0,0000` | `0,9537 ± 0,0000` | `0,673 s` |
+| UCI HAR | Random Forest | `0,9262 ± 0,0037` | `0,9272 ± 0,0036` | `0,9230 ± 0,0039` | `0,9242 ± 0,0038` | `1,790 s` |
+| UCI HAR | SVM (RBF) | `0,9518 ± 0,0000` | `0,9525 ± 0,0000` | `0,9504 ± 0,0000` | `0,9511 ± 0,0000` | `8,074 s` |
+| UCI HAR | XGBoost | `0,9467 ± 0,0018` | `0,9480 ± 0,0019` | `0,9449 ± 0,0018` | `0,9459 ± 0,0018` | `3,827 s` |
+
+- **Öne çıkan gözlem:** Faz 14 eğitim-içi CV ile dondurulan XGBoost (`100` ağaç, `max_depth=4`, `subsample=0.8`, `colsample_bytree=0.8`, `n_jobs=4`) HAR test Macro F1 skorunu Faz 7 başlangıç ayarına göre `0,9411`'den **`0,9459 ± 0,0018`** düzeyine çıkarırken eğitim süresini `12,40 s`'den `3,83 s`'ye (`3,24×`) düşürdü.
+- **Doğrulama:** `python -m pytest -q -W error` ile **96 otomatik test** sıfır uyarıyla geçti ([test_full_supervised.py](tests/test_full_supervised.py) ile 80 satır bütünlüğü, 10 benzersiz seed, atlama/devam davranışı ve olasılık geçerliliği doğrulandı).

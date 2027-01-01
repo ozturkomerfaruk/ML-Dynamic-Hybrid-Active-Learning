@@ -36,6 +36,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
         "src.experiments.pilot",
         "profile_hardware_settings",
     ),
+    "run_full_supervised_benchmark": (
+        "src.experiments.full_supervised",
+        "run_full_supervised_benchmark",
+    ),
     "run_phase14_pilot": ("src.experiments.pilot", "run_phase14_pilot"),
     "run_pilot_matrix": ("src.experiments.pilot", "run_pilot_matrix"),
     "run_prototype_experiment": (
@@ -49,6 +53,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     "strategy_folder_name": (
         "src.experiments.experiment_manager",
         "strategy_folder_name",
+    ),
+    "summarize_full_supervised_runs": (
+        "src.experiments.full_supervised",
+        "summarize_full_supervised_runs",
     ),
     "verify_probabilities": (
         "src.experiments.supervised_smoke_test",
