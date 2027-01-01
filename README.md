@@ -10,9 +10,9 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi ve 22 otomatik test çalışıyor.
+**Faz 1 ve Faz 2** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri setlerini tek arayüzle yükleyen veri yönetimi katmanı (`Dataset`, `DatasetFactory`) ve 27 otomatik test çalışıyor.
 
-Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; veri yükleme, ön işleme, sınıflandırıcılar, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
+Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; keşifsel veri analizi, ön işleme, sınıflandırıcılar, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
@@ -24,7 +24,8 @@ Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs
 | Konsol ve dosya loglama altyapısı nasıl kuruluyor? | [src/utils/logging_utils.py](src/utils/logging_utils.py) |
 | Deterministik seed ve alt-seed yönetimi nasıl çalışıyor? | [src/utils/seed.py](src/utils/seed.py) |
 | Python ortamı ve bağımlılık doğrulaması nasıl çalıştırılır? | [src/utils/environment.py](src/utils/environment.py) |
-| Faz 1 otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py) |
+| Ortak `Dataset` veri modeli, Digits/HAR yükleyicileri ve factory nerede? | [base.py](src/datasets/base.py), [digits.py](src/datasets/digits.py), [har.py](src/datasets/har.py), [dataset_factory.py](src/datasets/dataset_factory.py) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -60,3 +61,21 @@ pip check
 - `python -W error -m src.utils.environment` komutu sıfır uyarıyla tamamlandı; 10 bağımlılık başarıyla içe aktarıldı, NumPy `4×4` matris çarpımı (`sum = 22.7936`) ve XGBoost CPU çalışma zamanı (`predict_proba` boyutu `(4, 2)`) doğrulandı.
 - `python -m pytest -q -W error` ile **22 otomatik test** sıfır uyarıyla geçti ([test_config.py](tests/test_config.py), [test_logging.py](tests/test_logging.py), [test_seed.py](tests/test_seed.py), [test_environment.py](tests/test_environment.py)).
 - `pip check` çıktısı kırık bağımlılık bulunmadığını (`No broken requirements found.`) doğruladı.
+
+## Faz 2 · Dataset Management
+
+1. **Ortak `Dataset` veri modeli tanımlandı.** İki veri setinin aktif öğrenme motoruna aynı sözleşmeyle sunulması için [src/datasets/base.py](src/datasets/base.py) içinde `Dataset(name, X_train, y_train, X_test, y_test, num_classes, ...)` dataclass'ı oluşturuldu. Kurucu doğrulaması; 2B özellik / 1B tamsayı etiket biçimini, boyut uyumunu, etiketlerin `0..num_classes-1` aralığında olmasını ve katılımcı kimliği verildiyse eğitim/test katılımcılarının tamamen ayrık olmasını kontrol ediyor.
+2. **Digits yükleyicisi geliştirildi.** [src/datasets/digits.py](src/datasets/digits.py), `sklearn.datasets.load_digits()` üzerinden 64 boyutlu özellik vektörlerini ve 10 sınıf etiketini alıp `split_seed=42` ile sabitlenmiş tabakalı (stratified) %80 eğitim / %20 test ayrımı üretiyor.
+3. **UCI HAR indiricisi ve yükleyicisi geliştirildi.** [src/datasets/har.py](src/datasets/har.py), resmî UCI HAR arşivini `data/raw/har/` altına indirip (yerelde varsa yeniden indirmeden kullanarak) eğitim/test özelliklerini, etiketlerini ve katılımcı kimliklerini yüklüyor. Orijinal kişi bazlı eğitim/test ayrımı aynen korunuyor, sınıf etiketleri `1–6` aralığından `0–5` aralığına dönüştürülüyor ve `features.txt` içinde yinelenen özellik adları sütun indeksiyle (`__col<idx>`) benzersizleştiriliyor. Yerel ham veri dosyaları `.gitignore` ile Git dışında tutuluyor.
+4. **Tek erişim noktası (`DatasetFactory`) eklendi.** [src/datasets/dataset_factory.py](src/datasets/dataset_factory.py) üzerinden `DatasetFactory.load("digits", config=...)` ve `DatasetFactory.load("har", config=...)` (veya `load_dataset(...)`) çağrılarıyla her iki veri seti aynı `Dataset` nesnesi biçiminde yüklenebiliyor.
+
+### Gerçek verilerle doğrulanan boyutlar ve bölünmeler
+
+| Veri seti | Özellik sayısı | Sınıf sayısı | Eğitim örneği | Test örneği | Toplam örnek | Bölme kuralı |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Digits | 64 | 10 (`0–9`) | 1.437 | 360 | 1.797 | Stratified %80 / %20 (`split_seed=42`) |
+| UCI HAR | 561 | 6 (`0–5`) | 7.352 | 2.947 | 10.299 | Orijinal kişi bazlı ayrım (21 eğitim / 9 test katılımcısı) |
+
+- **Katılımcı sızıntısı kontrolü (HAR):** Eğitim katılımcıları (`21` kişi) ile test katılımcılarının (`9` kişi) kesişiminin boş küme (`[]`) olduğu doğrulandı.
+- **Sınıf kapsama ve tekrarlanabilirlik:** Her iki veri setinde tüm sınıflar hem eğitim hem test bölümünde yer alıyor; Digits ayrımı `split_seed=42` ile birebir tekrarlanıyor ve eğitim/test sınıf oranları uyumlu.
+- **Otomatik testler:** `python -m pytest -q -W error` ile **27 otomatik test** sıfır uyarıyla geçti ([test_datasets.py](tests/test_datasets.py) dahil).
