@@ -10,9 +10,9 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1–8** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle altyapısı (`sample_initial_indices`, `PoolManager`, `Oracle`) ve 58 otomatik test çalışıyor.
+**Faz 1–9** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle altyapısı (`sample_initial_indices`, `PoolManager`, `Oracle`), genişletilebilir örnek seçim stratejisi arayüzü (`BaseStrategy`, `StrategyRegistry`) ve 63 otomatik test çalışıyor.
 
-Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlıdır. Faz 7'de çalıştırılan tam gözetimli smoke testi başlangıç hiperparametreleriyle sistem doğrulaması içindir; seçim stratejileri, aktif öğrenme motoru ve aktif öğrenme deneyleri henüz uygulanmamış ve çalıştırılmamıştır.
+Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlıdır. Faz 7'de çalıştırılan tam gözetimli smoke testi başlangıç hiperparametreleriyle sistem doğrulaması içindir; somut referans/hibrit seçim algoritmaları, aktif öğrenme motoru ve aktif öğrenme deneyleri henüz uygulanmamış ve çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
@@ -31,7 +31,8 @@ Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs
 | Değerlendirme motoru (`Evaluator`), `EvaluationResult` ve süre ölçümü nerede? | [result.py](src/evaluation/result.py), [evaluator.py](src/evaluation/evaluator.py) |
 | Tam gözetimli smoke test betiği ve sonuç tabloları nerede? | [supervised_smoke_test.py](src/experiments/supervised_smoke_test.py), [supervised_smoke_test.csv](results/tables/supervised_smoke_test.csv), [supervised_smoke_test.json](results/tables/supervised_smoke_test.json) |
 | Aktif öğrenme başlangıç örneklemesi, `PoolManager` ve izole `Oracle` nerede? | [initial_sampling.py](src/active_learning/initial_sampling.py), [oracle.py](src/active_learning/oracle.py), [pool_manager.py](src/active_learning/pool_manager.py) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py) |
+| Ortak strateji arayüzü (`BaseStrategy`) ve kayıt mekanizması (`StrategyRegistry`) nerede? | [base.py](src/strategies/base.py), [registry.py](src/strategies/registry.py) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py), [Strategy Interface](tests/test_strategy_interface.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -226,3 +227,9 @@ python -m pytest -q -W error
 | UCI HAR | `7.352` | `368` (`%5,01`) | `6.984` | `6 / 6` | `[61, 54, 50, 64, 69, 70]` | `368` |
 
 - **Doğrulama:** [test_pool_management.py](tests/test_pool_management.py); sınıf kapsamı ve seed tekrarlanabilirliğini, `Oracle` etiket izolasyonu ve tekrar sorgu korumasını, etiketli/etiketsiz havuz ayrıklığını, kopya güvenliğini ve Digits/HAR üzerinde çok turlu etiketleme simülasyonlarını doğruluyor. `python -m pytest -q -W error` ile **58 otomatik test** sıfır uyarıyla geçti.
+
+## Faz 9 · Sampling Strategy Interface
+
+1. **Ortak soyut arayüz (`BaseStrategy`) tanımlandı.** [src/strategies/base.py](src/strategies/base.py) içinde tüm örnek seçim algoritmalarının uygulayacağı `BaseStrategy.select(model, X_labeled, y_labeled, X_unlabeled, batch_size)` sözleşmesi oluşturuldu. Taban sınıf; girdi boyut/sonluluk doğrulaması (`_validate_inputs`), havuzda `batch_size`'dan az örnek kaldığında güvenli kırpma, çıktı benzersizlik/sınır kontrolü (`_validate_selected_indices`), `seed` tabanlı iç RNG yönetimi (`reset_seed`) ve eşit puanlı adaylarda skorları bozmadan deterministik seçim yapan `select_top_k_with_tie_break` (`np.lexsort`) yardımcısını ortaklaştırıyor.
+2. **Tak-çıkar strateji kayıt mekanizması (`StrategyRegistry`) eklendi.** [src/strategies/registry.py](src/strategies/registry.py), yeni seçim algoritmalarının aktif öğrenme motorunu değiştirmeden adıyla kaydedilip (`register`) oluşturulabilmesini (`create`) sağlıyor.
+3. **Doğrulama:** [test_strategy_interface.py](tests/test_strategy_interface.py); soyut sınıf kısıtını, farklı somut stratejilerin `PoolManager` + `Oracle` ile değiştirilebilir biçimde çalışmasını, eksik havuz ve hatalı çıktı doğrulamalarını, seed kontrollü eşitlik bozmayı ve `StrategyRegistry` yaşam döngüsünü doğruluyor. `python -m pytest -q -W error` ile **63 otomatik test** sıfır uyarıyla geçti.
