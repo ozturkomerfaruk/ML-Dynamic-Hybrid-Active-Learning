@@ -10,9 +10,9 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1–6** tamamlandı. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), her iki veri setinin eksiksiz keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory` (**Logistic Regression**, **Random Forest**, **SVM**, **XGBoost**), bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`, süre ölçüm yardımcıları) ve 51 otomatik test çalışıyor.
+**Faz 1–7** tamamlandı (temel makine öğrenmesi altyapısı uçtan uca doğrulandı). Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory` (**Logistic Regression**, **Random Forest**, **SVM**, **XGBoost**), bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), iki veri seti × dört model tam gözetimli smoke testi (`8` koşu) ve 53 otomatik test çalışıyor.
 
-Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlı durumdadır; gerçek veri setleri üzerinde sınıflandırma smoke testi, aktif öğrenme havuzu, seçim stratejileri ve deney koşuları henüz uygulanmamış ve çalıştırılmamıştır.
+Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs/experiment.yaml) dosyasında tanımlıdır. Faz 7'de çalıştırılan tam gözetimli smoke testi başlangıç hiperparametreleriyle sistem doğrulaması içindir; aktif öğrenme havuzu, seçim stratejileri ve çoklu seed aktif öğrenme deneyleri henüz uygulanmamış ve çalıştırılmamıştır.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
@@ -29,7 +29,8 @@ Deney parametrelerinin başlangıç değerleri [configs/experiment.yaml](configs
 | Sızıntısız `StandardScaler` ön işleme ve veri saklama/yükleme nerede? | [preprocessor.py](src/preprocessing/preprocessor.py) |
 | Ortak sınıflandırıcı arayüzü, dört model ve `ModelFactory` nerede? | [base.py](src/models/base.py), [logistic_regression.py](src/models/logistic_regression.py), [random_forest.py](src/models/random_forest.py), [svm.py](src/models/svm.py), [xgboost_model.py](src/models/xgboost_model.py), [model_factory.py](src/models/model_factory.py) |
 | Değerlendirme motoru (`Evaluator`), `EvaluationResult` ve süre ölçümü nerede? | [result.py](src/evaluation/result.py), [evaluator.py](src/evaluation/evaluator.py) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py) |
+| Tam gözetimli smoke test betiği ve sonuç tabloları nerede? | [supervised_smoke_test.py](src/experiments/supervised_smoke_test.py), [supervised_smoke_test.csv](results/tables/supervised_smoke_test.csv), [supervised_smoke_test.json](results/tables/supervised_smoke_test.json) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py) |
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -183,3 +184,29 @@ python -m pytest -q -W error
 1. **Ortak sonuç veri modeli oluşturuldu.** [src/evaluation/result.py](src/evaluation/result.py) içinde `EvaluationResult(accuracy, precision, recall, f1_score, training_time, selection_time, inference_time, confusion_matrix)` dataclass'ı tanımlandı. Kurucu doğrulaması metriklerin `[0, 1]` aralığında, sürelerin negatif olmayan sonlu değerlerde ve karışıklık matrisinin kare tamsayı matris olmasını garanti ediyor; `to_dict()` metodu CSV/JSON kaydı için düz sözlük üretiyor.
 2. **Bağımsız değerlendirme motoru ve süre ölçüm araçları geliştirildi.** [src/evaluation/evaluator.py](src/evaluation/evaluator.py) içinde `Evaluator`, herhangi bir sınıflandırıcı için `Accuracy`, `Macro Precision`, `Macro Recall`, `Macro F1` (`zero_division=0.0` ile sabit sınıf listesi üzerinde uyarısız) ve `Confusion Matrix` hesaplıyor. Monoton yüksek çözünürlüklü süre ölçümü için `time.perf_counter()` tabanlı `Timer`, `measure_callable`, `measure_training` ve `measure_selection` yardımcıları eklendi; `Evaluator.evaluate()` çıkarım süresini, `Evaluator.fit_and_evaluate()` eğitim ve değerlendirmeyi tek çağrıda ölçüyor.
 3. **Doğrulama:** [test_evaluation.py](tests/test_evaluation.py) elle hesaplanan çok sınıflı metrikleri ve karışıklık matrisini, hiç tahmin edilmeyen sınıf durumunda uyarısız `zero_division=0.0` davranışını, eğitim/seçim süre ölçümlerini, `ModelFactory` ile uçtan uca `fit_and_evaluate` entegrasyonunu ve sınır/hata kontrollerini doğruluyor. `python -m pytest -q -W error` ile **51 otomatik test** sıfır uyarıyla geçti.
+
+## Faz 7 · Supervised Learning Smoke Test
+
+1. **İki veri seti ve dört model uçtan uca doğrulandı.** Aktif öğrenme katmanına geçmeden önce ön işlenmiş **Digits** ve **UCI HAR** veri setleri üzerinde dört sınıflandırıcının tamamını (`seed=42`, [configs/experiment.yaml](configs/experiment.yaml) başlangıç parametreleriyle, eğitim verisinin %100'üyle) eğiten ve test eden [src/experiments/supervised_smoke_test.py](src/experiments/supervised_smoke_test.py) oluşturuldu ve çalıştırıldı.
+2. **Olasılık ve süre kontrolleri otomatikleştirildi.** Her koşu için `predict_proba(X_test)` çıktısının tam olarak `(test_samples, num_classes)` boyutunda olduğu, `NaN`/`Inf` içermediği, `[0, 1]` aralığında kaldığı ve her satırın toplamının `1,0` olduğu (`verify_probabilities`) doğrulandı. Metrikler, süreler ve karışıklık matrisleri [supervised_smoke_test.csv](results/tables/supervised_smoke_test.csv) ve [supervised_smoke_test.json](results/tables/supervised_smoke_test.json) dosyalarına kaydedildi. Bu sonuçlar başlangıç doğrulama ölçümleridir; nihai tam gözetimli referans sonuçları hiperparametreler dondurulduktan sonra 10 seed ile ayrıca üretilecektir.
+
+```bash
+source .venv/bin/activate
+python -W error -m src.experiments.supervised_smoke_test
+python -m pytest -q -W error
+```
+
+### Başlangıç smoke testi sonuçları (`seed=42`, %100 eğitim verisi)
+
+| Veri seti | Sınıflandırıcı | Accuracy | Macro Precision | Macro Recall | Macro F1 | Eğitim süresi | Olasılık boyutu | Maks. satır toplamı hatası |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | :---: | ---: |
+| Digits | Logistic Regression | `%97,22` | `0,9721` | `0,9719` | `0,9719` | `0,017 s` | `(360, 10)` | `2,22 × 10⁻¹⁶` |
+| Digits | Random Forest | `%96,39` | `0,9644` | `0,9635` | `0,9634` | `0,287 s` | `(360, 10)` | `4,44 × 10⁻¹⁶` |
+| Digits | SVM (RBF) | `%97,50` | `0,9760` | `0,9748` | `0,9748` | `0,237 s` | `(360, 10)` | `2,22 × 10⁻¹⁶` |
+| Digits | XGBoost | `%96,11` | `0,9612` | `0,9606` | `0,9605` | `0,415 s` | `(360, 10)` | `2,22 × 10⁻¹⁶` |
+| UCI HAR | Logistic Regression | `%95,39` | `0,9571` | `0,9525` | `0,9537` | `0,907 s` | `(2947, 6)` | `2,22 × 10⁻¹⁶` |
+| UCI HAR | Random Forest | `%92,77` | `0,9287` | `0,9248` | `0,9260` | `7,103 s` | `(2947, 6)` | `2,22 × 10⁻¹⁶` |
+| UCI HAR | SVM (RBF) | `%95,18` | `0,9525` | `0,9504` | `0,9511` | `9,345 s` | `(2947, 6)` | `2,22 × 10⁻¹⁶` |
+| UCI HAR | XGBoost | `%94,20` | `0,9438` | `0,9400` | `0,9411` | `12,398 s` | `(2947, 6)` | `2,22 × 10⁻¹⁶` |
+
+- **Olasılık ve test doğrulaması:** 8 koşunun tamamında olasılık matrisleri beklenen boyutta ve satır toplamları `float64` makine hassasiyetinde (`≤ 4,44 × 10⁻¹⁶`) `1,0` olarak doğrulandı. `python -m pytest -q -W error` ile **53 otomatik test** sıfır uyarıyla geçti ([test_supervised_smoke.py](tests/test_supervised_smoke.py) dahil).
