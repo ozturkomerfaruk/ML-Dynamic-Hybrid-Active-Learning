@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__xgboost__dynamic_hybrid_alpha_0.25__seed2024__b9bc9d3d",
+  "run_uuid": "358694467f144bbdadd1cb1eea58448d",
+  "dataset": "har",
+  "model": "xgboost",
+  "strategy": "dynamic_hybrid",
+  "strategy_folder": "dynamic_hybrid_alpha_0.25",
+  "seed": 2024,
+  "alpha": 0.25,
+  "status": "completed",
+  "started_at": "2027-01-01T23:44:53+00:00",
+  "finished_at": "2027-01-01T23:46:32+00:00",
+  "duration_s": 98.67233033400407,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/xgboost/dynamic_hybrid_alpha_0.25/seed_2024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

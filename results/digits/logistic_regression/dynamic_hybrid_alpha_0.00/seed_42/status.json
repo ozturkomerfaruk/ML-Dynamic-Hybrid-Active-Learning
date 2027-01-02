@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__logistic_regression__dynamic_hybrid_alpha_0.00__seed42__0439c1e7",
+  "run_uuid": "ccb9aa8f3efd4fce825c96c71e4c87d7",
+  "dataset": "digits",
+  "model": "logistic_regression",
+  "strategy": "dynamic_hybrid",
+  "strategy_folder": "dynamic_hybrid_alpha_0.00",
+  "seed": 42,
+  "alpha": 0.0,
+  "status": "completed",
+  "started_at": "2027-01-01T21:40:04+00:00",
+  "finished_at": "2027-01-01T21:40:05+00:00",
+  "duration_s": 0.5539082920004148,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/logistic_regression/dynamic_hybrid_alpha_0.00/seed_42",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

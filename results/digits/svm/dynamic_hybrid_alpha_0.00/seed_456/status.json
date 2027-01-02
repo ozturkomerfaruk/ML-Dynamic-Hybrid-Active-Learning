@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__svm__dynamic_hybrid_alpha_0.00__seed456__210b78f5",
+  "run_uuid": "3a18abd7a9554e11bb544ea94fbcd725",
+  "dataset": "digits",
+  "model": "svm",
+  "strategy": "dynamic_hybrid",
+  "strategy_folder": "dynamic_hybrid_alpha_0.00",
+  "seed": 456,
+  "alpha": 0.0,
+  "status": "completed",
+  "started_at": "2027-01-01T21:42:53+00:00",
+  "finished_at": "2027-01-01T21:42:55+00:00",
+  "duration_s": 2.9029896249994636,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/svm/dynamic_hybrid_alpha_0.00/seed_456",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

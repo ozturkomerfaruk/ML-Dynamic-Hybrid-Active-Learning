@@ -7,6 +7,10 @@ from typing import Any
 
 _EXPORTS: dict[str, tuple[str, str]] = {
     "ALL_PILOT_STRATEGIES": ("src.experiments.pilot", "ALL_PILOT_STRATEGIES"),
+    "DEFAULT_ALPHA_GRID": (
+        "src.experiments.sensitivity",
+        "DEFAULT_ALPHA_GRID",
+    ),
     "ExperimentManager": (
         "src.experiments.experiment_manager",
         "ExperimentManager",
@@ -30,6 +34,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     "build_main_benchmark_specs": (
         "src.experiments.main_benchmark",
         "build_main_benchmark_specs",
+    ),
+    "build_sensitivity_specs": (
+        "src.experiments.sensitivity",
+        "build_sensitivity_specs",
     ),
     "create_strategy_from_config": (
         "src.experiments.pilot",
@@ -62,6 +70,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
         "src.experiments.prototype",
         "run_prototype_experiment",
     ),
+    "run_sensitivity_analysis": (
+        "src.experiments.sensitivity",
+        "run_sensitivity_analysis",
+    ),
     "run_supervised_smoke_test": (
         "src.experiments.supervised_smoke_test",
         "run_supervised_smoke_test",
@@ -77,6 +89,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     "summarize_full_supervised_runs": (
         "src.experiments.full_supervised",
         "summarize_full_supervised_runs",
+    ),
+    "summarize_sensitivity_runs": (
+        "src.experiments.sensitivity",
+        "summarize_sensitivity_runs",
     ),
     "verify_probabilities": (
         "src.experiments.supervised_smoke_test",

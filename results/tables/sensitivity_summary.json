@@ -1,0 +1,217 @@
+{
+  "phase": 18,
+  "description": "Alpha Sensitivity Analysis for Dynamic Hybrid (alpha in {0.0, 0.25, 0.50, 0.75, 1.0}; reusing alpha=0.50 and Entropy from Phase 17).",
+  "config_frozen": true,
+  "alpha_grid": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "reuse_entropy_for_alpha_one": true,
+  "total_expected_runs": 400,
+  "expected_new_runs": 240,
+  "expected_reused_runs": 160,
+  "completed_runs": 400,
+  "missing_or_incomplete_runs": 0,
+  "executed_this_invocation": 240,
+  "skipped_this_invocation": 160,
+  "failed_this_invocation": 0,
+  "total_rows": 18400,
+  "wall_time_s": 9108.925278083,
+  "peak_rss_mb": 1966.984375,
+  "block_reports": [
+    {
+      "dataset": "digits",
+      "model": "logistic_regression",
+      "total_specs": 50,
+      "executed_completed": 30,
+      "skipped_completed": 20,
+      "failed": 0,
+      "wall_time_s": 17.029972832999192,
+      "peak_rss_mb": 191.40625
+    },
+    {
+      "dataset": "digits",
+      "model": "random_forest",
+      "total_specs": 50,
+      "executed_completed": 30,
+      "skipped_completed": 20,
+      "failed": 0,
+      "wall_time_s": 145.1480750000046,
+      "peak_rss_mb": 226.03125
+    },
+    {
+      "dataset": "digits",
+      "model": "svm",
+      "total_specs": 50,
+      "executed_completed": 30,
+      "skipped_completed": 20,
+      "failed": 0,
+      "wall_time_s": 106.6533554169946,
+      "peak_rss_mb": 227.328125
+    },
+    {
+      "dataset": "digits",
+      "model": "xgboost",
+      "total_specs": 50,
+      "executed_completed": 30,
+      "skipped_completed": 20,
+      "failed": 0,
+      "wall_time_s": 237.34243320899986,
+      "peak_rss_mb": 252.796875
+    },
+    {
+      "dataset": "har",
+      "model": "logistic_regression",
+      "total_specs": 50,
+      "executed_completed": 30,
+      "skipped_completed": 20,
+      "failed": 0,
+      "wall_time_s": 502.87362225000106,
+      "peak_rss_mb": 1048.0
+    },
+    {
+      "dataset": "har",
+      "model": "random_forest",
+      "total_specs": 50,
+      "executed_completed": 30,
+      "skipped_completed": 20,
+      "failed": 0,
+      "wall_time_s": 1009.1701607499999,
+      "peak_rss_mb": 1048.0
+    },
+    {
+      "dataset": "har",
+      "model": "svm",
+      "total_specs": 50,
+      "executed_completed": 30,
+      "skipped_completed": 20,
+      "failed": 0,
+      "wall_time_s": 4012.0043873329996,
+      "peak_rss_mb": 1048.0
+    },
+    {
+      "dataset": "har",
+      "model": "xgboost",
+      "total_specs": 50,
+      "executed_completed": 30,
+      "skipped_completed": 20,
+      "failed": 0,
+      "wall_time_s": 3077.182832792001,
+      "peak_rss_mb": 1966.984375
+    }
+  ],
+  "best_alpha_by_combo": [
+    {
+      "dataset": "digits",
+      "model": "logistic_regression",
+      "best_alpha_by_aulc": 1.0,
+      "best_aulc_macro_f1_mean": 0.9530171763591847,
+      "best_aulc_macro_f1_std": 0.003016852861811589,
+      "delta_vs_alpha_050": 0.00510450607271784,
+      "delta_vs_alpha_100": 0.0,
+      "best_alpha_by_f1_at_10": 0.5,
+      "best_f1_at_10_mean": 0.9146500357333771,
+      "best_alpha_by_f1_at_50": 0.75,
+      "best_f1_at_50_mean": 0.9734139881950803
+    },
+    {
+      "dataset": "digits",
+      "model": "random_forest",
+      "best_alpha_by_aulc": 0.75,
+      "best_aulc_macro_f1_mean": 0.9607070145469594,
+      "best_aulc_macro_f1_std": 0.0034667686033865606,
+      "delta_vs_alpha_050": 0.005905403093938055,
+      "delta_vs_alpha_100": 0.002019796833217513,
+      "best_alpha_by_f1_at_10": 0.75,
+      "best_f1_at_10_mean": 0.9205252635953057,
+      "best_alpha_by_f1_at_50": 0.75,
+      "best_f1_at_50_mean": 0.9765968901082372
+    },
+    {
+      "dataset": "digits",
+      "model": "svm",
+      "best_alpha_by_aulc": 0.75,
+      "best_aulc_macro_f1_mean": 0.9420829572994676,
+      "best_aulc_macro_f1_std": 0.003139556979575533,
+      "delta_vs_alpha_050": 0.0035144329105059047,
+      "delta_vs_alpha_100": 0.0008790681546561041,
+      "best_alpha_by_f1_at_10": 1.0,
+      "best_f1_at_10_mean": 0.8896909710317662,
+      "best_alpha_by_f1_at_50": 0.75,
+      "best_f1_at_50_mean": 0.9797908040358209
+    },
+    {
+      "dataset": "digits",
+      "model": "xgboost",
+      "best_alpha_by_aulc": 0.75,
+      "best_aulc_macro_f1_mean": 0.9395872328582542,
+      "best_aulc_macro_f1_std": 0.0035334176442972974,
+      "delta_vs_alpha_050": 0.004053647990282516,
+      "delta_vs_alpha_100": 0.001650735904332734,
+      "best_alpha_by_f1_at_10": 0.75,
+      "best_f1_at_10_mean": 0.8903466718762422,
+      "best_alpha_by_f1_at_50": 1.0,
+      "best_f1_at_50_mean": 0.9588616048013311
+    },
+    {
+      "dataset": "har",
+      "model": "logistic_regression",
+      "best_alpha_by_aulc": 1.0,
+      "best_aulc_macro_f1_mean": 0.949254708419387,
+      "best_aulc_macro_f1_std": 0.0006976270920004777,
+      "delta_vs_alpha_050": 0.006362045779444658,
+      "delta_vs_alpha_100": 0.0,
+      "best_alpha_by_f1_at_10": 1.0,
+      "best_f1_at_10_mean": 0.9374206916340068,
+      "best_alpha_by_f1_at_50": 1.0,
+      "best_f1_at_50_mean": 0.9555463532389681
+    },
+    {
+      "dataset": "har",
+      "model": "random_forest",
+      "best_alpha_by_aulc": 1.0,
+      "best_aulc_macro_f1_mean": 0.9252354510704814,
+      "best_aulc_macro_f1_std": 0.001882041355658477,
+      "delta_vs_alpha_050": 0.0030103100452351095,
+      "delta_vs_alpha_100": 0.0,
+      "best_alpha_by_f1_at_10": 1.0,
+      "best_f1_at_10_mean": 0.9143687751524366,
+      "best_alpha_by_f1_at_50": 0.5,
+      "best_f1_at_50_mean": 0.9315054934543514
+    },
+    {
+      "dataset": "har",
+      "model": "svm",
+      "best_alpha_by_aulc": 1.0,
+      "best_aulc_macro_f1_mean": 0.9369508644986885,
+      "best_aulc_macro_f1_std": 0.004867759020753421,
+      "delta_vs_alpha_050": 0.007337573241797735,
+      "delta_vs_alpha_100": 0.0,
+      "best_alpha_by_f1_at_10": 1.0,
+      "best_f1_at_10_mean": 0.9226579476740037,
+      "best_alpha_by_f1_at_50": 0.75,
+      "best_f1_at_50_mean": 0.9539327991878228
+    },
+    {
+      "dataset": "har",
+      "model": "xgboost",
+      "best_alpha_by_aulc": 0.75,
+      "best_aulc_macro_f1_mean": 0.9456982031960977,
+      "best_aulc_macro_f1_std": 0.0015053210222347965,
+      "delta_vs_alpha_050": 0.00795054507924986,
+      "delta_vs_alpha_100": 0.0007154127868997939,
+      "best_alpha_by_f1_at_10": 1.0,
+      "best_f1_at_10_mean": 0.9449170514929615,
+      "best_alpha_by_f1_at_50": 1.0,
+      "best_f1_at_50_mean": 0.9458628690652496
+    }
+  ],
+  "artifacts": {
+    "consolidated_csv": "results/tables/sensitivity_consolidated.csv",
+    "manifest_csv": "results/tables/sensitivity_manifest.csv",
+    "summary_csv": "results/tables/sensitivity_summary.csv"
+  }
+}

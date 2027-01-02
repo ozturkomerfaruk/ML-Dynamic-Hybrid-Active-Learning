@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__svm__dynamic_hybrid_alpha_0.00__seed5050__80d7e66b",
+  "run_uuid": "f1dc8dd8e7b140bc976a016dac8f2796",
+  "dataset": "har",
+  "model": "svm",
+  "strategy": "dynamic_hybrid",
+  "strategy_folder": "dynamic_hybrid_alpha_0.00",
+  "seed": 5050,
+  "alpha": 0.0,
+  "status": "completed",
+  "started_at": "2027-01-01T22:26:39+00:00",
+  "finished_at": "2027-01-01T22:28:16+00:00",
+  "duration_s": 97.01774537500023,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/svm/dynamic_hybrid_alpha_0.00/seed_5050",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

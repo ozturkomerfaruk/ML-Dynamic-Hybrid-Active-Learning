@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__random_forest__dynamic_hybrid_alpha_0.75__seed6060__f86fe0d2",
+  "run_uuid": "4fcbd22995b247649794c1943730a0c4",
+  "dataset": "digits",
+  "model": "random_forest",
+  "strategy": "dynamic_hybrid",
+  "strategy_folder": "dynamic_hybrid_alpha_0.75",
+  "seed": 6060,
+  "alpha": 0.75,
+  "status": "completed",
+  "started_at": "2027-01-01T21:42:42+00:00",
+  "finished_at": "2027-01-01T21:42:47+00:00",
+  "duration_s": 5.036982125006034,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/random_forest/dynamic_hybrid_alpha_0.75/seed_6060",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

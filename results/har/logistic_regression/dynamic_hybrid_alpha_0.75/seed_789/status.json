@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__logistic_regression__dynamic_hybrid_alpha_0.75__seed789__27b5f65c",
+  "run_uuid": "c7f673456d534d78a89c37343b2eecf2",
+  "dataset": "har",
+  "model": "logistic_regression",
+  "strategy": "dynamic_hybrid",
+  "strategy_folder": "dynamic_hybrid_alpha_0.75",
+  "seed": 789,
+  "alpha": 0.75,
+  "status": "completed",
+  "started_at": "2027-01-01T21:54:42+00:00",
+  "finished_at": "2027-01-01T21:55:01+00:00",
+  "duration_s": 18.760030291996372,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/logistic_regression/dynamic_hybrid_alpha_0.75/seed_789",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

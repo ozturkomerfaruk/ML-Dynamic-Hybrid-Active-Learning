@@ -96,7 +96,7 @@ def test_active_learner_fresh_model_no_leakage_shared_round0_and_reproducibility
     ds = _make_synthetic_dataset(seed=42)
 
     # Spy strategy verifying X_test is never exposed and model instance is freshly created
-    seen_model_ids: list[int] = []
+    seen_models: list[Any] = []
 
     class _SpyRandomStrategy(BaseStrategy):
         def __init__(self, seed: int = 42) -> None:
@@ -110,7 +110,7 @@ def test_active_learner_fresh_model_no_leakage_shared_round0_and_reproducibility
             X_unlabeled: np.ndarray,
             batch_size: int,
         ) -> np.ndarray:
-            seen_model_ids.append(id(model))
+            seen_models.append(model)
             _, _, X_unlab, k = self._validate_inputs(
                 X_labeled, y_labeled, X_unlabeled, batch_size
             )
@@ -131,8 +131,8 @@ def test_active_learner_fresh_model_no_leakage_shared_round0_and_reproducibility
 
     # 5 rounds: 10%, 15%, 20%, 25%, 30% -> 4 selections, each seeing a fresh model object
     assert spy_run.num_rounds == 5
-    assert len(seen_model_ids) == 4
-    assert len(set(seen_model_ids)) == 4
+    assert len(seen_models) == 4
+    assert len({id(m) for m in seen_models}) == 4
 
     # All acquired indices across all rounds + initial indices must be strictly unique
     all_acquired = [idx for r in spy_run.records for idx in r.acquired_indices]
