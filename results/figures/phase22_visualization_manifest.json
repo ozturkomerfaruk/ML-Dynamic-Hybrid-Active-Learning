@@ -1,0 +1,86 @@
+{
+  "phase": 22,
+  "description": "Automated academic visualization suite (11 figure groups, PNG 300 DPI + PDF).",
+  "wall_time_s": 10.195946834006463,
+  "dpi": 300,
+  "total_figure_stems": 19,
+  "total_files_generated": 38,
+  "figures": {
+    "fig01_learning_curves_all_combos": {
+      "png": "results/figures/fig01_learning_curves_all_combos.png",
+      "pdf": "results/figures/fig01_learning_curves_all_combos.pdf"
+    },
+    "learning_curve_digits_logistic_regression": {
+      "png": "results/figures/learning_curves/learning_curve_digits_logistic_regression.png",
+      "pdf": "results/figures/learning_curves/learning_curve_digits_logistic_regression.pdf"
+    },
+    "learning_curve_digits_random_forest": {
+      "png": "results/figures/learning_curves/learning_curve_digits_random_forest.png",
+      "pdf": "results/figures/learning_curves/learning_curve_digits_random_forest.pdf"
+    },
+    "learning_curve_digits_svm": {
+      "png": "results/figures/learning_curves/learning_curve_digits_svm.png",
+      "pdf": "results/figures/learning_curves/learning_curve_digits_svm.pdf"
+    },
+    "learning_curve_digits_xgboost": {
+      "png": "results/figures/learning_curves/learning_curve_digits_xgboost.png",
+      "pdf": "results/figures/learning_curves/learning_curve_digits_xgboost.pdf"
+    },
+    "learning_curve_har_logistic_regression": {
+      "png": "results/figures/learning_curves/learning_curve_har_logistic_regression.png",
+      "pdf": "results/figures/learning_curves/learning_curve_har_logistic_regression.pdf"
+    },
+    "learning_curve_har_random_forest": {
+      "png": "results/figures/learning_curves/learning_curve_har_random_forest.png",
+      "pdf": "results/figures/learning_curves/learning_curve_har_random_forest.pdf"
+    },
+    "learning_curve_har_svm": {
+      "png": "results/figures/learning_curves/learning_curve_har_svm.png",
+      "pdf": "results/figures/learning_curves/learning_curve_har_svm.pdf"
+    },
+    "learning_curve_har_xgboost": {
+      "png": "results/figures/learning_curves/learning_curve_har_xgboost.png",
+      "pdf": "results/figures/learning_curves/learning_curve_har_xgboost.pdf"
+    },
+    "fig02_accuracy_comparison": {
+      "png": "results/figures/fig02_accuracy_comparison.png",
+      "pdf": "results/figures/fig02_accuracy_comparison.pdf"
+    },
+    "fig03_macro_f1_comparison": {
+      "png": "results/figures/fig03_macro_f1_comparison.png",
+      "pdf": "results/figures/fig03_macro_f1_comparison.pdf"
+    },
+    "fig04_aulc_comparison": {
+      "png": "results/figures/fig04_aulc_comparison.png",
+      "pdf": "results/figures/fig04_aulc_comparison.pdf"
+    },
+    "fig05_alpha_sensitivity": {
+      "png": "results/figures/fig05_alpha_sensitivity.png",
+      "pdf": "results/figures/fig05_alpha_sensitivity.pdf"
+    },
+    "fig06_ablation_study": {
+      "png": "results/figures/fig06_ablation_study.png",
+      "pdf": "results/figures/fig06_ablation_study.pdf"
+    },
+    "fig07_training_times": {
+      "png": "results/figures/fig07_training_times.png",
+      "pdf": "results/figures/fig07_training_times.pdf"
+    },
+    "fig08_selection_times": {
+      "png": "results/figures/fig08_selection_times.png",
+      "pdf": "results/figures/fig08_selection_times.pdf"
+    },
+    "fig09_full_supervised_ratio": {
+      "png": "results/figures/fig09_full_supervised_ratio.png",
+      "pdf": "results/figures/fig09_full_supervised_ratio.pdf"
+    },
+    "fig10_seed_distributions": {
+      "png": "results/figures/fig10_seed_distributions.png",
+      "pdf": "results/figures/fig10_seed_distributions.pdf"
+    },
+    "fig11_entropy_diversity_distributions": {
+      "png": "results/figures/fig11_entropy_diversity_distributions.png",
+      "pdf": "results/figures/fig11_entropy_diversity_distributions.pdf"
+    }
+  }
+}
