@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__logistic_regression__static_hybrid__seed42__298ce31e",
+  "run_uuid": "66d4a529c866486abf7fb9cc8fd7e451",
+  "dataset": "har",
+  "model": "logistic_regression",
+  "strategy": "static_hybrid",
+  "strategy_folder": "static_hybrid",
+  "seed": 42,
+  "alpha": 0.5,
+  "status": "completed",
+  "started_at": "2027-01-02T04:51:00+00:00",
+  "finished_at": "2027-01-02T04:51:10+00:00",
+  "duration_s": 9.175872583000455,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/logistic_regression/static_hybrid/seed_42",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

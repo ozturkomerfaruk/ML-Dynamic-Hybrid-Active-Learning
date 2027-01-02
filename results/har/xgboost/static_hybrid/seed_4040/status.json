@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__xgboost__static_hybrid__seed4040__57c1a161",
+  "run_uuid": "087e27ce39a7496eacbf4e90b723d9d8",
+  "dataset": "har",
+  "model": "xgboost",
+  "strategy": "static_hybrid",
+  "strategy_folder": "static_hybrid",
+  "seed": 4040,
+  "alpha": 0.5,
+  "status": "completed",
+  "started_at": "2027-01-02T05:39:27+00:00",
+  "finished_at": "2027-01-02T05:41:32+00:00",
+  "duration_s": 125.91255537499092,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/xgboost/static_hybrid/seed_4040",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__xgboost__static_hybrid__seed2024__0ade36de",
+  "run_uuid": "daf317b8497c46ad9adb469661b5da97",
+  "dataset": "digits",
+  "model": "xgboost",
+  "strategy": "static_hybrid",
+  "strategy_folder": "static_hybrid",
+  "seed": 2024,
+  "alpha": 0.5,
+  "status": "completed",
+  "started_at": "2027-01-02T04:50:16+00:00",
+  "finished_at": "2027-01-02T04:50:25+00:00",
+  "duration_s": 8.824904583001626,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/xgboost/static_hybrid/seed_2024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

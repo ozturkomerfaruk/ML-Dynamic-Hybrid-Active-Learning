@@ -1,0 +1,20 @@
+{
+  "experiment_id": "digits__random_forest__static_hybrid__seed789__74926859",
+  "run_uuid": "2b812e41588545a2a38b22b95569dcb8",
+  "dataset": "digits",
+  "model": "random_forest",
+  "strategy": "static_hybrid",
+  "strategy_folder": "static_hybrid",
+  "seed": 789,
+  "alpha": 0.5,
+  "status": "completed",
+  "started_at": "2027-01-02T04:48:16+00:00",
+  "finished_at": "2027-01-02T04:48:21+00:00",
+  "duration_s": 5.111563833997934,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/digits/random_forest/static_hybrid/seed_789",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

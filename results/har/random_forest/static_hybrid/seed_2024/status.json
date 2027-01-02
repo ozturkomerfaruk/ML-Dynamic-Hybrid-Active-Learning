@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__random_forest__static_hybrid__seed2024__f4fe1d40",
+  "run_uuid": "e5102a4eef5a4b4bbe23e8b7a79e8c8d",
+  "dataset": "har",
+  "model": "random_forest",
+  "strategy": "static_hybrid",
+  "strategy_folder": "static_hybrid",
+  "seed": 2024,
+  "alpha": 0.5,
+  "status": "completed",
+  "started_at": "2027-01-02T04:54:54+00:00",
+  "finished_at": "2027-01-02T04:55:23+00:00",
+  "duration_s": 28.394927916000597,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/random_forest/static_hybrid/seed_2024",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}

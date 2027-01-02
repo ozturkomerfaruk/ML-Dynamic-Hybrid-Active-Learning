@@ -6,6 +6,8 @@ import importlib
 from typing import Any
 
 _EXPORTS: dict[str, tuple[str, str]] = {
+    "ABLATION_LABELS": ("src.experiments.ablation", "ABLATION_LABELS"),
+    "ABLATION_VARIANTS": ("src.experiments.ablation", "ABLATION_VARIANTS"),
     "ALL_PILOT_STRATEGIES": ("src.experiments.pilot", "ALL_PILOT_STRATEGIES"),
     "DEFAULT_ALPHA_GRID": (
         "src.experiments.sensitivity",
@@ -30,6 +32,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     "MAIN_BENCHMARK_STRATEGIES": (
         "src.experiments.main_benchmark",
         "MAIN_BENCHMARK_STRATEGIES",
+    ),
+    "build_ablation_specs": (
+        "src.experiments.ablation",
+        "build_ablation_specs",
     ),
     "build_main_benchmark_specs": (
         "src.experiments.main_benchmark",
@@ -56,6 +62,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
         "src.experiments.pilot",
         "profile_hardware_settings",
     ),
+    "run_ablation_study": (
+        "src.experiments.ablation",
+        "run_ablation_study",
+    ),
     "run_full_supervised_benchmark": (
         "src.experiments.full_supervised",
         "run_full_supervised_benchmark",
@@ -81,6 +91,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     "strategy_folder_name": (
         "src.experiments.experiment_manager",
         "strategy_folder_name",
+    ),
+    "summarize_ablation_runs": (
+        "src.experiments.ablation",
+        "summarize_ablation_runs",
     ),
     "summarize_active_learning_runs": (
         "src.experiments.main_benchmark",

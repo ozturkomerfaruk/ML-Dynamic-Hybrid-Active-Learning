@@ -1,0 +1,20 @@
+{
+  "experiment_id": "har__svm__static_hybrid__seed42__29a6ba48",
+  "run_uuid": "46598563bbb645e6ae77ab38238fceae",
+  "dataset": "har",
+  "model": "svm",
+  "strategy": "static_hybrid",
+  "strategy_folder": "static_hybrid",
+  "seed": 42,
+  "alpha": 0.5,
+  "status": "completed",
+  "started_at": "2027-01-02T04:57:18+00:00",
+  "finished_at": "2027-01-02T04:59:52+00:00",
+  "duration_s": 153.84429629100487,
+  "expected_rounds": 46,
+  "completed_rounds": 46,
+  "run_dir": "results/har/svm/static_hybrid/seed_42",
+  "error_type": null,
+  "error_message": null,
+  "restarted_from_incomplete": false
+}
