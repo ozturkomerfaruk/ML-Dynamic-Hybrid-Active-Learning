@@ -135,6 +135,11 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="In --mode analyze, run only Phase 21 statistical analysis using existing processed tables.",
     )
     parser.add_argument(
+        "--skip-compliance",
+        action="store_true",
+        help="In --mode analyze, skip the interim-report compliance supplement (outlier/distance/calibration).",
+    )
+    parser.add_argument(
         "--results-root",
         type=Path,
         default=None,
@@ -368,7 +373,7 @@ def run_verify_audit(
         "failed_runs": p20_audit.get("failed_runs_count"),
     }
 
-    # 5. Statistical analysis completeness (488 paired tests)
+    # 5. Statistical analysis completeness (520 paired tests: 32 pre-registered m=4 + 488 extended)
     p21_json = st_dir / "phase21_statistical_summary.json"
     p21_data = json.loads(p21_json.read_text(encoding="utf-8")) if p21_json.is_file() else {}
     families = p21_data.get("families", {})
@@ -379,15 +384,43 @@ def run_verify_audit(
         for rel in stat_artifacts.values()
         if not (Path(rel) if Path(rel).is_absolute() else (root / rel)).is_file()
     ]
-    stats_ok = total_stat_tests == 488 and len(missing_stat_files) == 0 and len(stat_artifacts) >= 7
+    prereg_m4_ok = families.get("preregistered_primary_m4", {}).get("total_tests") == 32
+    stats_ok = (
+        total_stat_tests == 520
+        and prereg_m4_ok
+        and len(missing_stat_files) == 0
+        and len(stat_artifacts) >= 8
+    )
     checks["statistical_analysis"] = {
         "passed": stats_ok,
         "total_wilcoxon_tests": total_stat_tests,
+        "preregistered_primary_m4_tests": families.get("preregistered_primary_m4", {}).get("total_tests"),
         "families_count": len(families),
         "missing_artifacts": missing_stat_files,
     }
 
-    # 6. Visualization completeness (38 PNG+PDF academic figures)
+    # 5b. Interim-report compliance artifacts (milestones, score dists, d(x,L_t)+outliers, timing, calibration)
+    comp_json = tbl_dir / "interim_report_compliance_summary.json"
+    comp_data = json.loads(comp_json.read_text(encoding="utf-8")) if comp_json.is_file() else {}
+    comp_artifacts = comp_data.get("artifacts", {})
+    missing_comp = [
+        rel
+        for rel in comp_artifacts.values()
+        if not (Path(rel) if Path(rel).is_absolute() else (root / rel)).is_file()
+    ]
+    comp_ok = (
+        comp_data.get("zero_test_leakage_verified") is True
+        and comp_data.get("distance_and_outlier_summary", {}).get("total_runs_replayed") == 880
+        and len(comp_artifacts) >= 6
+        and len(missing_comp) == 0
+    )
+    checks["interim_report_compliance"] = {
+        "passed": comp_ok,
+        "runs_replayed": comp_data.get("distance_and_outlier_summary", {}).get("total_runs_replayed"),
+        "missing_artifacts": missing_comp,
+    }
+
+    # 6. Visualization completeness (40 PNG+PDF academic figures = 20 stems)
     p22_json = fig_dir / "phase22_visualization_manifest.json"
     p22_data = json.loads(p22_json.read_text(encoding="utf-8")) if p22_json.is_file() else {}
     fig_entries = p22_data.get("figures", {})
@@ -408,14 +441,14 @@ def run_verify_audit(
                 verified_fig_count += 1
 
     viz_ok = (
-        p22_data.get("total_figure_stems") == 19
-        and verified_fig_count == 38
+        p22_data.get("total_figure_stems") == 20
+        and verified_fig_count == 40
         and len(bad_figures) == 0
     )
     checks["visualization_artifacts"] = {
         "passed": viz_ok,
         "verified_files": verified_fig_count,
-        "expected_files": 38,
+        "expected_files": 40,
         "bad_or_missing": bad_figures,
     }
 
@@ -658,6 +691,22 @@ def dispatch_mode(args: argparse.Namespace) -> dict[str, Any]:
                 print(
                     f"[ANALYZE:Phase21] Completed in {s21['wall_time_s']:.2f}s | "
                     f"wilcoxon_tests={total_tests} across {len(s21['families'])} families"
+                )
+
+            if not args.stats_only and not getattr(args, "skip_compliance", False):
+                from src.analysis.interim_compliance import run_interim_compliance_analysis
+
+                comp_out = run_interim_compliance_analysis(
+                    config=cfg,
+                    results_root=args.results_root,
+                    tables_dir=args.tables_dir,
+                    root=PROJECT_ROOT,
+                )
+                payload["interim_compliance"] = comp_out
+                sc = comp_out["summary"]
+                print(
+                    f"[ANALYZE:Compliance] Completed in {sc['wall_time_s']:.2f}s | "
+                    f"runs_replayed={sc['distance_and_outlier_summary']['total_runs_replayed']}"
                 )
 
             elapsed = time.perf_counter() - t0

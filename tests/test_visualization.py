@@ -23,6 +23,7 @@ EXPECTED_MAIN_STEMS = (
     "fig09_full_supervised_ratio",
     "fig10_seed_distributions",
     "fig11_entropy_diversity_distributions",
+    "fig12_outlier_and_distance_analysis",
 )
 
 
@@ -34,9 +35,9 @@ def test_generate_all_figures_into_tmp_dir(tmp_path: Path) -> None:
     out = generate_all_figures(config=cfg, figures_dir=tmp_path / "figs")
     manifest = out["manifest"]
 
-    # 11 main figure groups + 8 individual learning curve figures = 19 stems (38 PNG+PDF files)
-    assert manifest["total_figure_stems"] == 19
-    assert manifest["total_files_generated"] == 38
+    # 12 main figure groups + 8 individual learning curve figures = 20 stems (40 PNG+PDF files)
+    assert manifest["total_figure_stems"] == 20
+    assert manifest["total_files_generated"] == 40
     assert out["manifest_path"].is_file()
 
     for stem in EXPECTED_MAIN_STEMS:
@@ -53,8 +54,8 @@ def test_phase22_repo_figures_integrity_if_present() -> None:
         pytest.skip("Phase 22 repository figures not generated yet.")
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    assert manifest["total_figure_stems"] == 19
-    assert manifest["total_files_generated"] == 38
+    assert manifest["total_figure_stems"] == 20
+    assert manifest["total_files_generated"] == 40
 
     for stem, paths in manifest["figures"].items():
         png = Path(paths["png"])

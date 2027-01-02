@@ -114,7 +114,16 @@ def test_cli_dispatch_wires_all_canonical_modes(
         return {
             "summary": {
                 "wall_time_s": 0.1,
-                "families": {"f1": {"total_tests": 488}},
+                "families": {"f1": {"total_tests": 520}},
+            }
+        }
+
+    def _fake_comp(**kwargs: Any) -> dict[str, Any]:
+        calls.append(("interim_compliance", kwargs))
+        return {
+            "summary": {
+                "wall_time_s": 0.1,
+                "distance_and_outlier_summary": {"total_runs_replayed": 880},
             }
         }
 
@@ -123,11 +132,12 @@ def test_cli_dispatch_wires_all_canonical_modes(
         return {
             "manifest": {
                 "wall_time_s": 0.1,
-                "total_figure_stems": 19,
-                "total_files_generated": 38,
+                "total_figure_stems": 20,
+                "total_files_generated": 40,
             }
         }
 
+    import src.analysis.interim_compliance as comp_mod
     import src.analysis.result_processor as rp_mod
     import src.analysis.statistical_analysis as st_mod
     import src.experiments.ablation as abl_mod
@@ -144,6 +154,7 @@ def test_cli_dispatch_wires_all_canonical_modes(
     monkeypatch.setattr(abl_mod, "run_ablation_study", _fake_abl)
     monkeypatch.setattr(rp_mod, "run_result_processing", _fake_rp)
     monkeypatch.setattr(st_mod, "run_statistical_analysis", _fake_stats)
+    monkeypatch.setattr(comp_mod, "run_interim_compliance_analysis", _fake_comp)
     monkeypatch.setattr(viz_mod, "generate_all_figures", _fake_viz)
 
     assert cli_main.main(["--mode", "pilot", "--skip-cv", "--skip-hw-profile"]) == 0
@@ -163,6 +174,7 @@ def test_cli_dispatch_wires_all_canonical_modes(
         "ablation",
         "result_processing",
         "statistical_analysis",
+        "interim_compliance",
         "visualize",
     ]
     # Verify filter forwarding
@@ -207,6 +219,7 @@ def test_main_py_help_and_verify_subprocess() -> None:
         "zero_data_leakage: PASS",
         "experiment_completeness: PASS",
         "statistical_analysis: PASS",
+        "interim_report_compliance: PASS",
         "visualization_artifacts: PASS",
     ):
         assert check_name in verify_proc.stdout
@@ -240,5 +253,5 @@ def test_cli_analyze_stats_only_and_visualize_into_tmp_dir(tmp_path: Path) -> No
     )
     assert rc_viz == 0
     assert (figs_out / "phase22_visualization_manifest.json").is_file()
-    assert len(list(figs_out.rglob("*.png"))) == 19
-    assert len(list(figs_out.rglob("*.pdf"))) == 19
+    assert len(list(figs_out.rglob("*.png"))) == 20
+    assert len(list(figs_out.rglob("*.pdf"))) == 20

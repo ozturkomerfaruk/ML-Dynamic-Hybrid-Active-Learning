@@ -25,6 +25,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
     ),
     "plot_learning_curves_grid": ("src.visualization.benchmark_plots", "plot_learning_curves_grid"),
     "plot_macro_f1_comparison": ("src.visualization.benchmark_plots", "plot_macro_f1_comparison"),
+    "plot_outlier_and_distance_analysis": (
+        "src.visualization.benchmark_plots",
+        "plot_outlier_and_distance_analysis",
+    ),
     "plot_pca_2d": ("src.visualization.eda_plots", "plot_pca_2d"),
     "plot_prototype_learning_curve": (
         "src.visualization.prototype_plots",

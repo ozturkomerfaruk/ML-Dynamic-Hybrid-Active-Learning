@@ -25,6 +25,14 @@ logger = logging.getLogger(__name__)
 
 ALPHA_SIGNIFICANCE: float = 0.05
 PRACTICAL_DIFF_THRESHOLD: float = 0.005  # 0.50 Macro F1 percentage points
+AULC_BUDGET_SPAN: float = 0.45  # 50% - 5% budget span (Eq. 4 raw AULC = norm AULC * 0.45)
+
+PREREGISTERED_PRIMARY_PAIRS: tuple[tuple[str, str], ...] = (
+    ("dynamic_hybrid", "random"),
+    ("dynamic_hybrid", "entropy"),
+    ("dynamic_hybrid", "static_diversity"),
+    ("dynamic_hybrid", "static_hybrid"),
+)
 
 MAIN_BASELINES: tuple[str, ...] = (
     "random",
@@ -336,6 +344,22 @@ def run_statistical_analysis(
         )
     per_run_df = pd.read_csv(per_run_path)
 
+    # Family 0 (Pre-registered primary family from interim report Section IV.C, m=4 per combo = 32 tests):
+    # DH vs Random (AL gain), DH vs Entropy (diversity gain), DH vs Static Diversity (entropy+dynamic gain),
+    # DH vs Static Hybrid (per-sample dynamic update gain).
+    df_primary_m4 = evaluate_comparison_family(
+        per_run_df,
+        pairs=PREREGISTERED_PRIMARY_PAIRS,
+        metric_col="aulc_macro_f1",
+        family_name="preregistered_primary_m4",
+        alpha=alpha,
+        practical_threshold=practical_threshold,
+    )
+    if not df_primary_m4.empty:
+        df_primary_m4["mean_a_raw_aulc"] = df_primary_m4["mean_a"] * AULC_BUDGET_SPAN
+        df_primary_m4["mean_b_raw_aulc"] = df_primary_m4["mean_b"] * AULC_BUDGET_SPAN
+        df_primary_m4["mean_diff_raw_aulc"] = df_primary_m4["mean_diff"] * AULC_BUDGET_SPAN
+
     # Family 1: Main Benchmark Dynamic Hybrid (alpha=0.50) vs 6 Baselines (AULC Macro F1)
     pairs_dh050 = [("dynamic_hybrid", b) for b in MAIN_BASELINES]
     df_dh050 = evaluate_comparison_family(
@@ -451,6 +475,7 @@ def run_statistical_analysis(
     ).reset_index(drop=True)
 
     artifact_paths = {
+        "preregistered_primary_m4_csv": out_stats_dir / "wilcoxon_preregistered_primary_m4.csv",
         "main_vs_dh050_csv": out_stats_dir / "wilcoxon_main_vs_dynamic_hybrid_050.csv",
         "main_vs_dh075_csv": out_stats_dir / "wilcoxon_main_vs_dynamic_hybrid_075.csv",
         "sensitivity_pairwise_csv": out_stats_dir / "wilcoxon_sensitivity_pairwise.csv",
@@ -461,6 +486,7 @@ def run_statistical_analysis(
         "summary_json": out_stats_dir / "phase21_statistical_summary.json",
     }
 
+    _atomic_write_dataframe(artifact_paths["preregistered_primary_m4_csv"], df_primary_m4)
     _atomic_write_dataframe(artifact_paths["main_vs_dh050_csv"], df_dh050)
     _atomic_write_dataframe(artifact_paths["main_vs_dh075_csv"], df_dh075)
     _atomic_write_dataframe(artifact_paths["sensitivity_pairwise_csv"], df_sens)
@@ -491,6 +517,7 @@ def run_statistical_analysis(
         "practical_diff_threshold_f1": practical_threshold,
         "min_exact_two_sided_p_for_n10": float(2.0 / (2**10)),
         "families": {
+            "preregistered_primary_m4": _summarize_family(df_primary_m4),
             "main_dynamic_hybrid_050_vs_baselines": _summarize_family(df_dh050),
             "sensitivity_dynamic_hybrid_075_vs_baselines": _summarize_family(df_dh075),
             "sensitivity_alpha_pairwise": _summarize_family(df_sens),
@@ -557,6 +584,7 @@ def run_statistical_analysis(
 
     return {
         "summary": summary_payload,
+        "df_primary_m4": df_primary_m4,
         "df_dh050": df_dh050,
         "df_dh075": df_dh075,
         "df_sens": df_sens,

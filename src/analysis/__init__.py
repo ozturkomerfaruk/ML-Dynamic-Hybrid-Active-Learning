@@ -71,6 +71,10 @@ _EXPORTS: dict[str, tuple[str, str]] = {
         "paired_wilcoxon_comparison",
     ),
     "run_eda": ("src.analysis.eda", "run_eda"),
+    "run_interim_compliance_analysis": (
+        "src.analysis.interim_compliance",
+        "run_interim_compliance_analysis",
+    ),
     "run_result_processing": (
         "src.analysis.result_processor",
         "run_result_processing",

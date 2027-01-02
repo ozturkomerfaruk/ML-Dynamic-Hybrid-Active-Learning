@@ -1155,6 +1155,128 @@ def plot_entropy_diversity_distributions(
     return _save_dual_format(fig, out_stem)
 
 
+def plot_outlier_and_distance_analysis(
+    dist_outliers_df: pd.DataFrame,
+    calibration_df: pd.DataFrame,
+    out_stem: Path,
+) -> dict[str, str]:
+    """Figure 12: Train-only d(x, L_t), geometric outlier selection rates & CV calibration."""
+    _apply_academic_rcparams()
+    fig, axes = plt.subplots(2, 2, figsize=(13.5, 8.8))
+
+    strats = (
+        "random",
+        "margin",
+        "entropy",
+        "qbc",
+        "dynamic_hybrid_alpha_0.75",
+        "dynamic_hybrid",
+        "static_hybrid",
+        "static_diversity",
+    )
+    labels = ("Rand", "Marg", "Ent", "QBC", "DH.75", "DH.50", "StHyb", "StDiv")
+    x = np.arange(len(strats), dtype=np.float64)
+
+    # Top-left & Top-right: Early-10-batch vs Full-run Top-5% k-NN Outlier Selection Rate
+    for col_idx, ds in enumerate(("digits", "har")):
+        ax = axes[0, col_idx]
+        early_rates, full_rates = [], []
+        for s in strats:
+            sub = dist_outliers_df[
+                (dist_outliers_df["dataset"] == ds)
+                & (dist_outliers_df["strategy_folder"] == s)
+            ]
+            early_rates.append(float(sub["early10_outlier_knn_p95_rate_mean"].mean()) * 100.0)
+            full_rates.append(float(sub["outlier_knn_p95_rate_mean"].mean()) * 100.0)
+
+        ax.bar(x - 0.19, early_rates, width=0.36, color="#d62728", alpha=0.88, label="Early 10 Batches (5%→15%)")
+        ax.bar(x + 0.19, full_rates, width=0.36, color="#1f77b4", alpha=0.88, label="Full Run (5%→50%)")
+        ax.axhline(5.0, color="#222222", linestyle="--", linewidth=1.1, label="Uniform Base Rate (5%)")
+        ax.set_title(f"{DATASET_TITLES[ds]} — Train Top-5% k-NN Outlier Selection Rate")
+        ax.set_xticks(x)
+        ax.set_xticklabels(labels)
+        ax.set_ylabel("Selected Top-5% Outliers (%)")
+        ax.set_ylim(0.0, 56.0)
+        for xi, val in zip(x - 0.19, early_rates, strict=True):
+            ax.text(xi, val + 1.0, f"{val:.1f}%", ha="center", va="bottom", fontsize=7.0)
+
+    handles_top, labels_top = axes[0, 0].get_legend_handles_labels()
+    fig.legend(
+        handles_top,
+        labels_top,
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.945),
+        ncol=3,
+        frameon=True,
+        framealpha=0.95,
+        fontsize=8.8,
+    )
+
+    # Bottom-left: Selected-to-Unlabeled-Pool Nearest Distance Ratio d(x, L_t) / median_U(d)
+    ax_dist = axes[1, 0]
+    dig_ratio, har_ratio = [], []
+    for s in strats:
+        sd = dist_outliers_df[
+            (dist_outliers_df["dataset"] == "digits")
+            & (dist_outliers_df["strategy_folder"] == s)
+        ]
+        sh = dist_outliers_df[
+            (dist_outliers_df["dataset"] == "har")
+            & (dist_outliers_df["strategy_folder"] == s)
+        ]
+        dig_ratio.append(float(sd["selected_to_pool_dist_ratio_mean"].mean()))
+        har_ratio.append(float(sh["selected_to_pool_dist_ratio_mean"].mean()))
+
+    ax_dist.bar(x - 0.19, dig_ratio, width=0.36, color="#009E73", alpha=0.88, label="Digits (64D, pool ρ=0.83)")
+    ax_dist.bar(x + 0.19, har_ratio, width=0.36, color="#E69F00", alpha=0.88, label="HAR (561D, pool ρ=0.93)")
+    ax_dist.axhline(1.0, color="#222222", linestyle="--", linewidth=1.1, label="Pool Median (1.0×)")
+    ax_dist.set_title("Nearest-Labeled Distance Ratio: Mean Selected d(x, L_t) / Pool Median")
+    ax_dist.set_xticks(x)
+    ax_dist.set_xticklabels(labels)
+    ax_dist.set_ylabel("Distance Ratio (× Pool Median)")
+    ax_dist.set_ylim(0.85, 1.50)
+    ax_dist.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=8.0)
+
+    # Bottom-right: Train-Only 5-Fold CV Calibration (10-Bin ECE at 10% vs 100% Train)
+    ax_cal = axes[1, 1]
+    model_keys = ("logistic_regression", "random_forest", "svm", "xgboost")
+    model_short = ("LR", "RF", "SVM", "XGB")
+    xm = np.arange(len(model_keys), dtype=np.float64)
+    w = 0.19
+    series = [
+        ("digits", "10pct_train", -1.5 * w, "#1f77b4", "Digits 10% Train"),
+        ("digits", "100pct_train", -0.5 * w, "#aec7e8", "Digits 100% Train"),
+        ("har", "10pct_train", 0.5 * w, "#d62728", "HAR 10% Train"),
+        ("har", "100pct_train", 1.5 * w, "#ff9896", "HAR 100% Train"),
+    ]
+    for ds_k, reg_k, offset, color, lbl in series:
+        vals = []
+        for mk in model_keys:
+            sub = calibration_df[
+                (calibration_df["dataset"] == ds_k)
+                & (calibration_df["model"] == mk)
+                & (calibration_df["regime"] == reg_k)
+            ]
+            vals.append(float(sub["ece_10bin"].iloc[0]) if not sub.empty else 0.0)
+        ax_cal.bar(xm + offset, vals, width=w, color=color, edgecolor="white", linewidth=0.5, label=lbl)
+
+    ax_cal.set_title("Train-Only 5-Fold CV Calibration Error (10-Bin ECE)")
+    ax_cal.set_xticks(xm)
+    ax_cal.set_xticklabels(model_short)
+    ax_cal.set_ylabel("Expected Calibration Error (ECE ↓)")
+    ax_cal.set_ylim(0.0, 0.45)
+    ax_cal.legend(loc="upper right", frameon=True, framealpha=0.92, fontsize=8.0)
+
+    fig.suptitle(
+        "Geometric Distance-to-Labeled, Outlier Selection & Train-Only Calibration Diagnostics",
+        fontsize=13,
+        fontweight="bold",
+        y=0.985,
+    )
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.90))
+    return _save_dual_format(fig, out_stem)
+
+
 def generate_all_figures(
     config: Mapping[str, Any] | None = None,
     tables_dir: str | Path | None = None,
@@ -1209,10 +1331,19 @@ def generate_all_figures(
         tables["all_rounds"], tables["redundancy"], f_dir / "fig11_entropy_diversity_distributions"
     )
 
+    dist_outliers_path = t_dir / "interim_report_distance_and_outliers.csv"
+    calibration_path = t_dir / "interim_report_train_calibration.csv"
+    if dist_outliers_path.is_file() and calibration_path.is_file():
+        figures["fig12_outlier_and_distance_analysis"] = plot_outlier_and_distance_analysis(
+            pd.read_csv(dist_outliers_path),
+            pd.read_csv(calibration_path),
+            f_dir / "fig12_outlier_and_distance_analysis",
+        )
+
     wall_s = time.perf_counter() - t0
     manifest = {
         "phase": 22,
-        "description": "Automated academic visualization suite (11 figure groups, PNG 300 DPI + PDF).",
+        "description": "Automated academic visualization suite (12 figure groups, PNG 300 DPI + PDF).",
         "wall_time_s": wall_s,
         "dpi": DPI,
         "total_figure_stems": len(figures),

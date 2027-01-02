@@ -80,6 +80,7 @@ def test_phase21_repo_statistical_outputs_integrity_if_present() -> None:
         pytest.skip("Phase 21 statistical outputs not generated yet.")
 
     payload = json.loads(summary_path.read_text(encoding="utf-8"))
+    assert payload["families"]["preregistered_primary_m4"]["total_tests"] == 32
     assert payload["families"]["main_dynamic_hybrid_050_vs_baselines"]["total_tests"] == 48
     assert payload["families"]["sensitivity_dynamic_hybrid_075_vs_baselines"]["total_tests"] == 48
     assert payload["families"]["sensitivity_alpha_pairwise"]["total_tests"] == 80
