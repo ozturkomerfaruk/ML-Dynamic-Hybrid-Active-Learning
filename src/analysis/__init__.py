@@ -31,6 +31,14 @@ _EXPORTS: dict[str, tuple[str, str]] = {
         "src.analysis.result_processor",
         "build_timing_comparison_table",
     ),
+    "classify_combined_interpretation": (
+        "src.analysis.statistical_analysis",
+        "classify_combined_interpretation",
+    ),
+    "classify_practical_magnitude": (
+        "src.analysis.statistical_analysis",
+        "classify_practical_magnitude",
+    ),
     "collect_expected_experiment_registry": (
         "src.analysis.result_processor",
         "collect_expected_experiment_registry",
@@ -50,10 +58,26 @@ _EXPORTS: dict[str, tuple[str, str]] = {
         "src.analysis.result_processor",
         "compute_per_run_metrics",
     ),
+    "evaluate_comparison_family": (
+        "src.analysis.statistical_analysis",
+        "evaluate_comparison_family",
+    ),
+    "holm_bonferroni_adjust": (
+        "src.analysis.statistical_analysis",
+        "holm_bonferroni_adjust",
+    ),
+    "paired_wilcoxon_comparison": (
+        "src.analysis.statistical_analysis",
+        "paired_wilcoxon_comparison",
+    ),
     "run_eda": ("src.analysis.eda", "run_eda"),
     "run_result_processing": (
         "src.analysis.result_processor",
         "run_result_processing",
+    ),
+    "run_statistical_analysis": (
+        "src.analysis.statistical_analysis",
+        "run_statistical_analysis",
     ),
     "summarize_per_strategy": (
         "src.analysis.result_processor",

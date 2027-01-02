@@ -1,0 +1,8 @@
+strategy,total_pairwise_comparisons,holm_sig_wins,holm_non_sig_ties,holm_sig_losses,net_holm_score,raw_mean_wins
+margin,48,30,17,1,29,42
+qbc,48,29,16,3,26,38
+least_confidence,48,25,20,3,22,37
+entropy,48,18,18,12,6,27
+dynamic_hybrid,48,14,7,27,-13,15
+random,48,3,11,34,-31,6
+static_diversity,48,2,5,41,-39,3

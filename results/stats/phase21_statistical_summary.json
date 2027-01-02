@@ -1,0 +1,339 @@
+{
+  "phase": 21,
+  "description": "Paired Wilcoxon Signed-Rank statistical tests with Holm-Bonferroni FWER correction and separate statistical vs practical significance evaluation.",
+  "wall_time_s": 0.8716152910055825,
+  "significance_alpha": 0.05,
+  "practical_diff_threshold_f1": 0.005,
+  "min_exact_two_sided_p_for_n10": 0.001953125,
+  "families": {
+    "main_dynamic_hybrid_050_vs_baselines": {
+      "total_tests": 48,
+      "stat_sig_raw_count": 45,
+      "stat_sig_holm_count": 43,
+      "practically_meaningful_count": 40,
+      "holm_a_better_count": 14,
+      "holm_b_better_count": 29,
+      "quadrant_counts": {
+        "statistically_and_practically_significant": 38,
+        "statistically_significant_only_small_practical": 5,
+        "neither_statistically_nor_practically_significant": 3,
+        "practically_notable_not_holm_significant": 2
+      }
+    },
+    "sensitivity_dynamic_hybrid_075_vs_baselines": {
+      "total_tests": 48,
+      "stat_sig_raw_count": 32,
+      "stat_sig_holm_count": 27,
+      "practically_meaningful_count": 22,
+      "holm_a_better_count": 15,
+      "holm_b_better_count": 12,
+      "quadrant_counts": {
+        "statistically_and_practically_significant": 21,
+        "neither_statistically_nor_practically_significant": 20,
+        "statistically_significant_only_small_practical": 6,
+        "practically_notable_not_holm_significant": 1
+      }
+    },
+    "sensitivity_alpha_pairwise": {
+      "total_tests": 80,
+      "stat_sig_raw_count": 69,
+      "stat_sig_holm_count": 65,
+      "practically_meaningful_count": 53,
+      "holm_a_better_count": 1,
+      "holm_b_better_count": 64,
+      "quadrant_counts": {
+        "statistically_and_practically_significant": 52,
+        "neither_statistically_nor_practically_significant": 14,
+        "statistically_significant_only_small_practical": 13,
+        "practically_notable_not_holm_significant": 1
+      }
+    },
+    "ablation_component_pairwise": {
+      "total_tests": 48,
+      "stat_sig_raw_count": 38,
+      "stat_sig_holm_count": 33,
+      "practically_meaningful_count": 31,
+      "holm_a_better_count": 22,
+      "holm_b_better_count": 11,
+      "quadrant_counts": {
+        "statistically_and_practically_significant": 28,
+        "neither_statistically_nor_practically_significant": 12,
+        "statistically_significant_only_small_practical": 5,
+        "practically_notable_not_holm_significant": 3
+      }
+    },
+    "main_benchmark_all_pairs": {
+      "total_tests": 168,
+      "stat_sig_raw_count": 139,
+      "stat_sig_holm_count": 121,
+      "practically_meaningful_count": 114,
+      "holm_a_better_count": 64,
+      "holm_b_better_count": 57,
+      "quadrant_counts": {
+        "statistically_and_practically_significant": 107,
+        "neither_statistically_nor_practically_significant": 40,
+        "statistically_significant_only_small_practical": 14,
+        "practically_notable_not_holm_significant": 7
+      }
+    },
+    "f1_at_50_vs_dynamic_hybrid": {
+      "total_tests": 96,
+      "stat_sig_raw_count": 54,
+      "stat_sig_holm_count": 41,
+      "practically_meaningful_count": 31,
+      "holm_a_better_count": 32,
+      "holm_b_better_count": 9,
+      "quadrant_counts": {
+        "neither_statistically_nor_practically_significant": 52,
+        "statistically_and_practically_significant": 28,
+        "statistically_significant_only_small_practical": 13,
+        "practically_notable_not_holm_significant": 3
+      }
+    }
+  },
+  "key_hypotheses": {
+    "dynamic_hybrid_050_vs_random_holm_wins": 6,
+    "dynamic_hybrid_050_vs_static_diversity_holm_wins": 8,
+    "dynamic_hybrid_075_vs_random_holm_wins": 6,
+    "dynamic_hybrid_075_vs_050_holm_wins": 7,
+    "dynamic_hybrid_075_vs_entropy_summary": [
+      {
+        "dataset": "digits",
+        "model": "logistic_regression",
+        "mean_diff": -0.0018197308971967697,
+        "p_raw": 0.02734375,
+        "p_holm": 0.0546875,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "digits",
+        "model": "random_forest",
+        "mean_diff": 0.0020197968332175908,
+        "p_raw": 0.01953125,
+        "p_holm": 0.01953125,
+        "stat_sig_holm": true,
+        "practical_magnitude": "small",
+        "combined_interpretation": "statistically_significant_only_small_practical"
+      },
+      {
+        "dataset": "digits",
+        "model": "svm",
+        "mean_diff": 0.0008790681546561152,
+        "p_raw": 0.76953125,
+        "p_holm": 0.76953125,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "digits",
+        "model": "xgboost",
+        "mean_diff": 0.0016507359043327896,
+        "p_raw": 0.048828125,
+        "p_holm": 0.1953125,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "har",
+        "model": "logistic_regression",
+        "mean_diff": -0.001276950622806683,
+        "p_raw": 0.064453125,
+        "p_holm": 0.12890625,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "har",
+        "model": "random_forest",
+        "mean_diff": -8.792463555939988e-06,
+        "p_raw": 0.921875,
+        "p_holm": 0.921875,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "har",
+        "model": "svm",
+        "mean_diff": -0.0027719247441432395,
+        "p_raw": 0.130859375,
+        "p_holm": 0.26171875,
+        "stat_sig_holm": false,
+        "practical_magnitude": "small",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "har",
+        "model": "xgboost",
+        "mean_diff": 0.0007154127868997384,
+        "p_raw": 0.193359375,
+        "p_holm": 0.48046875,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      }
+    ],
+    "ablation_dynamic_vs_static_summary": [
+      {
+        "dataset": "digits",
+        "model": "logistic_regression",
+        "mean_diff": 0.0013465225026867643,
+        "p_raw": 0.232421875,
+        "p_holm": 0.232421875,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "digits",
+        "model": "random_forest",
+        "mean_diff": 0.0030107523586545447,
+        "p_raw": 0.009765625,
+        "p_holm": 0.01171875,
+        "stat_sig_holm": true,
+        "practical_magnitude": "small",
+        "combined_interpretation": "statistically_significant_only_small_practical"
+      },
+      {
+        "dataset": "digits",
+        "model": "svm",
+        "mean_diff": 0.002428881006983219,
+        "p_raw": 0.193359375,
+        "p_holm": 0.580078125,
+        "stat_sig_holm": false,
+        "practical_magnitude": "small",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "digits",
+        "model": "xgboost",
+        "mean_diff": 0.0017932754584824018,
+        "p_raw": 0.048828125,
+        "p_holm": 0.09765625,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "har",
+        "model": "logistic_regression",
+        "mean_diff": 0.00025662904371140936,
+        "p_raw": 0.6953125,
+        "p_holm": 0.6953125,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "har",
+        "model": "random_forest",
+        "mean_diff": 0.0008390505025686057,
+        "p_raw": 0.16015625,
+        "p_holm": 0.16015625,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "har",
+        "model": "svm",
+        "mean_diff": -0.00024225433356305225,
+        "p_raw": 0.6953125,
+        "p_holm": 0.6953125,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      },
+      {
+        "dataset": "har",
+        "model": "xgboost",
+        "mean_diff": -0.0007090499492485635,
+        "p_raw": 0.193359375,
+        "p_holm": 0.193359375,
+        "stat_sig_holm": false,
+        "practical_magnitude": "negligible",
+        "combined_interpretation": "neither_statistically_nor_practically_significant"
+      }
+    ]
+  },
+  "main_benchmark_holm_win_tie_loss": [
+    {
+      "strategy": "margin",
+      "total_pairwise_comparisons": 48,
+      "holm_sig_wins": 30,
+      "holm_non_sig_ties": 17,
+      "holm_sig_losses": 1,
+      "net_holm_score": 29,
+      "raw_mean_wins": 42
+    },
+    {
+      "strategy": "qbc",
+      "total_pairwise_comparisons": 48,
+      "holm_sig_wins": 29,
+      "holm_non_sig_ties": 16,
+      "holm_sig_losses": 3,
+      "net_holm_score": 26,
+      "raw_mean_wins": 38
+    },
+    {
+      "strategy": "least_confidence",
+      "total_pairwise_comparisons": 48,
+      "holm_sig_wins": 25,
+      "holm_non_sig_ties": 20,
+      "holm_sig_losses": 3,
+      "net_holm_score": 22,
+      "raw_mean_wins": 37
+    },
+    {
+      "strategy": "entropy",
+      "total_pairwise_comparisons": 48,
+      "holm_sig_wins": 18,
+      "holm_non_sig_ties": 18,
+      "holm_sig_losses": 12,
+      "net_holm_score": 6,
+      "raw_mean_wins": 27
+    },
+    {
+      "strategy": "dynamic_hybrid",
+      "total_pairwise_comparisons": 48,
+      "holm_sig_wins": 14,
+      "holm_non_sig_ties": 7,
+      "holm_sig_losses": 27,
+      "net_holm_score": -13,
+      "raw_mean_wins": 15
+    },
+    {
+      "strategy": "random",
+      "total_pairwise_comparisons": 48,
+      "holm_sig_wins": 3,
+      "holm_non_sig_ties": 11,
+      "holm_sig_losses": 34,
+      "net_holm_score": -31,
+      "raw_mean_wins": 6
+    },
+    {
+      "strategy": "static_diversity",
+      "total_pairwise_comparisons": 48,
+      "holm_sig_wins": 2,
+      "holm_non_sig_ties": 5,
+      "holm_sig_losses": 41,
+      "net_holm_score": -39,
+      "raw_mean_wins": 3
+    }
+  ],
+  "artifacts": {
+    "main_vs_dh050_csv": "results/stats/wilcoxon_main_vs_dynamic_hybrid_050.csv",
+    "main_vs_dh075_csv": "results/stats/wilcoxon_main_vs_dynamic_hybrid_075.csv",
+    "sensitivity_pairwise_csv": "results/stats/wilcoxon_sensitivity_pairwise.csv",
+    "ablation_pairwise_csv": "results/stats/wilcoxon_ablation_pairwise.csv",
+    "main_all_pairs_csv": "results/stats/wilcoxon_main_all_pairs.csv",
+    "f1_at_50_vs_dh_csv": "results/stats/wilcoxon_f1_at_50_vs_dynamic_hybrid.csv",
+    "main_win_tie_loss_csv": "results/stats/main_benchmark_holm_win_tie_loss.csv",
+    "summary_json": "results/stats/phase21_statistical_summary.json"
+  }
+}
