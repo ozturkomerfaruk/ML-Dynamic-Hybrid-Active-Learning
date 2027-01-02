@@ -10,12 +10,13 @@ Araştırma sorusu, belirsizlik ve dinamik çeşitliliği birleştiren bu yönte
 
 ## Depoda şu anda ne çalışıyor?
 
-**Faz 1–22** tamamlandı (tüm deney koşuları, birleşik sonuç işleme, **488 eşleştirilmiş Wilcoxon + Holm istatistiksel testi** ve **11 grafik grubundan oluşan 38 yüksek çözünürlüklü PNG + PDF akademik figür** üretildi). Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python 3.12.15 sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle/motor altyapısı (`ActiveLearner`, `ResultLogger`), dokuz seçim stratejisi (`6` referans + `Dynamic Hybrid` + `2` ablation), **Faz 13 Digits prototipi**, **Faz 14 72-koşuluk pilot/CV/dondurulmuş konfigürasyon**, **Faz 15 otomatik deney yönetim sistemi** (`ExperimentManager`), **Faz 16–19 deney sonuçları** (`80` tam gözetimli + `880` benzersiz aktif öğrenme koşusu = `960` tam koşu), **Faz 20 birleşik sonuç işleme modülü** ([result_processor.py](src/analysis/result_processor.py)), **Faz 21 istatistiksel analiz modülü** ([statistical_analysis.py](src/analysis/statistical_analysis.py)), **Faz 22 akademik görselleştirme sistemi** ([benchmark_plots.py](src/visualization/benchmark_plots.py)) ve 117 otomatik test çalışıyor.
+**Faz 1–23 (tüm 23 faz)** tamamlandı ve `v1.0.0` sürümüyle sabitlendi. Depoda Apple Silicon (`arm64`) üzerinde doğrulanmış Python `3.12.15` sanal ortam tanımı, 10 temel bağımlılığın sabitlenmiş sürümleri, modüler klasör iskeleti, YAML tabanlı konfigürasyon mekanizması, konsol/dosya loglama altyapısı, deterministik seed yönetimi, **Digits** ve **UCI HAR** veri yönetimi (`Dataset`, `DatasetFactory`), keşifsel veri analizi (EDA), sızıntısız eğitim-içi `StandardScaler` ön işleme hattı, dört sınıflandırıcıyı ortak arayüz altında sunan `ModelFactory`, bağımsız değerlendirme motoru (`Evaluator`, `EvaluationResult`), tam gözetimli smoke testi (`8` koşu), aktif öğrenme havuz/Oracle/motor altyapısı (`ActiveLearner`, `ResultLogger`), dokuz seçim stratejisi (`6` referans + `Dynamic Hybrid` + `2` ablation), **Faz 13 Digits prototipi**, **Faz 14 72-koşuluk pilot/CV/dondurulmuş konfigürasyon**, **Faz 15 otomatik deney yönetim sistemi** (`ExperimentManager`), **Faz 16–19 deney sonuçları** (`80` tam gözetimli + `880` benzersiz aktif öğrenme koşusu = `960` tam koşu, `40.480` tur satırı), **Faz 20 birleşik sonuç işleme modülü** ([result_processor.py](src/analysis/result_processor.py)), **Faz 21 istatistiksel analiz modülü** ([statistical_analysis.py](src/analysis/statistical_analysis.py), `488` Wilcoxon + Holm testi), **Faz 22 akademik görselleştirme sistemi** ([benchmark_plots.py](src/visualization/benchmark_plots.py), `38` PNG+PDF figür), **Faz 23 tek girişli komut arayüzü** ([main.py](main.py)) ve **122 otomatik test** sıfır uyarıyla çalışıyor.
 
-Ana deney hiperparametreleri ve donanım sınırları [configs/experiment.yaml](configs/experiment.yaml) ve [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) dosyalarında **dondurulmuştur**. Faz 1–22 tamamlanmıştır; tek girişli `main.py` CLI entegrasyonu henüz eklenmemiştir.
+Ana deney hiperparametreleri ve donanım sınırları [configs/experiment.yaml](configs/experiment.yaml) ve [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) dosyalarında **dondurulmuş** ve birebir eşlenmiştir.
 
 | İncelemek istediğin bölüm | Dosya |
 | --- | --- |
+| Tek girişli CLI komut arayüzü (`--mode ...`) nerede? | [main.py](main.py) |
 | Proje çalışma kuralları nasıl tanımlandı? | [AGENTS.md](AGENTS.md) |
 | Sabitlenen Python bağımlılıkları neler? | [requirements.txt](requirements.txt) |
 | Yerel dosyalar Git'ten nasıl hariç tutuluyor? | [.gitignore](.gitignore) |
@@ -43,7 +44,52 @@ Ana deney hiperparametreleri ve donanım sınırları [configs/experiment.yaml](
 | Faz 20 birleşik sonuç işleme, `%10/%100` oranı, sınıf dağılımı ve batch yedeklilik analizi nerede? | [result_processor.py](src/analysis/result_processor.py), [processed_per_run_metrics.csv](results/tables/processed_per_run_metrics.csv), [processed_budget_curves.csv](results/tables/processed_budget_curves.csv), [processed_strategy_summary.csv](results/tables/processed_strategy_summary.csv), [processed_timing_comparison.csv](results/tables/processed_timing_comparison.csv), [processed_budget10_vs_full.csv](results/tables/processed_budget10_vs_full.csv), [processed_class_distribution.csv](results/tables/processed_class_distribution.csv), [processed_batch_redundancy.csv](results/tables/processed_batch_redundancy.csv), [phase20_result_processing_summary.json](results/tables/phase20_result_processing_summary.json) |
 | Faz 21 Wilcoxon Signed-Rank + Holm istatistiksel testleri ve çıktıları nerede? | [statistical_analysis.py](src/analysis/statistical_analysis.py), [wilcoxon_main_vs_dynamic_hybrid_050.csv](results/stats/wilcoxon_main_vs_dynamic_hybrid_050.csv), [wilcoxon_main_vs_dynamic_hybrid_075.csv](results/stats/wilcoxon_main_vs_dynamic_hybrid_075.csv), [wilcoxon_sensitivity_pairwise.csv](results/stats/wilcoxon_sensitivity_pairwise.csv), [wilcoxon_ablation_pairwise.csv](results/stats/wilcoxon_ablation_pairwise.csv), [wilcoxon_main_all_pairs.csv](results/stats/wilcoxon_main_all_pairs.csv), [wilcoxon_f1_at_50_vs_dynamic_hybrid.csv](results/stats/wilcoxon_f1_at_50_vs_dynamic_hybrid.csv), [phase21_statistical_summary.json](results/stats/phase21_statistical_summary.json) |
 | Faz 22 akademik görselleştirme sistemi (`38` PNG/PDF figür) ve manifest nerede? | [benchmark_plots.py](src/visualization/benchmark_plots.py), [phase22_visualization_manifest.json](results/figures/phase22_visualization_manifest.json), [Figürler](results/figures), [Bireysel öğrenme eğrileri](results/figures/learning_curves) |
-| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py), [Strategy Interface](tests/test_strategy_interface.py), [Baselines](tests/test_baseline_strategies.py), [Hybrid](tests/test_hybrid_strategies.py), [Active Learner](tests/test_active_learner.py), [Prototype](tests/test_prototype.py), [Pilot](tests/test_pilot.py), [Manager](tests/test_experiment_manager.py), [Full Supervised](tests/test_full_supervised.py), [Main Benchmark](tests/test_main_benchmark.py), [Sensitivity](tests/test_sensitivity.py), [Ablation](tests/test_ablation.py), [Result Processor](tests/test_result_processor.py), [Statistics](tests/test_statistical_analysis.py), [Visualization](tests/test_visualization.py) |
+| Faz 23 son entegrasyon CLI ve bütünlük/sızıntı denetimi nerede? | [main.py](main.py), [test_main_cli.py](tests/test_main_cli.py) |
+| Otomatik test paketi nerede? | [Config](tests/test_config.py), [Logging](tests/test_logging.py), [Seed](tests/test_seed.py), [Environment](tests/test_environment.py), [Datasets](tests/test_datasets.py), [EDA](tests/test_eda.py), [Preprocessing](tests/test_preprocessing.py), [Models](tests/test_models.py), [Evaluation](tests/test_evaluation.py), [Smoke](tests/test_supervised_smoke.py), [Pool](tests/test_pool_management.py), [Strategy Interface](tests/test_strategy_interface.py), [Baselines](tests/test_baseline_strategies.py), [Hybrid](tests/test_hybrid_strategies.py), [Active Learner](tests/test_active_learner.py), [Prototype](tests/test_prototype.py), [Pilot](tests/test_pilot.py), [Manager](tests/test_experiment_manager.py), [Full Supervised](tests/test_full_supervised.py), [Main Benchmark](tests/test_main_benchmark.py), [Sensitivity](tests/test_sensitivity.py), [Ablation](tests/test_ablation.py), [Result Processor](tests/test_result_processor.py), [Statistics](tests/test_statistical_analysis.py), [Visualization](tests/test_visualization.py), [Main CLI](tests/test_main_cli.py) |
+
+## Kurulum ve çalıştırma
+
+### 1. Ortam kurulumu (Python 3.12)
+
+Proje Apple Silicon (`arm64`, 8 çekirdek) üzerinde **Python `3.12.15`** ile doğrulanmıştır. Sabitlenmiş paket sürümleri [requirements.txt](requirements.txt) dosyasındadır (`NumPy 2.6.0`, `Pandas 3.1.2`, `Scikit-learn 1.10.0`, `XGBoost 3.5.0`, `SciPy 1.18.1`, `Matplotlib 3.11.2`, `Seaborn 0.13.2`, `Pytest 9.2.0`, `PyYAML 6.0.5`, `Tqdm 4.70.2`).
+
+```bash
+git clone https://github.com/ozturkomerfaruk/ML-Dynamic-Hybrid-Active-Learning.git
+cd ML-Dynamic-Hybrid-Active-Learning
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+pip check
+```
+
+### 2. Tek girişli CLI komutları (`main.py`)
+
+Tüm deney, analiz, görselleştirme ve doğrulama aşamaları [main.py](main.py) üzerinden çalıştırılır. Tamamlanan deney koşuları varsayılan olarak atlanır (`resume/skip`); sıfırdan yeniden çalıştırmak için `--force` bayrağı eklenebilir.
+
+```bash
+source .venv/bin/activate
+
+# Kanonik Faz 23 komutları
+python main.py --mode pilot             # Faz 14: CV + donanım profili + 72 pilot koşu + konfigürasyon dondurma
+python main.py --mode full-supervised   # Faz 16: 80 tam gözetimli (%100 eğitim) referans modeli
+python main.py --mode benchmark         # Faz 17: 560 ana aktif öğrenme benchmark koşusu
+python main.py --mode sensitivity       # Faz 18: 400 alpha duyarlılık koşusu (α ∈ {0, 0.25, 0.50, 0.75, 1})
+python main.py --mode ablation          # Faz 19: 320 bileşen ablation koşusu
+python main.py --mode analyze           # Faz 20 + 21: birleşik sonuç işleme + 488 Wilcoxon/Holm testi
+python main.py --mode visualize         # Faz 22: 11 grafik grubu (38 PNG 300 DPI + PDF figür)
+
+# Yardımcı doğrulama ve erken faz komutları
+python main.py --mode eda               # Faz 3: keşifsel veri analizi ve EDA grafikleri
+python main.py --mode smoke             # Faz 7: 8 tam gözetimli smoke testi
+python main.py --mode prototype         # Faz 13: Digits + LR uçtan uca prototip
+python main.py --mode verify            # Ortam, sızıntısızlık ve tüm çıktıların bütünlük denetimi
+
+# Otomatik test paketi (sıfır uyarı kuralıyla)
+python -m pytest -q -W error
+```
+
+İsteğe bağlı filtreler: `--config <yaml>`, `--datasets digits har`, `--models logistic_regression random_forest svm xgboost`, `--seeds 42 123 ...`, `--force`, `--no-progress`, `--skip-stats` / `--stats-only` (`analyze` için), `--log-level INFO`.
 
 ## Faz 1 · Geliştirme ortamının hazırlanması
 
@@ -607,3 +653,28 @@ python -m pytest -q -W error
 | 11 | Entropi, çeşitlilik ve yedeklilik | [fig11_entropy_diversity_distributions.png](results/figures/fig11_entropy_diversity_distributions.png) ([PDF](results/figures/fig11_entropy_diversity_distributions.pdf)) | Bütçe boyunca havuz/seçilen `H(x)` ve `V(x)` eğrileri, tur-bazlı skor dağılımları ve `39.600` batch üzerinde yakın-komşu / kesin 1-NN ikiz oranları |
 
 - **Doğrulama:** `python -W error -m src.visualization.benchmark_plots` sıfır uyarıyla `10,20 s` içinde **38 figür dosyasını** (`19` PNG + `19` PDF) ve manifesti üretti; `python -m pytest -q -W error` ile **117 otomatik test** sıfır uyarıyla geçti ([test_visualization.py](tests/test_visualization.py) ile uçtan uca geçici dizinde 38 dosyanın sıfırdan yeniden üretimi, PNG/PDF başlık imzaları, minimum dosya boyutu ve depo figür manifest bütünlüğü doğrulandı).
+
+## Faz 23 · Final Integration
+
+1. **Tüm proje aşamaları tek bir komut arayüzüne bağlandı.** [main.py](main.py) oluşturularak 7 kanonik mod (`pilot`, `benchmark`, `full-supervised`, `sensitivity`, `ablation`, `analyze`, `visualize`) ve 4 yardımcı mod (`eda`, `smoke`, `prototype`, `verify`) ortak argüman ayrıştırıcı, dondurulmuş konfigürasyon seçimi (`configs/frozen_benchmark.yaml`), yapılandırılmış loglama ve temiz dosya tanıtıcısı kapatma (`close_logger_handlers`) ile birleştirildi. `--mode analyze` hem Faz 20 birleşik sonuç işlemeyi hem Faz 21 Wilcoxon/Holm istatistik analizini tek adımda çalıştırıyor (`--skip-stats` veya `--stats-only` ile ayrılabiliyor).
+2. **Son bütünlük, veri sızıntısı ve ortam denetimi çalıştırıldı.** `python -W error main.py --mode verify` komutu **`0,79 s`** içinde 6 doğrulama katmanının tamamından geçti (`all_passed=True`):
+   - **Ortam ve kütüphaneler (`PASS`):** Python `3.12.15` (`arm64`, 8 çekirdek), 10 sabitlenmiş temel kütüphane, NumPy/XGBoost çalışma zamanı ve `pip check` (`No broken requirements found.`).
+   - **Konfigürasyon eşliği (`PASS`):** [configs/experiment.yaml](configs/experiment.yaml) ile [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) arasında `models`, `hardware` ve `active_learning` bölümleri birebir özdeş.
+   - **Sıfır veri sızıntısı (`PASS`):** Digits ve UCI HAR üzerinde `StandardScaler` yalnızca eğitim havuzuna fit ediliyor (`mean`/`std` sapması `< 10⁻¹⁰`, sıfır NaN/Inf), HAR eğitim/test katılımcı kümeleri tamamen ayrık (`21` vs `9`, kesişim boş), `PoolManager` etiketsiz etiketleri gizliyor ve `Oracle` güncellemesi seçilen örneği etiketsiz havuzdan kesin olarak çıkarıyor.
+   - **Deney sonuçları eksiksizliği (`PASS`):** `80/80` tam gözetimli koşu + `880/880` benzersiz aktif öğrenme koşusu (`880` bireysel `status.json` ve `metrics.csv`, `40.480` konsolide tur satırı, `0` eksik/başarısız koşu).
+   - **İstatistiksel analiz ve görselleştirme bütünlüğü (`PASS`):** `488/488` eşleştirilmiş Wilcoxon + Holm testi (6 aile, tüm 7 CSV + JSON mevcut) ve `38/38` akademik figür dosyası (`19` PNG 300 DPI + `19` PDF, geçerli dosya imzaları ve manifest).
+
+### Faz bazlı doğrulanmış hesaplama ve üretim süreleri (Faz 16–23)
+
+| Faz | Kapsam | Ölçülen süre |
+| --- | --- | ---: |
+| Faz 16 · Full Supervised Benchmark | `80` tam gözetimli (`%100`) model eğitimi | `149,02 s` (`2 dk 29 s`) |
+| Faz 17 · Main Benchmark | `560` aktif öğrenme koşusu (`25.760` tur satırı) | `30.081,67 s` (`8 sa 21 dk`) |
+| Faz 18 · Sensitivity Analysis | `400` koşu (`240` yeni + `160` yeniden kullanım) | `9.108,93 s` (`2 sa 32 dk`) |
+| Faz 19 · Ablation Study | `320` koşu (`80` yeni + `240` yeniden kullanım) | `3.431,31 s` (`57 dk 11 s`) |
+| Faz 20 · Result Processing | `960` koşu denetimi + 9 konsolide tablo + `39.600` batch yedeklilik | `8,95 s` |
+| Faz 21 · Statistical Analysis | `488` eşleştirilmiş Wilcoxon Signed-Rank + Holm-Bonferroni testi | `0,87 s` |
+| Faz 22 · Visualization System | `11` grafik grubu (`19` kök = `38` PNG 300 DPI + PDF figür) | `10,20 s` |
+| Faz 23 · Final Integration | `main.py --mode verify` (`0,79 s`) + tam test paketi (`122` test) | `36,99 s` |
+
+- **Doğrulama ve sürüm sabitleme:** `python -W error main.py --mode verify` (`all_passed=True`, `0,79 s`), `python -W error -m src.utils.environment`, `pip check` ve `python -m pytest -q -W error` (**122 passed in 36,99 s**, [test_main_cli.py](tests/test_main_cli.py) dahil) sıfır uyarıyla tamamlandı; son sürüm Git üzerinde `v1.0.0` etiketiyle sabitlendi.
