@@ -374,7 +374,7 @@ python -m pytest -q -W error
 
 ## Faz 17 · Main Benchmark
 
-1. **560 koşuluk ana aktif öğrenme benchmark'ı eksiksiz tamamlandı.** [src/experiments/main_benchmark.py](src/experiments/main_benchmark.py), dondurulmuş [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) ayarlarıyla **2 veri seti × 4 sınıflandırıcı × 7 strateji × 10 seed (`560` koşu)** matrisini belirlenen sırayla (`Digits + {LR, RF, SVM, XGBoost}` → `HAR + {LR, RF, SVM, XGBoost}`) çalıştırdı. Her koşu `%5 → %50` etiket bütçesini `%1`'lik adımlarla (`46` tur/koşu) tamamladı ve toplam **`25.760` tur kaydı** üretti (`0` başarısız, `0` eksik).
+1. **560 koşuluk ana aktif öğrenme benchmark'ı eksiksiz tamamlandı.** [src/experiments/main_benchmark.py](src/experiments/main_benchmark.py), dondurulmuş [configs/frozen_benchmark.yaml](configs/frozen_benchmark.yaml) ayarlarıyla **2 veri seti × 4 sınıflandırıcı × 7 strateji × 10 seed (`560` koşu)** matrisini belirlenen sırayla (`Digits + {LR, RF, SVM, XGBoost}` → `HAR + {LR, RF, SVM, XGBoost}`) çalıştırdı. Her koşu `%5 → %50` etiket bütçesini `%1`'lik adımlarla (`46` tur/koşu) tamamladı ve toplam **`25.760` tur kaydı** üretti (`0` başarısız, `0` eksik, toplam duvar saati `30.081,7 s` ≈ `8 sa 21 dk`).
 2. **Tüm tur çıktıları, durum kayıtları ve özet tablolar atomik olarak kaydedildi.** Her deney `results/<dataset>/<model>/<strategy>/seed_<seed>/` altına (`metrics.csv`, `run_details.json`, `params.yaml`, `status.json`) işlendi; [ExperimentManager](src/experiments/experiment_manager.py) koşu sonrası `gc.collect()` çağrısıyla uzun süreçte bellek birikimini sınırladı (`tepe RSS = 2.599,2 MiB`). Birleştirilmiş sonuçlar [main_benchmark_consolidated.csv](results/tables/main_benchmark_consolidated.csv), durum manifesti [main_benchmark_manifest.csv](results/tables/main_benchmark_manifest.csv), 56 kombinasyonun 10-seed özetleri [main_benchmark_summary.csv](results/tables/main_benchmark_summary.csv) ve blok süre/bellek raporu [main_benchmark_summary.json](results/tables/main_benchmark_summary.json) dosyalarına kaydedildi.
 
 ```bash
@@ -395,6 +395,7 @@ python -m pytest -q -W error
 | UCI HAR + Random Forest | `70 / 70` | `0` | `2.354,9 s` (`39,2 dk`) | `1.034,0 MiB` |
 | UCI HAR + SVM (RBF) | `70 / 70` | `0` | `12.349,9 s` (`3,43 sa`) | `1.034,0 MiB` |
 | UCI HAR + XGBoost | `70 / 70` | `0` | `12.918,7 s` (`3,59 sa`) | `2.599,2 MiB` |
+| **Toplam (Faz 17)** | **`560 / 560`** | **`0`** | **`30.081,7 s` (`8 sa 21 dk`)** | **`2.599,2 MiB`** |
 
 ### Ana benchmark AULC (Macro F1) özeti (`%5 → %50`, 10 seed `Mean ± Std`)
 
