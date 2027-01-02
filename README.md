@@ -1,5 +1,9 @@
 # ML-Dynamic-Hybrid-Active-Learning
 
+## Makale ve sunum
+
+- [IEEE konferans makalesi (PDF)](paper/ML-Dynamic-Hybrid-Active-Learning_Makale.pdf)
+
 ## Proje neyi araştırıyor?
 
 Makine öğrenmesi modellerini yüksek sınıflandırma başarımına ulaştırmak için verilerin tamamını etiketlemek çoğu zaman maliyetli ve yavaştır. Bu proje, havuz tabanlı aktif öğrenme (pool-based active learning) yaklaşımıyla daha az etiketli örnek kullanarak yüksek performansa nasıl ulaşılabileceğini araştırıyor.
